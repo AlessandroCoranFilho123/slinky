@@ -295,3 +295,6 @@ rcf/
 x64/
 x86/
 ~$*
+
+# Ferramentas locais de agentes
+.zcode/
