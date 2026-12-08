@@ -10,6 +10,7 @@ using Slinky.Views;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Windows.Graphics.Printing;
 using Windows.Storage;
@@ -621,6 +622,46 @@ namespace Slinky
 
             _ = OpenPathAsync(path);
         }
+
+        /// <summary>
+        /// Brings this window back to the foreground for an external activation (a
+        /// document opened while the app was minimized). OverlappedPresenter.Restore
+        /// alone is not enough on every Windows 10 build, and Window.Activate does not
+        /// unminimize a window, so the Win32 restore/foreground pair is the fallback.
+        /// IsIconic gates SW_RESTORE: calling it on a maximized window would unmaximize it.
+        /// </summary>
+        public void RestoreAndActivate()
+        {
+            if (AppWindow.Presenter is OverlappedPresenter presenter
+                && presenter.State == OverlappedPresenterState.Minimized)
+            {
+                presenter.Restore();
+            }
+
+            var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
+            if (hwnd != IntPtr.Zero && IsIconic(hwnd))
+            {
+                ShowWindow(hwnd, SwRestore);
+            }
+
+            Activate();
+
+            if (hwnd != IntPtr.Zero)
+            {
+                SetForegroundWindow(hwnd);
+            }
+        }
+
+        private const int SwRestore = 9;
+
+        [DllImport("user32.dll")]
+        private static extern bool IsIconic(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+        [DllImport("user32.dll")]
+        private static extern bool SetForegroundWindow(IntPtr hWnd);
 
         /// <summary>Atualiza o título da janela com o estado da aba ativa (nome + marcador de não salvo).</summary>
         private void UpdateWindowTitle()
