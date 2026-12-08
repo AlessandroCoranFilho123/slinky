@@ -74,3 +74,12 @@ app abria "Sem título". O arquivo chega pelo contrato de ativação empacotada:
 - Regressão: 86 testes headless + 8 de integração verdes; CodeQL sem alertas.
 - Duplo clique manual no Explorer segue como item do smoke visual
   (`docs/SMOKE-UI.md`) — o E2E acima usa a mesma rota de shell.
+
+## Atualização (08/12/2026): tipos de texto além do `.txt`
+
+A mesma `FileTypeAssociation` (`textfile`) agora lista os tipos de texto,
+configuração e código mais comuns (`.json`, `.md`, `.xml`, `.yaml`, `.ps1`, `.js`,
+`.cs`, `.sql`, `.sln`, `.gitignore`, etc.), para que o Slinky apareça em
+**Abrir com** e possa ser escolhido como padrão. Detalhes, limitações do verbo
+**Editar** e a rejeição de `.bat`/`.cmd` pelo MakeAppx estão em
+[`FIXES-2026-12-08.md`](FIXES-2026-12-08.md).

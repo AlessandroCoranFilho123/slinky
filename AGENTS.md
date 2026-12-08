@@ -17,8 +17,9 @@ conteúdo não salvo. Detalhes: [`README.md`](README.md) e
   sessão, recovery, arquivos recentes e tema).
 - `Tests/` — xUnit headless (`Slinky.Tests.csproj`): persistência, busca, contraste,
   paginação, estados de aba e temas. Nenhum teste instancia janelas WinUI.
-- `scripts/` — `Prepare-DevelopmentCertificate.ps1` (cert local `CN=Alessandro`) e
-  `Install-Slinky.ps1` (instala bundle de release, exige UAC — publicado como asset `Install-Slinky.ps1`).
+- `scripts/` — `Prepare-DevelopmentCertificate.ps1` (cert local `CN=Alessandro`),
+  `Install-Slinky.ps1` (instala bundle de release, exige UAC — publicado como asset `Install-Slinky.ps1`)
+  e `Remove-StaleSlinkyOpenWith.ps1` (limpa entradas antigas do Slinky em “Abrir com”).
 - `instalar-slinky.bat` — fluxo local completo: cert + build assinado self-contained +
   registro do cert nas stores de máquina (UAC) + `Add-AppxPackage`.
 - `.github/workflows/tests.yml` — CI: testes, builds x86/x64/ARM64, MSIX x64 assinado
@@ -78,10 +79,18 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 - Plano de correções (`docs/PLANO-CORRECOES-E-CHECKLIST.md`): **100% concluído**,
   incluindo o smoke UI completo (automação UIA/SendInput) e a correção de dois
   defeitos encontrados por ele (diálogo duplo `Ctrl+W`, indicador de foco).
-- Versão atual: **1.0.13.0** (release `v1.0.12` publicada no GitHub 21/11 — tag
-  `v1.0.12` no `f0059bd`; v1.0.13 não taggada — RELEASE-NOTES pronto). A tag
+- Versão atual: **1.0.15.0** (release `v1.0.12` publicada no GitHub 21/11 — tag
+  `v1.0.12` no `f0059bd`; v1.0.13, v1.0.14 e v1.0.15 não taggadas — RELEASE-NOTES pronto). A tag
   `v1.0.6` ficou fixada no commit `6207625`, anterior às melhorias de 10/11; mover
   tag publicada não é opção, por isso as versões avançam sem mover tags.
+- **Correções de uso (08/12, `docs/FIXES-2026-12-08.md`)**: (a) Tab no editor
+  insere `\t` (antes movia o foco; Shift+Tab continua saindo); (b) ativação
+  externa com a janela minimizada usa `RestoreAndActivate` (presenter + Win32
+  `IsIconic`/`SW_RESTORE`/`SetForegroundWindow`); (c) a associação de arquivos foi
+  ampliada para os principais tipos de texto/configuração/código (`.json`, `.md`,
+  `.xml`, `.yaml`, `.ps1`, `.js`, `.cs`, `.sql`, etc.). Limitações registradas:
+  o MakeAppx rejeita `.bat`/`.cmd` e o verbo **Editar** do Windows continua
+  apontando para o Notepad; `UserChoice` não pode ser automatizado.
 - **Tema: pincéis estáveis (20/11, `docs/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`)**:
   causa raiz dos bugs de cor (hover do "X" preso, "+" com paleta velha, transições
   no mesmo grupo claro/escuro) era `ThemeService.Apply` criar pincéis novos a cada
@@ -149,7 +158,7 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   partida aquecida ~0,4 s até janela / ~0,65 s até editor; 204 MB instalados
   (self-contained).
 - Pacote instalado nesta máquina:
-  `46cebc95-b2f1-4e6a-819f-0227204d1c62_1.0.13.0_x64__1xsa4dc8b90qj`
+  `46cebc95-b2f1-4e6a-819f-0227204d1c62_1.0.15.0_x64__1xsa4dc8b90qj`
   (publisher `CN=Alessandro`, assinatura Developer). O AUMID da seção anterior
   corresponde a essa família.
 - Histórico e causas raiz dos erros de instalação: `docs/INSTALACAO-MSIX.md`.
@@ -179,6 +188,8 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 | [`docs/DESEMPENHO-E-TAMANHO.md`](docs/DESEMPENHO-E-TAMANHO.md) | Medições de CPU/RAM/partida/tamanho, experimentos (FDD, GC) e decisões |
 | [`docs/QA-2026-10-30.md`](docs/QA-2026-10-30.md) | QA profundo: codificações, arquivos grandes (limites), stress, integridade de dados, segurança |
 | [`docs/ASSOCIACAO-ARQUIVOS-2026-11-10.md`](docs/ASSOCIACAO-ARQUIVOS-2026-11-10.md) | Associação `.txt`: causa raiz do C00CE014, rota de ativação por arquivo e evidência E2E |
+| [`docs/FIXES-2026-12-08.md`](docs/FIXES-2026-12-08.md) | Correções de uso: Tab, restauração de janela minimizada e associação de tipos de texto; limitações de `.bat`/`.cmd` e do verbo Editar |
+| [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md) | Pendências conhecidas: item “Editar com Slinky” no menu de contexto e associação de `.bat`/`.cmd` |
 | [`docs/JANELA-UNICA-ABAS-2026-11-17.md`](docs/JANELA-UNICA-ABAS-2026-11-17.md) | Single-instancing com abas: design, armadilhas (argv vazio, chave órfã) e evidência E2E |
 | [`docs/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`](docs/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md) | Tema: causa raiz (pincéis trocados vs `{ThemeResource}`), pincéis estáveis, matriz 5×5 de transições e limitações |
 | [`docs/QA-2026-11-17.md`](docs/QA-2026-11-17.md) | Auditoria da single-instancing: 7 achados corrigidos + bateria completa (byte a byte) |

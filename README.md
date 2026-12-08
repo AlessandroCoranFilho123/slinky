@@ -5,8 +5,8 @@ Um editor de texto leve para Windows, feito com WinUI 3. Nasceu da vontade de te
 ## Funcionalidades
 
 - Abas — várias notas na mesma janela.
-- Documentos de texto (`.txt`, `.log`, `.ini`, `.json`, `.csv` e `.md`), com uma superfície de edição simples e rápida.
-- Abrir `.txt` por duplo clique no Explorer (a associação é registrada na instalação), por linha de comando (`Slinky.exe "arquivo.txt"`) e por drag & drop na janela.
+- Documentos de texto (`.txt`, `.log`, `.ini`, `.json`, `.csv`, `.md`, configuração e código-fonte), com uma superfície de edição simples e rápida. Tab indenta dentro do editor; Shift+Tab continua movendo o foco.
+- Abrir arquivos por duplo clique/“Abrir com” no Explorer (associação registrada para os tipos de texto suportados), por linha de comando (`Slinky.exe "arquivo.txt"`) e por drag & drop na janela. Com a janela minimizada, abrir um arquivo a restaura.
 - 5 temas (Claro Padrão/Amarelado, Escuro Padrão/Azulado/Dracula), todos com contraste WCAG AA verificado; o tema escolhido se aplica às outras janelas ao ativá-las.
 - Localizar / Localizar e substituir.
 - Impressão com margens, orientação e escala configuráveis.

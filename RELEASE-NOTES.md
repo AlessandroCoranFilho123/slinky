@@ -5,6 +5,30 @@ como `body_path` (com `generate_release_notes: false` — a action v2 substituí
 corpo curado pelo changelog automático). **Atualize a seção da nova release aqui
 antes de criar a tag.**
 
+## v1.0.15
+
+**Correções de uso**
+
+- **Tab insere indentação limpa**: o caractere de tabulação não fica mais
+  selecionado após cada Tab; o cursor avança para logo depois da indentação.
+- Manutenção: limpeza do registro antigo de "Abrir com" (`.exe` avulso e entrada
+  duplicada por AUMID) em `scripts/Remove-StaleSlinkyOpenWith.ps1`.
+
+## v1.0.14
+
+**Correções de uso**
+
+- **Tab no editor indenta**: Tab insere uma tabulação no texto em vez de mover o
+  foco para outro controle. Shift+Tab continua saindo do editor.
+- **Abrir arquivo restaura a janela minimizada**: uma ativação externa com o
+  Slinky minimizado agora desminimiza e traz a janela para frente.
+- **Associação de arquivos ampliada**: além de `.txt`, o Slinky passa a ser
+  oferecido em "Abrir com" para os principais tipos de texto, configuração e
+  código (`.json`, `.md`, `.xml`, `.yaml`, `.ps1`, `.js`, `.cs`, `.sql`, etc.).
+- **Limitações do Windows**: `.bat`/`.cmd` não podem ser associados por pacotes
+  MSIX, e o verbo "Editar" do Explorer continua apontando para o Notepad; o
+  aplicativo padrão (`UserChoice`) é escolha do usuário nas Configurações.
+
 ## v1.0.13
 
 **Correção**
