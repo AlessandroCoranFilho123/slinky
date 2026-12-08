@@ -55,6 +55,35 @@ namespace Slinky.Views
         private void NoteEditor_KeyUp(object sender, KeyRoutedEventArgs e) => UpdateEditorStatus();
 
         /// <summary>
+        /// Tab inside the editor inserts indentation instead of moving keyboard focus to
+        /// the next control (the TextBox default), which made typing code impossible.
+        /// Shift+Tab is left untouched so keyboard-only users can still leave the editor.
+        /// SelectedText is used (not Text) so the TextBox keeps its native undo history.
+        /// </summary>
+        private void NoteEditor_KeyDown(object sender, KeyRoutedEventArgs e)
+        {
+            if (e.Key != Windows.System.VirtualKey.Tab)
+            {
+                return;
+            }
+
+            var shift = Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(
+                Windows.System.VirtualKey.Shift);
+            if ((shift & Windows.UI.Core.CoreVirtualKeyStates.Down) == Windows.UI.Core.CoreVirtualKeyStates.Down)
+            {
+                return;
+            }
+
+            var caret = NoteEditor.SelectionStart;
+            NoteEditor.SelectedText = "\t";
+            // Setting SelectedText leaves the inserted text selected in the WinUI
+            // TextBox; place the caret right after it so Tab produces clean indentation
+            // instead of a selected block on every press.
+            NoteEditor.Select(caret + 1, 0);
+            e.Handled = true;
+        }
+
+        /// <summary>
         /// Barra de status do editor (Ln/Col, encoding, EOL, contagem de caracteres).
         /// Para documentos acima de 2 MB omite Ln/Col: contar linhas por tecla seria
         /// O(n); a contagem usa string.Length e custa O(1), então permanece sempre.

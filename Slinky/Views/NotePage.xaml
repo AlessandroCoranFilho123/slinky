@@ -84,6 +84,7 @@
                  LostFocus="NoteEditor_LostFocus"
                  AcceptsReturn="True"
                  TextWrapping="Wrap"
+                 KeyDown="NoteEditor_KeyDown"
                  KeyUp="NoteEditor_KeyUp"
                  IsSpellCheckEnabled="False"
                  IsTextPredictionEnabled="False"
