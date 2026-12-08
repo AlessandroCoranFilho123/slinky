@@ -79,10 +79,11 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 - Plano de correções (`docs/PLANO-CORRECOES-E-CHECKLIST.md`): **100% concluído**,
   incluindo o smoke UI completo (automação UIA/SendInput) e a correção de dois
   defeitos encontrados por ele (diálogo duplo `Ctrl+W`, indicador de foco).
-- Versão atual: **1.0.15.0** (release `v1.0.12` publicada no GitHub 21/11 — tag
-  `v1.0.12` no `f0059bd`; v1.0.13, v1.0.14 e v1.0.15 não taggadas — RELEASE-NOTES pronto). A tag
-  `v1.0.6` ficou fixada no commit `6207625`, anterior às melhorias de 10/11; mover
-  tag publicada não é opção, por isso as versões avançam sem mover tags.
+- Versão atual: **1.0.15.0** — release `v1.0.15` publicada no GitHub em 08/12
+  (assets x86/x64/ARM64, `Slinky-Release.cer` e `Install-Slinky.ps1`); `v1.0.14`
+  foi um build intermediário não publicado. A tag `v1.0.6` ficou fixada no commit
+  `6207625`, anterior às melhorias de 10/11; mover tag publicada não é opção, por
+  isso as versões avançam sem mover tags.
 - **Correções de uso (08/12, `docs/FIXES-2026-12-08.md`)**: (a) Tab no editor
   insere `\t` (antes movia o foco; Shift+Tab continua saindo); (b) ativação
   externa com a janela minimizada usa `RestoreAndActivate` (presenter + Win32
