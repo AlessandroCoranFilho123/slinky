@@ -2,7 +2,7 @@
 
 Documentação em PT-BR. Organização: arquivos **ativos/operacionais na raiz**,
 demais documentos agrupados por categoria e **registros históricos em
-`archive/`**. O mapa com contexto de uso de cada documento está no
+`arquivados/`**. O mapa com contexto de uso de cada documento está no
 [`AGENTS.md`](../AGENTS.md) (seção "Documentação de referência").
 
 ## Ativos e operacionais (raiz)
@@ -44,14 +44,14 @@ demais documentos agrupados por categoria e **registros históricos em
 | [`TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`](correcoes/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md) | Tema: causa raiz (pincéis trocados vs `{ThemeResource}`), pincéis estáveis, matriz 5×5 |
 | [`FIXES-2026-12-08.md`](correcoes/FIXES-2026-12-08.md) | Tab no editor, restauração de janela minimizada, associação de tipos de texto |
 
-## `archive/` — registros históricos
+## `arquivados/` — registros históricos
 
 | Arquivo | Conteúdo |
 |---|---|
-| [`PLANO-CORRECOES-E-CHECKLIST.md`](archive/PLANO-CORRECOES-E-CHECKLIST.md) | Checklist de execução com evidências por item (100% concluído) |
-| [`SMOKE-TESTES-2026-10-22.md`](archive/SMOKE-TESTES-2026-10-22.md) | Registro da tentativa de 22/10 e dos bloqueios da época |
-| [`SMOKE-TESTES-2026-10-28.md`](archive/SMOKE-TESTES-2026-10-28.md) | Registro de 28–29/10: testes, build, MSIX, instalação e lançamento |
-| [`VISTORIA-2026-11-19.md`](archive/VISTORIA-2026-11-19.md) | Vistoria técnica da janela Codex → GLM (19–20/11) |
+| [`PLANO-CORRECOES-E-CHECKLIST.md`](arquivados/PLANO-CORRECOES-E-CHECKLIST.md) | Checklist de execução com evidências por item (100% concluído) |
+| [`SMOKE-TESTES-2026-10-22.md`](arquivados/SMOKE-TESTES-2026-10-22.md) | Registro da tentativa de 22/10 e dos bloqueios da época |
+| [`SMOKE-TESTES-2026-10-28.md`](arquivados/SMOKE-TESTES-2026-10-28.md) | Registro de 28–29/10: testes, build, MSIX, instalação e lançamento |
+| [`VISTORIA-2026-11-19.md`](arquivados/VISTORIA-2026-11-19.md) | Vistoria técnica da janela Codex → GLM (19–20/11) |
 
 ## Assets
 

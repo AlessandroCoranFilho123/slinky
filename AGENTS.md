@@ -76,7 +76,7 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 
 ## Estado atual (11/12/2026)
 
-- Plano de correções (`docs/archive/PLANO-CORRECOES-E-CHECKLIST.md`): **100% concluído**,
+- Plano de correções (`docs/arquivados/PLANO-CORRECOES-E-CHECKLIST.md`): **100% concluído**,
   incluindo o smoke UI completo (automação UIA/SendInput) e a correção de dois
   defeitos encontrados por ele (diálogo duplo `Ctrl+W`, indicador de foco).
 - Versão atual: **1.0.15.0** — release `v1.0.15` publicada no GitHub em 08/12
@@ -195,17 +195,17 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 A documentação vive em `docs/` organizada por categoria: ativos/operacionais na
 raiz (`TODO.md`, `PENDENCIAS.md`, `INSTALACAO-MSIX.md`, `SMOKE-UI.md`),
 `desempenho/`, `auditorias/`, `correcoes/` e registros históricos em
-`archive/` — índice completo em [`docs/README.md`](docs/README.md). Evidências
+`arquivados/` — índice completo em [`docs/README.md`](docs/README.md). Evidências
 visuais ficam em `docs/smoke-fotos/` (paths estáveis, não mover).
 
 | Arquivo | Conteúdo |
 |---|---|
 | [`docs/auditorias/AUDITORIA-ARQUITETURA-E-PLANO.md`](docs/auditorias/AUDITORIA-ARQUITETURA-E-PLANO.md) | Auditoria completa da arquitetura e plano original |
-| [`docs/archive/PLANO-CORRECOES-E-CHECKLIST.md`](docs/archive/PLANO-CORRECOES-E-CHECKLIST.md) | Checklist de execução com evidências por item |
+| [`docs/arquivados/PLANO-CORRECOES-E-CHECKLIST.md`](docs/arquivados/PLANO-CORRECOES-E-CHECKLIST.md) | Checklist de execução com evidências por item |
 | [`docs/INSTALACAO-MSIX.md`](docs/INSTALACAO-MSIX.md) | Erros de MSIX: causas raiz, evidências e receita de instalação verificada |
 | [`docs/SMOKE-UI.md`](docs/SMOKE-UI.md) | Roteiro de smoke test visual a executar no app instalado |
-| [`docs/archive/SMOKE-TESTES-2026-10-22.md`](docs/archive/SMOKE-TESTES-2026-10-22.md) | Registro da tentativa de 22/10 e dos bloqueios da época |
-| [`docs/archive/SMOKE-TESTES-2026-10-28.md`](docs/archive/SMOKE-TESTES-2026-10-28.md) | Registro de 28–29/10: testes, build, MSIX, instalação e lançamento |
+| [`docs/arquivados/SMOKE-TESTES-2026-10-22.md`](docs/arquivados/SMOKE-TESTES-2026-10-22.md) | Registro da tentativa de 22/10 e dos bloqueios da época |
+| [`docs/arquivados/SMOKE-TESTES-2026-10-28.md`](docs/arquivados/SMOKE-TESTES-2026-10-28.md) | Registro de 28–29/10: testes, build, MSIX, instalação e lançamento |
 | [`docs/desempenho/DESEMPENHO-E-TAMANHO.md`](docs/desempenho/DESEMPENHO-E-TAMANHO.md) | Medições de CPU/RAM/partida/tamanho, experimentos (FDD, GC) e decisões |
 | [`docs/desempenho/DESEMPENHO-PROFILING-2026-12-10.md`](docs/desempenho/DESEMPENHO-PROFILING-2026-12-10.md) | Profiling em runtime: abertura/digitação/busca/autosave, evidências (traces, counters) e recomendações P0–P3 |
 | [`docs/desempenho/ANALISE-ESTATICA-2026-12-11.md`](docs/desempenho/ANALISE-ESTATICA-2026-12-11.md) | Análise estática (Fase 2 do TODO): 0 warnings, 0 pacotes vulneráveis; `Paste()` async void e 49 violações de formatação |
