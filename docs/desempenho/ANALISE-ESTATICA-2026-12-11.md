@@ -1,12 +1,12 @@
 # Análise estática — Slinky 1.0.15 (2026-12-11)
 
-Fase 2 do plano [`docs/TODO.md`](TODO.md): linters, analisadores, dependências,
+Fase 2 do plano [`docs/TODO.md`](../TODO.md): linters, analisadores, dependências,
 complexidade, duplicação e padrões perigosos. Nenhum código de produção foi
 alterado nesta fase — é um relatório de diagnóstico; as correções entram na
 Fase 5 (Otimização) ou antes, por decisão do dono.
 
 Escopo: 30 arquivos `.cs` de produção, **4.608 LOC** (sem `obj/`), XAML à parte
-(já auditado por [`docs/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`](TEMA-PINCEIS-ESTAVEIS-2026-11-20.md)).
+(já auditado por [`docs/correcoes/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`](../correcoes/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md)).
 
 ---
 
@@ -131,7 +131,7 @@ try/catch no chamador. Comportamento visível idêntico.
 `Task.Run`** (não bloqueia a STA), com `Semaphore` + timeout de 10 s
 (`WaitOne(TimeSpan.FromSeconds(10))`) e fallback que assume a janela se o alvo
 morreu. É exatamente o padrão documentado em
-[`docs/JANELA-UNICA-ABAS-2026-11-17.md`](JANELA-UNICA-ABAS-2026-11-17.md) e
+[`docs/correcoes/JANELA-UNICA-ABAS-2026-11-17.md`](../correcoes/JANELA-UNICA-ABAS-2026-11-17.md) e
 validado por E2E (`Tests/automation/single-instance.ps1`). Sem ação.
 
 #### Outros greps — limpos
@@ -203,7 +203,7 @@ build próprio.
 3. **R3** — atualizar `Microsoft.NET.Test.Sdk` 18.13 e `xunit.runner.visualstudio`
    4.0.2 (sem impacto no app).
 4. **R4** — na Fase 5, aproveitar as correções de performance P0/P1
-   ([`docs/DESEMPENHO-PROFILING-2026-12-10.md`](DESEMPENHO-PROFILING-2026-12-10.md))
+   ([`docs/desempenho/DESEMPENHO-PROFILING-2026-12-10.md`](DESEMPENHO-PROFILING-2026-12-10.md))
    para também quebrar `MainWindow.xaml.cs` em serviços coesos — mesmo arquivo,
    mesmo risco de merge, dois objetivos.
 
@@ -225,5 +225,5 @@ build próprio.
 ---
 
 *Fase 2 concluída em 11/12/2026. Próxima fase do plano: Fase 3 — Profiling
-(boa parte já coberta por [`docs/DESEMPENHO-PROFILING-2026-12-10.md`](DESEMPENHO-PROFILING-2026-12-10.md);
+(boa parte já coberta por [`docs/desempenho/DESEMPENHO-PROFILING-2026-12-10.md`](DESEMPENHO-PROFILING-2026-12-10.md);
 resta aprofundar memória — heap dump/leaks — e armazenamento).*

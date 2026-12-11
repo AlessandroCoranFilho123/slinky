@@ -35,7 +35,7 @@ símbolos) e não afeta o aplicativo.
 
 O bloqueio registrado em `SMOKE-TESTES-2026-10-22.md` foi resolvido no mesmo dia
 28/10, com diagnóstico pelo log de eventos do AppX. Resumo (detalhes e causas raiz
-em [`INSTALACAO-MSIX.md`](INSTALACAO-MSIX.md)):
+em [`INSTALACAO-MSIX.md`](../INSTALACAO-MSIX.md)):
 
 1. Build assinado com a receita da CI (`WindowsAppSDKSelfContained=true` +
    `PackageCertificateThumbprint` do certificado local `CN=Alessandro`).

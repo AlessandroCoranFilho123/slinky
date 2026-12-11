@@ -1,4 +1,4 @@
-﻿# AGENTS.md — Guia de trabalho para agentes de IA
+# AGENTS.md — Guia de trabalho para agentes de IA
 
 Este arquivo é o ponto de entrada para qualquer agente (Codex, Claude, Kimi, GLM/ZCode)
 trabalhando neste repositório. Ele resume o essencial e aponta para a documentação
@@ -9,7 +9,7 @@ completa. Mantenha-o atualizado ao mudar o ambiente, os comandos ou o estado do 
 Slinky é um editor de texto leve para Windows em WinUI 3 (C#/.NET 10), com abas,
 cinco temas com contraste WCAG AA, busca/substituição, impressão e recuperação de
 conteúdo não salvo. Detalhes: [`README.md`](README.md) e
-[`docs/AUDITORIA-ARQUITETURA-E-PLANO.md`](docs/AUDITORIA-ARQUITETURA-E-PLANO.md).
+[`docs/auditorias/AUDITORIA-ARQUITETURA-E-PLANO.md`](docs/auditorias/AUDITORIA-ARQUITETURA-E-PLANO.md).
 
 ## Mapa do repositório
 
@@ -76,7 +76,7 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 
 ## Estado atual (11/12/2026)
 
-- Plano de correções (`docs/PLANO-CORRECOES-E-CHECKLIST.md`): **100% concluído**,
+- Plano de correções (`docs/archive/PLANO-CORRECOES-E-CHECKLIST.md`): **100% concluído**,
   incluindo o smoke UI completo (automação UIA/SendInput) e a correção de dois
   defeitos encontrados por ele (diálogo duplo `Ctrl+W`, indicador de foco).
 - Versão atual: **1.0.15.0** — release `v1.0.15` publicada no GitHub em 08/12
@@ -84,7 +84,7 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   foi um build intermediário não publicado. A tag `v1.0.6` ficou fixada no commit
   `6207625`, anterior às melhorias de 10/11; mover tag publicada não é opção, por
   isso as versões avançam sem mover tags.
-- **Correções de uso (08/12, `docs/FIXES-2026-12-08.md`)**: (a) Tab no editor
+- **Correções de uso (08/12, `docs/correcoes/FIXES-2026-12-08.md`)**: (a) Tab no editor
   insere `\t` (antes movia o foco; Shift+Tab continua saindo); (b) ativação
   externa com a janela minimizada usa `RestoreAndActivate` (presenter + Win32
   `IsIconic`/`SW_RESTORE`/`SetForegroundWindow`); (c) a associação de arquivos foi
@@ -106,7 +106,7 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   fuzz na Fase 4). Harness de ciclos em `%TEMP%\opencode\slinky-mem\scripts\`
   (ativação por arquivo + UIA Invoke, sem foco; reusar na Fase 5 como critério
   de aceite).
-- **Tema: pincéis estáveis (20/11, `docs/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`)**:
+- **Tema: pincéis estáveis (20/11, `docs/correcoes/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`)**:
   causa raiz dos bugs de cor (hover do "X" preso, "+" com paleta velha, transições
   no mesmo grupo claro/escuro) era `ThemeService.Apply` criar pincéis novos a cada
   troca — os `{ThemeResource}` dos templates ficam órfãos sem mudança de
@@ -123,7 +123,7 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   `mouse_event`/SendInput ABSOLUTE em passos); estados de hover com janela inativa
   pintam cores erradas; geometria sempre via UIA `BoundingRectangle` (a janela se
   move entre rodadas e coordenadas fixas medem lugar errado).
-- **Auditoria da single-instancing (17/11, `docs/QA-2026-11-17.md`)**: 7 achados
+- **Auditoria da single-instancing (17/11, `docs/auditorias/QA-2026-11-17.md`)**: 7 achados
   corrigidos (redirect com timeout+fallback, fila drenada no startup, GUID na
   chave, seleção múltipla, token exato, mutex na fila, **arquivo de 0 bytes
   abre**). Bateria: smoke-e2e reescrito como **orquestrador + powershell filho**
@@ -141,18 +141,18 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   + fila em LocalSettings); **Nova janela** usa `--new-window` (argv —
   `args.Arguments` da WinUI vem VAZIO em launches por Process.Start do exe).
   Chave fixa órfã fazia o app sair sem abrir (0 processos, sem crash.log).
-  `docs/JANELA-UNICA-ABAS-2026-11-17.md`; E2E `Tests/automation/single-instance.ps1`.
+  `docs/correcoes/JANELA-UNICA-ABAS-2026-11-17.md`; E2E `Tests/automation/single-instance.ps1`.
 - **Tooltip de acelerador suprimida (11/11)**: os aceleradores globais vivem no
   Grid raiz; com `KeyboardAcceleratorPlacementMode` padrão, o hover sobre áreas
   nuas (barra de título) exibia "Ctrl+N" flutuando. Fix = `Hidden` no RootGrid;
   E2E em `Tests/automation/accelerators.ps1` (detalhe: a tooltip NÃO é elemento
   UIA ToolTip e sai quase toda acima do topo da janela — detectar por pixel-diff
-  de captura com margem). `docs/ATALHOS-TOOLTIP-2026-11-11.md`.
+  de captura com margem). `docs/correcoes/ATALHOS-TOOLTIP-2026-11-11.md`.
 - **Associação de arquivos `.txt` FUNCIONANDO** (10/11): causa raiz do bloqueio
   anterior não era o empacotador — o contêiner sob `<Application>` precisa ser
   `<Extensions>` do namespace foundation (`uap:Extensions` não existe nesse nível,
   C00CE014) e o arquivo chega via `FileActivatedEventArgs` (AppLifecycle), não via
-  argv. Correção + evidência E2E: `docs/ASSOCIACAO-ARQUIVOS-2026-11-10.md`. Os
+  argv. Correção + evidência E2E: `docs/correcoes/ASSOCIACAO-ARQUIVOS-2026-11-10.md`. Os
   pacotes granulares não projetam o AppLifecycle — há uma `<Reference>` direta a
   `Microsoft.Windows.AppLifecycle.Projection.dll` no csproj (sincronizar versão
   com os pacotes ao atualizar).
@@ -167,7 +167,7 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   reconectada ao arquivo original** (tokens FAL nos snapshots).
 - O `.csproj` usa **referências granulares do Windows App SDK** (WinUI + Runtime +
   DWrite), sem AI/ML/Widgets — não voltar ao metapacote (~40 MB de payload não
-  usado). Fundamento e números: `docs/DESEMPENHO-E-TAMANHO.md`.
+  usado). Fundamento e números: `docs/desempenho/DESEMPENHO-E-TAMANHO.md`.
 - Linha de base de desempenho (máquina local): CPU ociosa 0%, Private Working Set
   ~51–67 MB conforme sessão (piso do WinUI 3 medido: 44,7 MB com app vazio),
   partida aquecida ~0,4 s até janela / ~0,65 s até editor; 204 MB instalados
@@ -192,27 +192,33 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 
 ## Documentação de referência
 
+A documentação vive em `docs/` organizada por categoria: ativos/operacionais na
+raiz (`TODO.md`, `PENDENCIAS.md`, `INSTALACAO-MSIX.md`, `SMOKE-UI.md`),
+`desempenho/`, `auditorias/`, `correcoes/` e registros históricos em
+`archive/` — índice completo em [`docs/README.md`](docs/README.md). Evidências
+visuais ficam em `docs/smoke-fotos/` (paths estáveis, não mover).
+
 | Arquivo | Conteúdo |
 |---|---|
-| [`docs/AUDITORIA-ARQUITETURA-E-PLANO.md`](docs/AUDITORIA-ARQUITETURA-E-PLANO.md) | Auditoria completa da arquitetura e plano original |
-| [`docs/PLANO-CORRECOES-E-CHECKLIST.md`](docs/PLANO-CORRECOES-E-CHECKLIST.md) | Checklist de execução com evidências por item |
+| [`docs/auditorias/AUDITORIA-ARQUITETURA-E-PLANO.md`](docs/auditorias/AUDITORIA-ARQUITETURA-E-PLANO.md) | Auditoria completa da arquitetura e plano original |
+| [`docs/archive/PLANO-CORRECOES-E-CHECKLIST.md`](docs/archive/PLANO-CORRECOES-E-CHECKLIST.md) | Checklist de execução com evidências por item |
 | [`docs/INSTALACAO-MSIX.md`](docs/INSTALACAO-MSIX.md) | Erros de MSIX: causas raiz, evidências e receita de instalação verificada |
 | [`docs/SMOKE-UI.md`](docs/SMOKE-UI.md) | Roteiro de smoke test visual a executar no app instalado |
-| [`docs/SMOKE-TESTES-2026-10-22.md`](docs/SMOKE-TESTES-2026-10-22.md) | Registro da tentativa de 22/10 e dos bloqueios da época |
-| [`docs/SMOKE-TESTES-2026-10-28.md`](docs/SMOKE-TESTES-2026-10-28.md) | Registro de 28–29/10: testes, build, MSIX, instalação e lançamento |
-| [`docs/DESEMPENHO-E-TAMANHO.md`](docs/DESEMPENHO-E-TAMANHO.md) | Medições de CPU/RAM/partida/tamanho, experimentos (FDD, GC) e decisões |
-| [`docs/DESEMPENHO-PROFILING-2026-12-10.md`](docs/DESEMPENHO-PROFILING-2026-12-10.md) | Profiling em runtime: abertura/digitação/busca/autosave, evidências (traces, counters) e recomendações P0–P3 |
-| [`docs/ANALISE-ESTATICA-2026-12-11.md`](docs/ANALISE-ESTATICA-2026-12-11.md) | Análise estática (Fase 2 do TODO): 0 warnings, 0 pacotes vulneráveis; `Paste()` async void e 49 violações de formatação |
-| [`docs/PROFILING-MEMORIA-2026-12-11.md`](docs/PROFILING-MEMORIA-2026-12-11.md) | Profiling de memória (Fase 3 do TODO): **leak confirmado** (~105–123 MB por abrir/fechar aba de 10 MB; raiz = `PropertyChanged` sem unsubscribe; crash 0xc000027b sem crash.log) |
+| [`docs/archive/SMOKE-TESTES-2026-10-22.md`](docs/archive/SMOKE-TESTES-2026-10-22.md) | Registro da tentativa de 22/10 e dos bloqueios da época |
+| [`docs/archive/SMOKE-TESTES-2026-10-28.md`](docs/archive/SMOKE-TESTES-2026-10-28.md) | Registro de 28–29/10: testes, build, MSIX, instalação e lançamento |
+| [`docs/desempenho/DESEMPENHO-E-TAMANHO.md`](docs/desempenho/DESEMPENHO-E-TAMANHO.md) | Medições de CPU/RAM/partida/tamanho, experimentos (FDD, GC) e decisões |
+| [`docs/desempenho/DESEMPENHO-PROFILING-2026-12-10.md`](docs/desempenho/DESEMPENHO-PROFILING-2026-12-10.md) | Profiling em runtime: abertura/digitação/busca/autosave, evidências (traces, counters) e recomendações P0–P3 |
+| [`docs/desempenho/ANALISE-ESTATICA-2026-12-11.md`](docs/desempenho/ANALISE-ESTATICA-2026-12-11.md) | Análise estática (Fase 2 do TODO): 0 warnings, 0 pacotes vulneráveis; `Paste()` async void e 49 violações de formatação |
+| [`docs/desempenho/PROFILING-MEMORIA-2026-12-11.md`](docs/desempenho/PROFILING-MEMORIA-2026-12-11.md) | Profiling de memória (Fase 3 do TODO): **leak confirmado** (~105–123 MB por abrir/fechar aba de 10 MB; raiz = `PropertyChanged` sem unsubscribe; crash 0xc000027b sem crash.log) |
 | [`docs/TODO.md`](docs/TODO.md) | Plano de auditoria de otimizações (Fases 1–6) com progresso por fase |
-| [`docs/QA-2026-10-30.md`](docs/QA-2026-10-30.md) | QA profundo: codificações, arquivos grandes (limites), stress, integridade de dados, segurança |
-| [`docs/ASSOCIACAO-ARQUIVOS-2026-11-10.md`](docs/ASSOCIACAO-ARQUIVOS-2026-11-10.md) | Associação `.txt`: causa raiz do C00CE014, rota de ativação por arquivo e evidência E2E |
-| [`docs/FIXES-2026-12-08.md`](docs/FIXES-2026-12-08.md) | Correções de uso: Tab, restauração de janela minimizada e associação de tipos de texto; limitações de `.bat`/`.cmd` e do verbo Editar |
+| [`docs/auditorias/QA-2026-10-30.md`](docs/auditorias/QA-2026-10-30.md) | QA profundo: codificações, arquivos grandes (limites), stress, integridade de dados, segurança |
+| [`docs/correcoes/ASSOCIACAO-ARQUIVOS-2026-11-10.md`](docs/correcoes/ASSOCIACAO-ARQUIVOS-2026-11-10.md) | Associação `.txt`: causa raiz do C00CE014, rota de ativação por arquivo e evidência E2E |
+| [`docs/correcoes/FIXES-2026-12-08.md`](docs/correcoes/FIXES-2026-12-08.md) | Correções de uso: Tab, restauração de janela minimizada e associação de tipos de texto; limitações de `.bat`/`.cmd` e do verbo Editar |
 | [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md) | Pendências conhecidas: item “Editar com Slinky” no menu de contexto e associação de `.bat`/`.cmd` |
-| [`docs/JANELA-UNICA-ABAS-2026-11-17.md`](docs/JANELA-UNICA-ABAS-2026-11-17.md) | Single-instancing com abas: design, armadilhas (argv vazio, chave órfã) e evidência E2E |
-| [`docs/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`](docs/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md) | Tema: causa raiz (pincéis trocados vs `{ThemeResource}`), pincéis estáveis, matriz 5×5 de transições e limitações |
-| [`docs/QA-2026-11-17.md`](docs/QA-2026-11-17.md) | Auditoria da single-instancing: 7 achados corrigidos + bateria completa (byte a byte) |
-| [`docs/RACE-AUDIT-2026-10-30.md`](docs/RACE-AUDIT-2026-10-30.md) | Auditoria de corridas: R1/R2 (snapshot ressuscitado), R5 (tmp órfão) |
-| [`docs/REVISAO-AUDITORIA-CLAUDE-2026-10-30.md`](docs/REVISAO-AUDITORIA-CLAUDE-2026-10-30.md) | Revisão cruzada de auditoria externa: achados M/H corrigidos |
-| [`docs/AUDITORIA-CERTIFICADOS-2026-11-02.md`](docs/AUDITORIA-CERTIFICADOS-2026-11-02.md) | Certificados: decisões, stores, rejeição de major bump isolado |
-| [`docs/ATALHOS-TOOLTIP-2026-11-11.md`](docs/ATALHOS-TOOLTIP-2026-11-11.md) | Tooltip "Ctrl+N" flutuante: causa raiz e correção |
+| [`docs/correcoes/JANELA-UNICA-ABAS-2026-11-17.md`](docs/correcoes/JANELA-UNICA-ABAS-2026-11-17.md) | Single-instancing com abas: design, armadilhas (argv vazio, chave órfã) e evidência E2E |
+| [`docs/correcoes/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`](docs/correcoes/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md) | Tema: causa raiz (pincéis trocados vs `{ThemeResource}`), pincéis estáveis, matriz 5×5 de transições e limitações |
+| [`docs/auditorias/QA-2026-11-17.md`](docs/auditorias/QA-2026-11-17.md) | Auditoria da single-instancing: 7 achados corrigidos + bateria completa (byte a byte) |
+| [`docs/auditorias/RACE-AUDIT-2026-10-30.md`](docs/auditorias/RACE-AUDIT-2026-10-30.md) | Auditoria de corridas: R1/R2 (snapshot ressuscitado), R5 (tmp órfão) |
+| [`docs/auditorias/REVISAO-AUDITORIA-CLAUDE-2026-10-30.md`](docs/auditorias/REVISAO-AUDITORIA-CLAUDE-2026-10-30.md) | Revisão cruzada de auditoria externa: achados M/H corrigidos |
+| [`docs/auditorias/AUDITORIA-CERTIFICADOS-2026-11-02.md`](docs/auditorias/AUDITORIA-CERTIFICADOS-2026-11-02.md) | Certificados: decisões, stores, rejeição de major bump isolado |
+| [`docs/correcoes/ATALHOS-TOOLTIP-2026-11-11.md`](docs/correcoes/ATALHOS-TOOLTIP-2026-11-11.md) | Tooltip "Ctrl+N" flutuante: causa raiz e correção |

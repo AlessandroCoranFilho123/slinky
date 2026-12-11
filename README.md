@@ -39,10 +39,10 @@ O certificado de desenvolvimento é criado ou reutilizado no armazenamento do us
 Durante a instalação local, o certificado autoassinado é registrado em
 `TrustedPeople` do computador para que o Windows aceite a assinatura do MSIX
 (`Root` não é necessário — comprovado por experimento em
-[`docs/AUDITORIA-CERTIFICADOS-2026-11-02.md`](docs/AUDITORIA-CERTIFICADOS-2026-11-02.md)).
+[`docs/auditorias/AUDITORIA-CERTIFICADOS-2026-11-02.md`](docs/auditorias/AUDITORIA-CERTIFICADOS-2026-11-02.md)).
 Esse certificado é apenas de desenvolvimento; não é usado nos pacotes de distribuição.
 
-Para instalar um pacote publicado, baixe na [release mais recente](https://github.com/AlessandroCoranFilho123/Slinky/releases/latest) o `.msixbundle`, `Slinky-Release.cer` e `Install-Slinky.ps1` na mesma pasta. Execute `Install-Slinky.ps1` e aceite o UAC: ele valida que o certificado é o signatário do pacote, registra-o em `TrustedPeople` (não em `Root` — comprovado suficiente para MSIX; ver `docs/AUDITORIA-CERTIFICADOS-2026-11-02.md`), remove somente o pacote de identidade do Slinky e instala. Releases anteriores à v1.0.6 publicam o certificado como `Slinky-Development.cer`.
+Para instalar um pacote publicado, baixe na [release mais recente](https://github.com/AlessandroCoranFilho123/Slinky/releases/latest) o `.msixbundle`, `Slinky-Release.cer` e `Install-Slinky.ps1` na mesma pasta. Execute `Install-Slinky.ps1` e aceite o UAC: ele valida que o certificado é o signatário do pacote, registra-o em `TrustedPeople` (não em `Root` — comprovado suficiente para MSIX; ver `docs/auditorias/AUDITORIA-CERTIFICADOS-2026-11-02.md`), remove somente o pacote de identidade do Slinky e instala. Releases anteriores à v1.0.6 publicam o certificado como `Slinky-Development.cer`.
 Para removê-lo, abra `certmgr.msc` ou o Gerenciador de Certificados do computador e
 remova os certificados `CN=Alessandro` que foram criados para o Slinky.
 
@@ -91,7 +91,7 @@ O `Package.appxmanifest` pede a capability `runFullTrust`. Isso é esperado: é 
 ## Contribuições
 
 Para a auditoria completa da arquitetura, decisões pendentes, testes, CI e histórico
-de implementação, consulte [`docs/AUDITORIA-ARQUITETURA-E-PLANO.md`](docs/AUDITORIA-ARQUITETURA-E-PLANO.md).
+de implementação, consulte [`docs/auditorias/AUDITORIA-ARQUITETURA-E-PLANO.md`](docs/auditorias/AUDITORIA-ARQUITETURA-E-PLANO.md).
 
 Este é um projeto pessoal — código aberto para leitura e uso, mas **não estou aceitando pull requests** no momento. Issues relatando bugs são bem-vindas, só não esperem PR de correção sendo aceito.
 

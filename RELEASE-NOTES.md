@@ -1,4 +1,4 @@
-﻿# Release notes — Slinky
+# Release notes — Slinky
 
 Este arquivo é a fonte única das notas de release. O workflow `release.yml` o usa
 como `body_path` (com `generate_release_notes: false` — a action v2 substituía o
@@ -103,7 +103,7 @@ antes de criar a tag.**
   em vez de criar uma janela nova por arquivo (single-instancing com
   redirecionamento via AppLifecycle). **Nova janela** (menu Arquivo) continua
   funcionando e criando janelas de propósito
-  (`docs/JANELA-UNICA-ABAS-2026-11-17.md`).
+  (`docs/correcoes/JANELA-UNICA-ABAS-2026-11-17.md`).
 
 ## v1.0.9
 
@@ -124,7 +124,7 @@ antes de criar a tag.**
   parado sobre uma área sem controles (barra de título, margens) exibia a tooltip
   do acelerador ali. A tooltip foi suprimida (`KeyboardAcceleratorPlacementMode=
   "Hidden"`) sem alterar nenhum atalho. Causa raiz e evidência:
-  `docs/ATALHOS-TOOLTIP-2026-11-11.md`.
+  `docs/correcoes/ATALHOS-TOOLTIP-2026-11-11.md`.
 
 ## v1.0.7
 
@@ -134,7 +134,7 @@ antes de criar a tag.**
   arquivo do Explorer abre a aba com o documento. A causa raiz do bloqueio anterior
   não era o empacotador — o contêiner sob `<Application>` deve ser `<Extensions>`
   (namespace foundation) e o arquivo chega via `FileActivatedEventArgs`, não via
-  linha de comando (`docs/ASSOCIACAO-ARQUIVOS-2026-11-10.md`).
+  linha de comando (`docs/correcoes/ASSOCIACAO-ARQUIVOS-2026-11-10.md`).
 - **Barra de status do editor** (canto inferior direito): posição do caret (Ln/Col),
   codificação e fim de linha do arquivo. Documentos acima de 2 MB mostram só
   codificação/fim de linha para não custar O(n) por tecla.
@@ -168,7 +168,7 @@ antes de criar a tag.**
 - A associação de arquivos por duplo clique (abrir .txt do Explorer) ainda não
   funcionava nesta versão; a investigação concluída na v1.0.7 mostrou que a
   hipótese do empacotador descartar extensões `uap:` estava errada
-  (`docs/ASSOCIACAO-ARQUIVOS-2026-11-10.md`).
+  (`docs/correcoes/ASSOCIACAO-ARQUIVOS-2026-11-10.md`).
 
 ## v1.0.5
 
@@ -208,7 +208,7 @@ antes de criar a tag.**
   determinísticos de corrida/sessão/recovery contra pasta de estado real isolada
   (76 testes headless + 8 de integração, todos verdes no .NET 10).
 - Auditoria de codificações, arquivos grandes, stress e segurança registrada em
-  `docs/QA-2026-10-30.md`.
+  `docs/auditorias/QA-2026-10-30.md`.
 
 ## v1.0.4
 

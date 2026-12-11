@@ -1,8 +1,8 @@
 # Profiling de memória e armazenamento — Slinky 1.0.15 (2026-12-11)
 
-Fase 3 do plano [`docs/TODO.md`](TODO.md): investigação de memory leaks, memória
+Fase 3 do plano [`docs/TODO.md`](../TODO.md): investigação de memory leaks, memória
 retida, composição de heap e armazenamento. A parte de CPU/latência por operação
-já estava coberta por [`docs/DESEMPENHO-PROFILING-2026-12-10.md`](DESEMPENHO-PROFILING-2026-12-10.md);
+já estava coberta por [`docs/desempenho/DESEMPENHO-PROFILING-2026-12-10.md`](DESEMPENHO-PROFILING-2026-12-10.md);
 este relatório cobre o que faltava: **leaks (§2.1), alocações retidas (§2.4),
 heap dump (§2.5) e armazenamento (§3 do plano)**.
 

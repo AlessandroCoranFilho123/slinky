@@ -15,7 +15,7 @@ estão registrados no **elemento raiz** da janela (`RootGrid`, `MainWindow.xaml`
 Com o `KeyboardAcceleratorPlacementMode` padrão (`Auto`), um elemento que possui
 aceleradores exibe a **tooltip do acelerador** quando o mouse fica parado sobre
 ele ([UIElement.KeyboardAccelerators](https://learn.microsoft.com/en-us/uwp/api/windows.ui.xaml.uielement.keyboardaccelerators),
-[guia de aceleradores](https://github.com/MicrosoftDocs/windows-dev-docs/blob/docs/hub/apps/develop/input/keyboard-accelerators.md)).
+[guia de aceleradores](https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-accelerators)).
 Como o RootGrid cobre a janela inteira, basta o mouse parar sobre uma área
 **sem controles filhos** (barra de título custom, margens) para a tooltip
 "Ctrl+N" surgir ali e persistir vários segundos — do ponto de vista do usuário,

@@ -6,9 +6,9 @@ Abaixo foram listados 10 análises que precisam ser realizadas em lotes.
 
 | Fase | Estado | Relatório |
 |---|---|---|
-| 1 — Baseline e diagnóstico | ✅ concluída (10/12) | [`DESEMPENHO-PROFILING-2026-12-10.md`](DESEMPENHO-PROFILING-2026-12-10.md) |
-| 2 — Análise estática | ✅ concluída (11/12) | [`ANALISE-ESTATICA-2026-12-11.md`](ANALISE-ESTATICA-2026-12-11.md) |
-| 3 — Profiling (memória/heap dump, armazenamento) | ✅ concluída (11/12) | [`PROFILING-MEMORIA-2026-12-11.md`](PROFILING-MEMORIA-2026-12-11.md) — **leak confirmado**: ~105–123 MB retidos por abrir/fechar de aba de 10 MB (gerenciado via `PropertyChanged` nunca removido + nativo WinRT/DWrite) |
+| 1 — Baseline e diagnóstico | ✅ concluída (10/12) | [`DESEMPENHO-PROFILING-2026-12-10.md`](desempenho/DESEMPENHO-PROFILING-2026-12-10.md) |
+| 2 — Análise estática | ✅ concluída (11/12) | [`ANALISE-ESTATICA-2026-12-11.md`](desempenho/ANALISE-ESTATICA-2026-12-11.md) |
+| 3 — Profiling (memória/heap dump, armazenamento) | ✅ concluída (11/12) | [`PROFILING-MEMORIA-2026-12-11.md`](desempenho/PROFILING-MEMORIA-2026-12-11.md) — **leak confirmado**: ~105–123 MB retidos por abrir/fechar de aba de 10 MB (gerenciado via `PropertyChanged` nunca removido + nativo WinRT/DWrite) |
 | 4 — Testes avançados (stress/soak/fuzz/concorrência) | ⬜ pendente | stress parcial em QA-2026-10-30 e §4.9 do profiling |
 | 5 — Otimização | ⬜ pendente | recomendações P0–P3 no profiling; achados A1–A3 na análise estática |
 | 6 — Validação pós-otimização | ⬜ pendente | repetir benchmarks da Fase 1 |
