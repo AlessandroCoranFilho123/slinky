@@ -21,7 +21,14 @@ namespace Slinky
 
             // Unsubscribe when this window closes, so short-lived ThemeWindow
             // instances don't pile up as listeners on the long-lived singleton.
-            this.Closed += (s, e) => ThemeService.Instance.ThemeChanged -= OnThemeChanged;
+            // O x:Bind também inscreve a janela no ThemeService — sem StopTracking,
+            // cada janela de tema aberta ficava enraizada para sempre (mesma
+            // classe de leak das NotePages fechadas).
+            this.Closed += (s, e) =>
+            {
+                ThemeService.Instance.ThemeChanged -= OnThemeChanged;
+                Bindings.StopTracking();
+            };
         }
 
         private void SelectRadioForCurrentTheme()

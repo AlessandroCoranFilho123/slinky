@@ -50,6 +50,26 @@ namespace Slinky.Views
             EditorDiag.Attach(this, NoteEditor);
 
         }
+
+        /// <summary>
+        /// Solta tudo que ancora esta página depois que a aba fecha: o tracking do
+        /// x:Bind (a página fica inscrita no ThemeService — singleton vivo — e no
+        /// noteModel) e o buffer nativo do TextBox. Chamado por MainWindow.RemoveTab,
+        /// o único caminho de fechamento de aba. Sem isso, cada página já criada
+        /// permanece alcançável pelo ThemeService e abrir/fechar um arquivo de 10 MB
+        /// retém ~105–123 MB por ciclo
+        /// (medição: docs/desempenho/PROFILING-MEMORIA-2026-12-11.md).
+        /// </summary>
+        public void ReleaseForClose()
+        {
+            Bindings.StopTracking();
+
+            // Libera o buffer nativo do editor de imediato (a string gerenciada
+            // morre com o grafo no GC; o TextBox nativo só solta com o Text vazio).
+            suppressEditorChange = true;
+            NoteEditor.Text = string.Empty;
+            suppressEditorChange = false;
+        }
         private Visibility PathRowVisibility(string? path) => string.IsNullOrEmpty(path) ? Visibility.Collapsed : Visibility.Visible;
 
         private void NoteEditor_KeyUp(object sender, KeyRoutedEventArgs e) => UpdateEditorStatus();

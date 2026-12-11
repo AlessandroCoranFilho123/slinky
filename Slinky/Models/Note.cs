@@ -319,6 +319,17 @@ namespace Slinky.Models
             }
         }
 
+        /// <summary>
+        /// Para o debounce pendente do autosave. Chamado quando a aba fecha: um
+        /// timer em execução mantém a Note (e o texto dela) alcançável até o tick
+        /// — sem isso o fechamento de uma aba suja retém o documento por até 30 s.
+        /// </summary>
+        public void StopAutosave()
+        {
+            autosaveTimer?.Stop();
+            autosavePendingSince = null;
+        }
+
         /// <summary>Restarts (debounced) after every edit; only the last edit in a ~2s burst actually hits disk.</summary>
         private void ScheduleAutosave()
         {

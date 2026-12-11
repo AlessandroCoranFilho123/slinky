@@ -9,6 +9,7 @@ using Slinky.Services;
 using Slinky.Views;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
@@ -524,12 +525,20 @@ namespace Slinky
 
         // ----- Tab management -----------------------------------------------------
 
+        // Assinaturas de PropertyChanged por aba, guardadas para poderem ser
+        // removidas no fechamento. Sem o -=, cada note fechado continuava
+        // alcançável para sempre (leak medido em
+        // docs/desempenho/PROFILING-MEMORIA-2026-12-11.md).
+        private readonly Dictionary<Note, (PropertyChangedEventHandler Title, PropertyChangedEventHandler File)> noteHandlers = new();
+
         private void AddNoteTab(Note note, int? insertAtIndex = null)
         {
-            note.PropertyChanged += (s, e) =>
+            var titleHandler = new PropertyChangedEventHandler((s, e) =>
             {
                 if (e.PropertyName == nameof(Note.DisplayName)) { UpdateWindowTitle(); }
-            };
+            });
+            note.PropertyChanged += titleHandler;
+
             var page = new NotePage(note);
             page.RequestClose += async (s, e) =>
             {
@@ -552,7 +561,7 @@ namespace Slinky
                 Foreground = ThemeService.Instance.Foreground
             };
 
-            note.PropertyChanged += (s, e) =>
+            var fileHandler = new PropertyChangedEventHandler((s, e) =>
             {
                 if (e.PropertyName == nameof(Note.DisplayName))
                 {
@@ -566,7 +575,10 @@ namespace Slinky
                     }
                     _ = RefreshRecentFilesMenuAsync();
                 }
-            };
+            });
+            note.PropertyChanged += fileHandler;
+
+            noteHandlers[note] = (titleHandler, fileHandler);
 
             if (insertAtIndex is int index && index >= 0 && index <= NotesTabView.TabItems.Count)
             {
@@ -593,11 +605,37 @@ namespace Slinky
 
             if (tabItem is not null)
             {
+                // Soltar tudo que ancora a página ANTES de perder a referência:
+                // o x:Bind mantém a página inscrita no ThemeService (singleton
+                // vivo) e no noteModel; as assinaturas deste arquivo também saem.
+                // Sem isso, cada aba fechada ficava enraizada para sempre
+                // (~105–123 MB por ciclo de abrir/fechar de 10 MB;
+                // docs/desempenho/PROFILING-MEMORIA-2026-12-11.md).
+                if (tabItem.Content is NotePage page)
+                {
+                    page.ReleaseForClose();
+                }
+
+                if (noteHandlers.Remove(note, out var handlers))
+                {
+                    note.PropertyChanged -= handlers.Title;
+                    note.PropertyChanged -= handlers.File;
+                }
+
                 NotesTabView.TabItems.Remove(tabItem);
             }
 
+            note.StopAutosave();
             _ = note.ClearRecoveryAsync();
             _ = RefreshSessionAsync();
+
+            // Devolver memória grande ao SO logo após o fechamento (sem o GC
+            // explícito, a string UTF-16 de ~20 MB + a árvore nativa da página
+            // só voltariam sob pressão de memória). Não-bloqueante.
+            if (note.Text.Length > 5_000_000)
+            {
+                GC.Collect(2, GCCollectionMode.Optimized, blocking: false, compacting: false);
+            }
         }
 
         private NotePage? GetActiveNotePage() => (NotesTabView.SelectedItem as TabViewItem)?.Content as NotePage;
