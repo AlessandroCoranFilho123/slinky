@@ -74,7 +74,7 @@ Start-Process 'shell:AppsFolder\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90
 Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 `PRI249 DESKTOP-EVENTLOG-INSTRUMENTATION`.
 
-## Estado atual (20/11/2026)
+## Estado atual (11/12/2026)
 
 - Plano de correções (`docs/PLANO-CORRECOES-E-CHECKLIST.md`): **100% concluído**,
   incluindo o smoke UI completo (automação UIA/SendInput) e a correção de dois
@@ -92,6 +92,11 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   `.xml`, `.yaml`, `.ps1`, `.js`, `.cs`, `.sql`, etc.). Limitações registradas:
   o MakeAppx rejeita `.bat`/`.cmd` e o verbo **Editar** do Windows continua
   apontando para o Notepad; `UserChoice` não pode ser automatizado.
+- **Plano de otimização (`docs/TODO.md`, 11/12)**: Fases 1 e 2 concluídas —
+  baseline/profiling (`DESEMPENHO-PROFILING-2026-12-10.md`) e análise estática
+  (`ANALISE-ESTATICA-2026-12-11.md`: 0 warnings, 0 pacotes vulneráveis, 104/104
+  testes). Achados para a Fase 5: A1 `Paste()` async void (crash via clipboard),
+  A2 49 violações de formatação em 2 arquivos, A3 `.editorconfig` ausente.
 - **Tema: pincéis estáveis (20/11, `docs/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`)**:
   causa raiz dos bugs de cor (hover do "X" preso, "+" com paleta velha, transições
   no mesmo grupo claro/escuro) era `ThemeService.Apply` criar pincéis novos a cada
@@ -188,6 +193,8 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 | [`docs/SMOKE-TESTES-2026-10-28.md`](docs/SMOKE-TESTES-2026-10-28.md) | Registro de 28–29/10: testes, build, MSIX, instalação e lançamento |
 | [`docs/DESEMPENHO-E-TAMANHO.md`](docs/DESEMPENHO-E-TAMANHO.md) | Medições de CPU/RAM/partida/tamanho, experimentos (FDD, GC) e decisões |
 | [`docs/DESEMPENHO-PROFILING-2026-12-10.md`](docs/DESEMPENHO-PROFILING-2026-12-10.md) | Profiling em runtime: abertura/digitação/busca/autosave, evidências (traces, counters) e recomendações P0–P3 |
+| [`docs/ANALISE-ESTATICA-2026-12-11.md`](docs/ANALISE-ESTATICA-2026-12-11.md) | Análise estática (Fase 2 do TODO): 0 warnings, 0 pacotes vulneráveis; `Paste()` async void e 49 violações de formatação |
+| [`docs/TODO.md`](docs/TODO.md) | Plano de auditoria de otimizações (Fases 1–6) com progresso por fase |
 | [`docs/QA-2026-10-30.md`](docs/QA-2026-10-30.md) | QA profundo: codificações, arquivos grandes (limites), stress, integridade de dados, segurança |
 | [`docs/ASSOCIACAO-ARQUIVOS-2026-11-10.md`](docs/ASSOCIACAO-ARQUIVOS-2026-11-10.md) | Associação `.txt`: causa raiz do C00CE014, rota de ativação por arquivo e evidência E2E |
 | [`docs/FIXES-2026-12-08.md`](docs/FIXES-2026-12-08.md) | Correções de uso: Tab, restauração de janela minimizada e associação de tipos de texto; limitações de `.bat`/`.cmd` e do verbo Editar |
