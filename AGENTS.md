@@ -92,11 +92,20 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   `.xml`, `.yaml`, `.ps1`, `.js`, `.cs`, `.sql`, etc.). Limitações registradas:
   o MakeAppx rejeita `.bat`/`.cmd` e o verbo **Editar** do Windows continua
   apontando para o Notepad; `UserChoice` não pode ser automatizado.
-- **Plano de otimização (`docs/TODO.md`, 11/12)**: Fases 1 e 2 concluídas —
-  baseline/profiling (`DESEMPENHO-PROFILING-2026-12-10.md`) e análise estática
+- **Plano de otimização (`docs/TODO.md`, 11/12)**: Fases 1–3 concluídas —
+  baseline/profiling (`DESEMPENHO-PROFILING-2026-12-10.md`), análise estática
   (`ANALISE-ESTATICA-2026-12-11.md`: 0 warnings, 0 pacotes vulneráveis, 104/104
-  testes). Achados para a Fase 5: A1 `Paste()` async void (crash via clipboard),
-  A2 49 violações de formatação em 2 arquivos, A3 `.editorconfig` ausente.
+  testes) e profiling de memória (`PROFILING-MEMORIA-2026-12-11.md`).
+  **Leak confirmado** (Fase 3): cada abrir/fechar de aba com arquivo retém
+  ~105–123 MB (string UTF-16 + visual tree WinRT) porque `Note.PropertyChanged`
+  nunca é removido (`MainWindow.xaml.cs:529/555` + x:Bind em `NotePage.g.cs`);
+  abas em branco não disparam. Correção planejada para a Fase 5 (F1–F5).
+  Achados de estática para a Fase 5: A1 `Paste()` async void (crash via
+  clipboard), A2 49 violações de formatação em 2 arquivos, A3 `.editorconfig`
+  ausente. Crash 0xc000027b observado às 12:54 sem crash.log (não reproduzido —
+  fuzz na Fase 4). Harness de ciclos em `%TEMP%\opencode\slinky-mem\scripts\`
+  (ativação por arquivo + UIA Invoke, sem foco; reusar na Fase 5 como critério
+  de aceite).
 - **Tema: pincéis estáveis (20/11, `docs/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`)**:
   causa raiz dos bugs de cor (hover do "X" preso, "+" com paleta velha, transições
   no mesmo grupo claro/escuro) era `ThemeService.Apply` criar pincéis novos a cada
@@ -194,6 +203,7 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 | [`docs/DESEMPENHO-E-TAMANHO.md`](docs/DESEMPENHO-E-TAMANHO.md) | Medições de CPU/RAM/partida/tamanho, experimentos (FDD, GC) e decisões |
 | [`docs/DESEMPENHO-PROFILING-2026-12-10.md`](docs/DESEMPENHO-PROFILING-2026-12-10.md) | Profiling em runtime: abertura/digitação/busca/autosave, evidências (traces, counters) e recomendações P0–P3 |
 | [`docs/ANALISE-ESTATICA-2026-12-11.md`](docs/ANALISE-ESTATICA-2026-12-11.md) | Análise estática (Fase 2 do TODO): 0 warnings, 0 pacotes vulneráveis; `Paste()` async void e 49 violações de formatação |
+| [`docs/PROFILING-MEMORIA-2026-12-11.md`](docs/PROFILING-MEMORIA-2026-12-11.md) | Profiling de memória (Fase 3 do TODO): **leak confirmado** (~105–123 MB por abrir/fechar aba de 10 MB; raiz = `PropertyChanged` sem unsubscribe; crash 0xc000027b sem crash.log) |
 | [`docs/TODO.md`](docs/TODO.md) | Plano de auditoria de otimizações (Fases 1–6) com progresso por fase |
 | [`docs/QA-2026-10-30.md`](docs/QA-2026-10-30.md) | QA profundo: codificações, arquivos grandes (limites), stress, integridade de dados, segurança |
 | [`docs/ASSOCIACAO-ARQUIVOS-2026-11-10.md`](docs/ASSOCIACAO-ARQUIVOS-2026-11-10.md) | Associação `.txt`: causa raiz do C00CE014, rota de ativação por arquivo e evidência E2E |
