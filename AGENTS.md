@@ -187,6 +187,7 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 | [`docs/SMOKE-TESTES-2026-10-22.md`](docs/SMOKE-TESTES-2026-10-22.md) | Registro da tentativa de 22/10 e dos bloqueios da época |
 | [`docs/SMOKE-TESTES-2026-10-28.md`](docs/SMOKE-TESTES-2026-10-28.md) | Registro de 28–29/10: testes, build, MSIX, instalação e lançamento |
 | [`docs/DESEMPENHO-E-TAMANHO.md`](docs/DESEMPENHO-E-TAMANHO.md) | Medições de CPU/RAM/partida/tamanho, experimentos (FDD, GC) e decisões |
+| [`docs/DESEMPENHO-PROFILING-2026-12-10.md`](docs/DESEMPENHO-PROFILING-2026-12-10.md) | Profiling em runtime: abertura/digitação/busca/autosave, evidências (traces, counters) e recomendações P0–P3 |
 | [`docs/QA-2026-10-30.md`](docs/QA-2026-10-30.md) | QA profundo: codificações, arquivos grandes (limites), stress, integridade de dados, segurança |
 | [`docs/ASSOCIACAO-ARQUIVOS-2026-11-10.md`](docs/ASSOCIACAO-ARQUIVOS-2026-11-10.md) | Associação `.txt`: causa raiz do C00CE014, rota de ativação por arquivo e evidência E2E |
 | [`docs/FIXES-2026-12-08.md`](docs/FIXES-2026-12-08.md) | Correções de uso: Tab, restauração de janela minimizada e associação de tipos de texto; limitações de `.bat`/`.cmd` e do verbo Editar |
