@@ -79,11 +79,24 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 - Plano de correções (`docs/arquivados/PLANO-CORRECOES-E-CHECKLIST.md`): **100% concluído**,
   incluindo o smoke UI completo (automação UIA/SendInput) e a correção de dois
   defeitos encontrados por ele (diálogo duplo `Ctrl+W`, indicador de foco).
-- Versão atual: **1.0.15.0** — release `v1.0.15` publicada no GitHub em 08/12
-  (assets x86/x64/ARM64, `Slinky-Release.cer` e `Install-Slinky.ps1`); `v1.0.14`
-  foi um build intermediário não publicado. A tag `v1.0.6` ficou fixada no commit
+- Versão atual: **1.0.16.0** (dev, instalada na máquina com o fix do leak;
+  release `v1.0.15` publicada no GitHub em 08/12
+  com assets x86/x64/ARM64, `Slinky-Release.cer` e `Install-Slinky.ps1`; `v1.0.14`
+  foi um build intermediário não publicado; `v1.0.16` ainda sem release —
+  atualizar RELEASE-NOTES.md antes de criar a tag). A tag `v1.0.6` ficou fixada no commit
   `6207625`, anterior às melhorias de 10/11; mover tag publicada não é opção, por
   isso as versões avançam sem mover tags.
+- **Leak de memória CORRIGIDO (11/12, `docs/correcoes/FIX-LEAK-MEMORIA-2026-12-11.md`)**:
+  abrir/fechar aba com arquivo retinha ~105–123 MB para sempre (x:Bind inscrevia
+  cada `NotePage` no singleton `ThemeService` + 2 lambdas de `PropertyChanged` no
+  MainWindow sem unsubscribe). Fix: `NotePage.ReleaseForClose()` (StopTracking +
+  limpar editor), handlers nomeados com `-=` no `RemoveTab`, `Note.StopAutosave()`,
+  `GC.Collect` não-bloqueante para docs >5 MB. Gerenciado ocioso pós-ciclos:
+  62–82 MB → **1,4 MB**; residual nativo é platô (não linear). **Armadilha de
+  build**: pacote gerado após XamlCompiler falhar crasha no startup
+  (`0xc000027b`, offset `0x39dce5`) — sempre rebuild `--no-incremental` depois de
+  qualquer falha do XamlCompiler. Dumps do WER em `%LOCALAPPDATA%\CrashDumps`
+  (inclui o crash do usuário das 12:54; analisar com WinDbg na Fase 4).
 - **Correções de uso (08/12, `docs/correcoes/FIXES-2026-12-08.md`)**: (a) Tab no editor
   insere `\t` (antes movia o foco; Shift+Tab continua saindo); (b) ativação
   externa com a janela minimizada usa `RestoreAndActivate` (presenter + Win32
@@ -214,6 +227,7 @@ visuais ficam em `docs/smoke-fotos/` (paths estáveis, não mover).
 | [`docs/auditorias/QA-2026-10-30.md`](docs/auditorias/QA-2026-10-30.md) | QA profundo: codificações, arquivos grandes (limites), stress, integridade de dados, segurança |
 | [`docs/correcoes/ASSOCIACAO-ARQUIVOS-2026-11-10.md`](docs/correcoes/ASSOCIACAO-ARQUIVOS-2026-11-10.md) | Associação `.txt`: causa raiz do C00CE014, rota de ativação por arquivo e evidência E2E |
 | [`docs/correcoes/FIXES-2026-12-08.md`](docs/correcoes/FIXES-2026-12-08.md) | Correções de uso: Tab, restauração de janela minimizada e associação de tipos de texto; limitações de `.bat`/`.cmd` e do verbo Editar |
+| [`docs/correcoes/FIX-LEAK-MEMORIA-2026-12-11.md`](docs/correcoes/FIX-LEAK-MEMORIA-2026-12-11.md) | Correção do vazamento de memória: causa raiz (x:Bind no singleton + handlers sem unsubscribe), antes/depois do harness e armadilha de build do XamlCompiler |
 | [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md) | Pendências conhecidas: item “Editar com Slinky” no menu de contexto e associação de `.bat`/`.cmd` |
 | [`docs/correcoes/JANELA-UNICA-ABAS-2026-11-17.md`](docs/correcoes/JANELA-UNICA-ABAS-2026-11-17.md) | Single-instancing com abas: design, armadilhas (argv vazio, chave órfã) e evidência E2E |
 | [`docs/correcoes/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`](docs/correcoes/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md) | Tema: causa raiz (pincéis trocados vs `{ThemeResource}`), pincéis estáveis, matriz 5×5 de transições e limitações |
