@@ -28,8 +28,14 @@ public static class RecoverySnapshotCodec
     public static string Serialize(RecoverySnapshot snapshot)
         => JsonSerializer.Serialize(snapshot);
 
-    public static bool TryDeserialize(string json, out RecoverySnapshot? snapshot)
+    public static bool TryDeserialize(string? json, out RecoverySnapshot? snapshot)
     {
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            snapshot = null;
+            return false;
+        }
+
         try
         {
             snapshot = JsonSerializer.Deserialize<RecoverySnapshot>(json);
