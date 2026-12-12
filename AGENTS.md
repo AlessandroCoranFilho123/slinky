@@ -193,6 +193,10 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 
 ## Regras e convenções
 
+- **COMMIT SEMPRE, SEM PEDIR (regra permanente do Alessandro, 12/12/2026)**:
+  ao concluir qualquer tarefa/alteração, commitar todo o trabalho imediatamente,
+  sem perguntar antes — mesmo que o pedido não tenha mencionado commit.
+  **Push é a única exceção**: nunca fazer `git push` sem autorização explícita.
 - Commits em inglês no formato conventional (`fix:`, `test:`, `chore:`, `docs:`,
   `ci:`), um grupo funcional por commit.
 - Documentação em PT-BR. Um item do checklist só é marcado com evidência (código,
