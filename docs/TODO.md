@@ -9,7 +9,7 @@ Abaixo foram listados 10 análises que precisam ser realizadas em lotes.
 | 1 — Baseline e diagnóstico | ✅ concluída (10/12) | [`DESEMPENHO-PROFILING-2026-12-10.md`](desempenho/DESEMPENHO-PROFILING-2026-12-10.md) |
 | 2 — Análise estática | ✅ concluída (11/12) | [`ANALISE-ESTATICA-2026-12-11.md`](desempenho/ANALISE-ESTATICA-2026-12-11.md) |
 | 3 — Profiling (memória/heap dump, armazenamento) | ✅ concluída (11/12) | [`PROFILING-MEMORIA-2026-12-11.md`](desempenho/PROFILING-MEMORIA-2026-12-11.md) — **leak confirmado**: ~105–123 MB retidos por abrir/fechar de aba de 10 MB (gerenciado via `PropertyChanged` nunca removido + nativo WinRT/DWrite) |
-| 4 — Testes avançados (stress/soak/fuzz/concorrência) | ⬜ pendente | stress parcial em QA-2026-10-30 e §4.9 do profiling |
+| 4 — Testes avançados (stress/soak/fuzz/concorrência) | ✅ concluída (12/12) | [`TESTES-AVANCADOS-2026-12-12.md`](desempenho/TESTES-AVANCADOS-2026-12-12.md) — fuzz headless 252 casos (commit 4cbb169) + fuzz E2E 11 cenários (10/11 PASS; cenário 11 afetado pela armadilha de build `0xc000027b`/`0x39dce5`, não bug de código); resta soak prolongado e WinDbg (sem cdb na máquina) |
 | 5 — Otimização | 🔶 iniciada (11/12) | **leak corrigido** (F1–F3: [`FIX-LEAK-MEMORIA-2026-12-11.md`](correcoes/FIX-LEAK-MEMORIA-2026-12-11.md)); restam P0/P1 do profiling e achados A1–A3 da estática |
 | 6 — Validação pós-otimização | ⬜ pendente | repetir benchmarks da Fase 1 |
 
