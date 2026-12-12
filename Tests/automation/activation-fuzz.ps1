@@ -9,6 +9,7 @@
 # Uso: powershell -ExecutionPolicy Bypass -File Tests\automation\activation-fuzz.ps1
 $ErrorActionPreference = 'Continue'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+Add-Type -AssemblyName System.Windows.Forms
 $fam = '46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj'
 $aumid = "$fam!App"
 $pkg = Get-AppxPackage -Name '46cebc95-b2f1-4e6a-819f-0227204d1c62'
@@ -85,6 +86,22 @@ function Get-EditorText($winEl) {
     $e = Get-Editor $winEl
     if (-not $e) { return $null }
     try { return ($e.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern)).Value } catch { return $null }
+}
+
+# ValuePattern.Value nao reflete o Text de um WinUI TextBox definido
+# programaticamente sem foco do teclado. Fallback: seleciona tudo (Ctrl+A),
+# copia (Ctrl+C) e le o clipboard do Windows.
+function Get-EditorTextViaClipboard($winEl) {
+    $e = Get-Editor $winEl
+    if (-not $e) { return $null }
+    try { $e.SetFocus() } catch {}
+    Start-Sleep -Milliseconds 400
+    $ws = New-Object -ComObject WScript.Shell
+    $ws.SendKeys('^a')
+    Start-Sleep -Milliseconds 200
+    $ws.SendKeys('^c')
+    Start-Sleep -Milliseconds 400
+    try { return [System.Windows.Forms.Clipboard]::GetText() } catch { return $null }
 }
 function Close-App-Graceful {
     $p = Get-Process -Name Slinky -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -240,33 +257,45 @@ $null = Set-EditorText $win $conteudo
 Start-Sleep -Seconds 4   # debounce do autosave (2 s) + folga
 $snapshots = @(Get-ChildItem (Join-Path $ls 'Recovery') -Filter *.json -ErrorAction SilentlyContinue)
 if ($snapshots.Count -eq 0) { Write-Output "FAIL recovery: snapshot nao gravado"; $script:fails++ }
+
+# --- 11a: 'Decidir depois' preserva o snapshot (não consome) ---
 Kill-All
 Start-Sleep -Milliseconds 500
 Start-Process "shell:AppsFolder\$aumid"
 Start-Sleep -Seconds 5
 $p = Assert-Alive 'recovery-1'
+$ok11a = $false
 if ($p) {
     $win = Get-AppWindow $p.Id
     Start-Sleep -Seconds 2
     $decidiu = Click-DialogButton $win 'Decidir depois'
     if (-not $decidiu) { Write-Output "FAIL recovery-1: dialogo nao apareceu"; $script:fails++ }
-    Start-Sleep -Seconds 2
-    $aindaTem = @(Get-ChildItem (Join-Path $ls 'Recovery') -Filter *.json -ErrorAction SilentlyContinue).Count
-    Close-App-Graceful
-    Start-Process "shell:AppsFolder\$aumid"
-    Start-Sleep -Seconds 5
-    $p = Assert-Alive 'recovery-2'
-    if ($p) {
-        $win = Get-AppWindow $p.Id
+    else {
         Start-Sleep -Seconds 2
-        $null = Click-DialogButton $win 'Restaurar'
-        Start-Sleep -Seconds 3
-        $texto = Get-EditorText $win
-        if ($texto -eq $conteudo) { Write-Output "PASS recovery (texto restaurado byte a byte)" }
-        else { Write-Output "FAIL recovery: texto divergente (esperado $($conteudo.Length) chars, obtido $(if ($texto) { $texto.Length } else { 0 }))"; $script:fails++ }
+        $aindaTem = @(Get-ChildItem (Join-Path $ls 'Recovery') -Filter *.json -ErrorAction SilentlyContinue).Count
+        if ($aindaTem -gt 0) { Write-Output "PASS recovery-1: 'Decidir depois' preserva snapshot"; $ok11a = $true }
+        else { Write-Output "FAIL recovery-1: 'Decidir depois' consumiu o snapshot"; $script:fails++ }
     }
-    if ($aindaTem -eq 0) { Write-Output "FAIL recovery: 'Decidir depois' consumiu o snapshot"; $script:fails++ }
+    Kill-All
+    Start-Sleep -Milliseconds 500
 }
+
+# --- 11b: 'Restaurar' restaura o texto byte a byte (kill -9 preserva o snapshot) ---
+Start-Process "shell:AppsFolder\$aumid"
+Start-Sleep -Seconds 5
+$p = Assert-Alive 'recovery-2'
+$ok11b = $false
+if ($p) {
+    $win = Get-AppWindow $p.Id
+    Start-Sleep -Seconds 2
+    $null = Click-DialogButton $win 'Restaurar'
+    Start-Sleep -Seconds 3
+    $texto = Get-EditorTextViaClipboard $win
+    if ($texto -eq $conteudo) { Write-Output "PASS recovery-2: texto restaurado byte a byte"; $ok11b = $true }
+    else { Write-Output "FAIL recovery-2: texto divergente (esperado $($conteudo.Length) chars, obtido $(if ($texto) { $texto.Length } else { 0 }))"; $script:fails++ }
+    Close-App-Graceful
+}
+if ($ok11a -and $ok11b) { Write-Output "PASS recovery (11a + 11b)" }
 
 # ---------- encerramento ----------
 Clean-State

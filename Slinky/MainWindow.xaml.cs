@@ -402,6 +402,7 @@ namespace Slinky
         {
             var recoveredPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var leftovers = await RecoveryService.FindLeftoverSnapshotsAsync();
+
             if (leftovers.Count == 0)
             {
                 return recoveredPaths;
@@ -429,9 +430,12 @@ namespace Slinky
                 {
                     var note = new Note();
                     note.RestoreFromSnapshot(snapshot);
+
                     if (result == ContentDialogResult.Primary)
                     {
-                        await note.TryReattachSavedFileAsync(snapshot);
+                        // Reanexa o arquivo em background: nunca trava o fluxo de restauração
+                        // mesmo se FutureAccessList.GetFileAsync travar (deadlock ou token expirado).
+                        _ = ReattachSavedFileSafelyAsync(note, snapshot);
                     }
                     AddNoteTab(note);
 
@@ -448,6 +452,19 @@ namespace Slinky
             }
 
             return recoveredPaths;
+        }
+
+        /// <summary>Reanexa o arquivo salvo ao snapshot em background: nunca trava a restauração do texto.</summary>
+        private async Task ReattachSavedFileSafelyAsync(Note note, RecoverySnapshot snapshot)
+        {
+            try
+            {
+                await note.TryReattachSavedFileAsync(snapshot);
+            }
+            catch
+            {
+                // Falha na reanexação: a nota fica com o texto do snapshot, sem arquivo vinculado.
+            }
         }
 
         /// <summary>Reopens whatever real files were open last time — a plain convenience, unrelated to crash recovery.</summary>

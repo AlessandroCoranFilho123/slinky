@@ -297,7 +297,7 @@ namespace Slinky.Models
 
             try
             {
-                var reattached = await StorageApplicationPermissions.FutureAccessList.GetFileAsync(snapshot.FileToken!);
+                var reattached = await StorageApplicationPermissions.FutureAccessList.GetFileAsync(snapshot.FileToken!).AsTask().ConfigureAwait(false);
                 if (!RecoveryReattachPolicy.CanReattach(snapshot.FileToken, snapshot.FilePath, reattached.Path))
                 {
                     return false;
