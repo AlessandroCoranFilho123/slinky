@@ -126,4 +126,27 @@ public sealed class PersistenceTests
 
         Assert.Equal(new[] { "C:\\one.txt", "C:\\three.txt" }, result);
     }
+
+    [Fact]
+    public void Encode_NullText_ThrowsArgumentNullException()
+    {
+        Assert.Throws<ArgumentNullException>(() => TextFileCodec.Encode(null!));
+    }
+
+    [Fact]
+    public void Encode_EmptyText_ReturnsEmptyBytes()
+    {
+        var bytes = TextFileCodec.Encode(string.Empty);
+
+        Assert.Empty(bytes);
+    }
+
+    [Fact]
+    public void RoundTrip_NonExistentDirectory_ThrowsDirectoryNotFoundException()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"slinky-nonexistent-{Guid.NewGuid():N}/arquivo.txt");
+        var bytes = TextFileCodec.Encode("conteudo", TextEncodingKind.Utf8, false, LineEndingKind.CrLf);
+
+        Assert.Throws<DirectoryNotFoundException>(() => File.WriteAllBytes(path, bytes));
+    }
 }

@@ -22,6 +22,17 @@ namespace Slinky.Tests
         }
 
         [Fact]
+        public void QuotedPathWithInternalQuoteIsParsed()
+        {
+            // Uma aspa interna fecha o campo entre aspas; o restante é tratado como
+            // candidato separado. O caminho com aspa interna não deve ser devolvido
+            // inteiro, mas o parsing não deve lançar.
+            var result = LaunchArgs.ExtractFilePath("\"C:/a\"b.txt\"", _ => true);
+            Assert.NotNull(result);
+            Assert.NotEqual("C:/a\"b.txt\"", result);
+        }
+
+        [Fact]
         public void FirstExistingPathWins()
         {
             var args = "\"C:/a.txt\" \"C:/b.txt\"";

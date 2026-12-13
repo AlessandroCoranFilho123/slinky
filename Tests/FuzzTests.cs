@@ -117,7 +117,7 @@ public sealed class FuzzTests
     {
         // contrato de QA-2026-10-30: 1252 usa ExceptionFallback na codificação —
         // caracteres fora da tabela estouram (o chamador reporta LastError).
-        Assert.ThrowsAny<Exception>(() => TextFileCodec.Encode("漢字", TextEncodingKind.Windows1252));
+        Assert.Throws<EncoderFallbackException>(() => TextFileCodec.Encode("漢字", TextEncodingKind.Windows1252));
     }
 
     [Fact]
