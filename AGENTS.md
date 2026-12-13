@@ -15,8 +15,17 @@ conteúdo não salvo. Detalhes: [`README.md`](README.md) e
 
 - `Slinky/` — app WinUI 3 (`Slinky.csproj`, `Package.appxmanifest`, serviços de
   sessão, recovery, arquivos recentes e tema).
-- `Tests/` — xUnit headless (`Slinky.Tests.csproj`): persistência, busca, contraste,
-  paginação, estados de aba e temas. Nenhum teste instancia janelas WinUI.
+- `Tests/Slinky.Tests.csproj` — xUnit headless (`net10.0`, sem WinUI): persistência,
+  busca, contraste, paginação, estado de aba, temas. Zero dependência de XAML/WinRT;
+  roda em qualquer ambiente.
+- `Tests/Slinky.IntegrationTests/` — xUnit WinUI (`net10.0-windows10.0.19041.0`,
+  sem `UseWinUI`): serviços de armazenamento WinRT reais contra pasta temporária
+  isolada (recovery, sessão, arquivos recentes, código de texto). Não instancia
+  janelas WinUI.
+- `Tests/Slinky.UITests/` — xUnit WinUI (`net10.0-windows10.0.19041.0`, com
+  `UseWinUI=true`): instancia `NotePage` e testa interação de UI real — teclado
+  (Tab, Ctrl+V, Shift+Insert), colagem (Paste/Copy/Cut), zoom (FontSize), busca,
+  foco. Cobrem regressões de comportamento que o headless não alcança.
 - `scripts/` — `Prepare-DevelopmentCertificate.ps1` (cert local `CN=Alessandro`),
   `Install-Slinky.ps1` (instala bundle de release, exige UAC — publicado como asset `Install-Slinky.ps1`)
   e `Remove-StaleSlinkyOpenWith.ps1` (limpa entradas antigas do Slinky em “Abrir com”).

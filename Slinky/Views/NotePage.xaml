@@ -78,7 +78,7 @@
              No border from a click (see NotePageRoot_Tapped) — but Tab-key navigation still
              shows one, via GotFocus/LostFocus below, so keyboard-only use isn't left guessing
              where focus is. -->
-        <TextBox x:Name="NoteEditor"
+        <TextBox x:Name="NoteEditor" x:FieldModifier="internal"
                  TextChanged="NoteEditor_TextChanged"
                  GotFocus="NoteEditor_GotFocus"
                  LostFocus="NoteEditor_LostFocus"

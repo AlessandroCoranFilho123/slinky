@@ -27,6 +27,7 @@
       UI classes remain covered by the app build and the Windows smoke run.
     -->
     <Compile Remove=".\Slinky.IntegrationTests\**" />
+    <Compile Remove=".\Slinky.UITests\**" />
     <Compile Include="..\Slinky\AppTheme.cs" Link="Linked\AppTheme.cs" />
     <Compile Include="..\Slinky\LaunchArgs.cs" Link="Linked\LaunchArgs.cs" />
     <Compile Include="..\Slinky\ExternalOpenQueuePolicy.cs" Link="Linked\ExternalOpenQueuePolicy.cs" />
