@@ -1,10 +1,10 @@
 using System;
 using System.Threading.Tasks;
+using Slinky.Models;
+using Slinky.Views;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Foundation;
 using Xunit;
-using Slinky.Models;
-using Slinky.Views;
 
 namespace Slinky.UITests
 {

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using System.Threading;
-using Windows.Storage;
+using System.Threading.Tasks;
 using Slinky;
+using Windows.Storage;
 
 namespace Slinky.Services
 {

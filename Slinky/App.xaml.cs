@@ -1,11 +1,11 @@
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Slinky.Services;
 using Windows.Storage;
 
@@ -14,7 +14,7 @@ namespace Slinky
     /// <summary>
     /// Provides application-specific behavior to supplement the default Application class.
     /// </summary>
-    
+
     public partial class App : Application
     {
 
@@ -260,14 +260,14 @@ namespace Slinky
             {
                 try
                 {
-                var dialog = new ContentDialog
-                {
-                    XamlRoot = root.XamlRoot,
-                    Title = "Ocorreu um erro inesperado",
-                    Content = "O erro foi registrado em crash.log. Algumas operações podem não estar disponíveis; salve seu trabalho e reinicie o Slinky.",
-                    CloseButtonText = "OK",
-                    RequestedTheme = ThemeService.Instance.ElementTheme
-                };
+                    var dialog = new ContentDialog
+                    {
+                        XamlRoot = root.XamlRoot,
+                        Title = "Ocorreu um erro inesperado",
+                        Content = "O erro foi registrado em crash.log. Algumas operações podem não estar disponíveis; salve seu trabalho e reinicie o Slinky.",
+                        CloseButtonText = "OK",
+                        RequestedTheme = ThemeService.Instance.ElementTheme
+                    };
                     await DialogCoordinator.ShowAsync(dialog, ThemeService.Instance.ElementTheme);
                 }
                 catch

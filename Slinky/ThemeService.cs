@@ -1,11 +1,11 @@
 using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using Windows.UI;
-using Windows.Storage;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
+using Windows.Storage;
+using Windows.UI;
 
 namespace Slinky.Services
 {

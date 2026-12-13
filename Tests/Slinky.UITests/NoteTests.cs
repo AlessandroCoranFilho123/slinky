@@ -1,9 +1,9 @@
 using System;
 using System.IO;
 using System.Threading.Tasks;
+using Slinky.Models;
 using Windows.Storage;
 using Xunit;
-using Slinky.Models;
 
 namespace Slinky.UITests
 {

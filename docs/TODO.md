@@ -11,7 +11,7 @@ Abaixo foram listados 10 análises que precisam ser realizadas em lotes.
 | 3 — Profiling (memória/heap dump, armazenamento) | ✅ concluída (11/12) | [`PROFILING-MEMORIA-2026-12-11.md`](desempenho/PROFILING-MEMORIA-2026-12-11.md) — **leak confirmado**: ~105–123 MB retidos por abrir/fechar de aba de 10 MB (gerenciado via `PropertyChanged` nunca removido + nativo WinRT/DWrite) |
 | 4 — Testes avançados (stress/soak/fuzz/concorrência) | ✅ concluída (12/12) | [`TESTES-AVANCADOS-2026-12-12.md`](desempenho/TESTES-AVANCADOS-2026-12-12.md) — fuzz headless 252 casos (commit 4cbb169) + fuzz E2E 11 cenários (10/11 PASS; cenário 11 afetado pela armadilha de build `0xc000027b`/`0x39dce5`, não bug de código); resta soak prolongado e WinDbg (sem cdb na máquina) |
 | 5 — Otimização | ✅ concluída (12/12) | **leak corrigido** (F1–F3: [`FIX-LEAK-MEMORIA-2026-12-11.md`](correcoes/FIX-LEAK-MEMORIA-2026-12-11.md)); A1–A3 da estática corrigidos ([`ANALISE-ESTATICA-2026-12-11.md`](desempenho/ANALISE-ESTATICA-2026-12-11.md)): `Paste()` virou `async Task` com try/catch, 49 violações de formatação zeradas via `dotnet format`, `.editorconfig` adicionado; pacotes de teste atualizados (Test.Sdk 18.13, xunit.runner 4.0.2) |
-| 6 — Validação pós-otimização | ⬜ pendente | repetir benchmarks da Fase 1 |
+| 6 — Validação pós-otimização | ✅ concluída (12/12) | [`VALIDACAO-POS-OTIMIZACAO-2026-12-12.md`](desempenho/VALIDACAO-POS-OTIMIZACAO-2026-12-12.md) — benchmarks da Fase 1 repetidos; sem regressão; 356/356 testes aprovados; build limpo; 0 violações de formatação; 0 pacotes vulneráveis |
 
 
 
