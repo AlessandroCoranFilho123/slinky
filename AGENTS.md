@@ -36,7 +36,7 @@ conteúdo não salvo. Detalhes: [`README.md`](README.md) e
 - `.github/workflows/release.yml` — packages assinados por arquitetura
   (cert efêmero `CN=Slinky Release`) publicados como release com `Slinky-Release.cer`.
 
-## Ambiente (máquina do Alessandro, verificado em 28/10/2026)
+## Ambiente (máquina do Alessandro, verificado em 12/12/2026)
 
 - Windows 10 19045 x64; shell Git Bash.
 - .NET SDKs locais: `10.0.401` e `11.0.100-rc.2`; alvo `net10.0-windows10.0.19041.0` (mínimo 17763).
@@ -90,7 +90,7 @@ Start-Process 'shell:AppsFolder\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90
 Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 `PRI249 DESKTOP-EVENTLOG-INSTRUMENTATION`.
 
-## Estado atual (11/12/2026)
+## Estado atual (12/12/2026)
 
 - Plano de correções (`docs/arquivados/PLANO-CORRECOES-E-CHECKLIST.md`): **100% concluído**,
   incluindo o smoke UI completo (automação UIA/SendInput) e a correção de dois

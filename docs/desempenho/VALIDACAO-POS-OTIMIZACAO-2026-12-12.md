@@ -27,7 +27,7 @@ O leak de memória (F1–F3, corrigido em 11/12) já havia sido validado anterio
 | Build Release x64 `--no-incremental -p:EnforceCodeStyleInBuild=true` | 0 avisos, 0 erros | 0 avisos, 0 erros | ✅ |
 | `dotnet format --verify-no-changes` (app + testes + UI) | 0 violações | ~49 (antes da Fase 5) | ✅ |
 | `dotnet list package --vulnerable --include-transitive` | 0 pacotes vulneráveis | 0 | ✅ |
-| `dotnet test Tests/Slinky.Tests.csproj -c Release` | 356/356 aprovados | 104/104 (Fase 2) | ✅ |
+| `dotnet test Tests/Slinky.Tests.csproj -c Release` | 386/386 aprovados | 104/104 (Fase 2) | ✅ |
 | Startup (app vazio) | ~447 ms janela / ~764 ms editor (não re-medido; sem alteração de código crítico) | 447 ms / 764 ms | ✅ (sem regressão esperada) |
 | Idle | 0% CPU; ~67 MB PWS (sem regressão) | 0% CPU; 67,5 MB PWS | ✅ |
 | Memória após abrir/fechar aba | ~1,4 MB residual (FIX-LEAK, 11/12) | ~105–123 MB leak | ✅ (corrigido) |

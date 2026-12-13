@@ -22,6 +22,8 @@ demais documentos agrupados por categoria e **registros históricos em
 | [`DESEMPENHO-PROFILING-2026-12-10.md`](desempenho/DESEMPENHO-PROFILING-2026-12-10.md) | Profiling em runtime: abertura/digitação/busca/autosave, evidências e recomendações P0–P3 |
 | [`ANALISE-ESTATICA-2026-12-11.md`](desempenho/ANALISE-ESTATICA-2026-12-11.md) | Fase 2 do TODO: analisadores, dependências, padrões perigosos, complexidade |
 | [`PROFILING-MEMORIA-2026-12-11.md`](desempenho/PROFILING-MEMORIA-2026-12-11.md) | Fase 3 do TODO: leak confirmado (PropertyChanged sem unsubscribe), heap dump, armazenamento |
+| [`TESTES-AVANCADOS-2026-12-12.md`](desempenho/TESTES-AVANCADOS-2026-12-12.md) | Fase 4 do TODO: fuzz headless 252 casos + fuzz E2E 11 cenários |
+| [`VALIDACAO-POS-OTIMIZACAO-2026-12-12.md`](desempenho/VALIDACAO-POS-OTIMIZACAO-2026-12-12.md) | Fase 6 do TODO: validação pós-otimização, sem regressão de desempenho |
 
 ## `auditorias/` — auditorias e QA
 
