@@ -1,9 +1,37 @@
 # Release notes — Slinky
 
 Este arquivo é a fonte única das notas de release. O workflow `release.yml` o usa
-como `body_path` (com `generate_release_notes: false` — a action v2 substituía o
-corpo curado pelo changelog automático). **Atualize a seção da nova release aqui
-antes de criar a tag.**
+como `body` via `GITHUB_OUTPUT` (action `softprops/action-gh-release@v3` — veja
+`.github/workflows/release.yml`, steps "Ler release notes curadas" e "Publicar
+release"). **Atualize a seção da nova release aqui antes de criar a tag.**
+O `body_path` da action v2 foi ignorado nas releases v1.0.4/v1.0.5 (corpo
+publicado vazio) — este caminho via GITHUB_OUTPUT evita o problema.
+`generate_release_notes: false` de propósito: na v2 ele também substituía o
+corpo curado pelo changelog automático (observado em v1.0.4).
+
+## v1.0.16
+
+**Correções de robustez e higiene (Fase 5 da otimização)**
+
+- **Colagem (Paste) não trava mais o app**: `NotePage.Paste()` passou de
+  `async void` para `async Task` com `try/catch`. O clipboard é recurso
+  compartilhado e best-effort — exceções nele não vão mais para o
+  `App_UnhandledException` (crash.log + diálogo de erro).
+- **Formatação de código padronizada**: 49 violações de whitespace zeradas via
+  `dotnet format` em `TextFileCodec.cs` e `App.xaml.cs`.
+- **`.editorconfig` adicionado** na raiz: indentação de 4 espaços, namespace
+  file-scoped, CRLF, regras de estilo C#. Gate `dotnet format
+  --verify-no-changes` está pronto para ser adicionado à CI.
+- **Pacotes de teste atualizados**: `Microsoft.NET.Test.Sdk` 18.12 → 18.13,
+  `xunit.runner.visualstudio` 4.0.1 → 4.0.2.
+
+**Validação pós-otimização (Fase 6)**
+
+- Benchmarks da Fase 1 repetidos: sem regressão de desempenho.
+- 386 testes headless aprovados (eram 356; +30 novos: paleta de cores exata,
+  caminhos com aspas, fallback Windows-1252, `EncoderFallbackException`
+  específico, entradas inválidas de codec, `NotePage` e `Note` em UI).
+- Build Release x64: 0 avisos, 0 erros; 0 pacotes vulneráveis.
 
 ## v1.0.15
 
@@ -206,7 +234,7 @@ antes de criar a tag.**
 
 - Novo projeto de testes de integração (`Slinky.IntegrationTests`): 8 testes
   determinísticos de corrida/sessão/recovery contra pasta de estado real isolada
-  (76 testes headless + 8 de integração, todos verdes no .NET 10).
+  (386 testes headless + 8 de integração, todos verdes no .NET 10).
 - Auditoria de codificações, arquivos grandes, stress e segurança registrada em
   `docs/auditorias/QA-2026-10-30.md`.
 

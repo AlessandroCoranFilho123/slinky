@@ -69,8 +69,15 @@ dotnet build Slinky/Slinky.csproj -c Release --no-restore \
   -p:PublishTrimmed=false -p:WindowsAppSDKSelfContained=true \
   -p:AppxPackageSigningEnabled=true \
   -p:PackageCertificateThumbprint=307E3EC24E852C4588156FDB999433A1CCC11BC0
-# Saída: Slinky/AppPackages/Slinky_1.0.12.0_Test/*.msixbundle
+# Saída: Slinky/AppPackages/Slinky_1.0.16.0_Test/*.msixbundle
 ```
+
+**Armadilha de build do XamlCompiler**: se o XamlCompiler falhar em qualquer
+build (aviso MSB3073), NÃO gere o pacote sobre o `obj/` existente — ele será
+empacotado com XAML inconsistente e crashará no startup (`0xc000027b`,
+offset `0x39dce5`). Sempre rode `--no-incremental` (ou limpe `obj/`) após
+qualquer falha do XamlCompiler antes de gerar o MSIX. Veja
+`docs/correcoes/FIX-LEAK-MEMORIA-2026-12-11.md` seção 4.
 
 Instalação e lançamento (PowerShell) — leia [`docs/INSTALACAO-MSIX.md`](docs/INSTALACAO-MSIX.md)
 antes de instalar pela primeira vez:
@@ -116,18 +123,24 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   apontando para o Notepad; `UserChoice` não pode ser automatizado.
 - **Plano de otimização (`docs/TODO.md`, 11/12)**: Fases 1–3 concluídas —
   baseline/profiling (`DESEMPENHO-PROFILING-2026-12-10.md`), análise estática
-  (`ANALISE-ESTATICA-2026-12-11.md`: 0 warnings, 0 pacotes vulneráveis, 104/104
+  (`ANALISE-ESTATICA-2026-12-11.md`: 0 warnings, 0 pacotes vulneráveis, 386/386
   testes) e profiling de memória (`PROFILING-MEMORIA-2026-12-11.md`).
   **Leak confirmado** (Fase 3): cada abrir/fechar de aba com arquivo retém
   ~105–123 MB (string UTF-16 + visual tree WinRT) porque `Note.PropertyChanged`
   nunca é removido (`MainWindow.xaml.cs:529/555` + x:Bind em `NotePage.g.cs`);
-  abas em branco não disparam. Correção planejada para a Fase 5 (F1–F5).
+  abas em branco não disparam. Correção aplicada na Fase 5 (F1–F3,
+  `docs/correcoes/FIX-LEAK-MEMORIA-2026-12-11.md`): `NotePage.ReleaseForClose()`,
+  handlers nomeados com `-=` no `RemoveTab`, `Note.StopAutosave()`,
+  `GC.Collect` não-bloqueante para docs >5 MB. Gerenciado ocioso pós-ciclos:
+  62–82 MB → **1,4 MB**; residual nativo é platô (não linear). Harness de ciclos
+  em `%TEMP%\opencode\slinky-mem\scripts\` (ativação por arquivo + UIA Invoke,
+  sem foco; reusar na Fase 5 como critério de aceite).
   Achados de estática para a Fase 5: A1 `Paste()` async void (crash via
   clipboard), A2 49 violações de formatação em 2 arquivos, A3 `.editorconfig`
-  ausente. Crash 0xc000027b observado às 12:54 sem crash.log (não reproduzido —
-  fuzz na Fase 4). Harness de ciclos em `%TEMP%\opencode\slinky-mem\scripts\`
-  (ativação por arquivo + UIA Invoke, sem foco; reusar na Fase 5 como critério
-  de aceite).
+  ausente — **todos corrigidos na Fase 5** (commit `af9d62a`): `Paste()` virou
+  `async Task` com `try/catch`, 49 violações zeradas via `dotnet format`,
+  `.editorconfig` adicionado. Crash 0xc000027b observado às 12:54 sem crash.log
+  (não reproduzido — fuzz na Fase 4).
 - **Tema: pincéis estáveis (20/11, `docs/correcoes/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`)**:
   causa raiz dos bugs de cor (hover do "X" preso, "+" com paleta velha, transições
   no mesmo grupo claro/escuro) era `ThemeService.Apply` criar pincéis novos a cada
@@ -195,7 +208,7 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   partida aquecida ~0,4 s até janela / ~0,65 s até editor; 204 MB instalados
   (self-contained).
 - Pacote instalado nesta máquina:
-  `46cebc95-b2f1-4e6a-819f-0227204d1c62_1.0.15.0_x64__1xsa4dc8b90qj`
+  `46cebc95-b2f1-4e6a-819f-0227204d1c62_1.0.16.0_x64__1xsa4dc8b90qj`
   (publisher `CN=Alessandro`, assinatura Developer). O AUMID da seção anterior
   corresponde a essa família.
 - Histórico e causas raiz dos erros de instalação: `docs/INSTALACAO-MSIX.md`.

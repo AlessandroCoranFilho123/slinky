@@ -65,7 +65,7 @@ manualmente do layout seria frágil (quebra a cada atualização do SDK) — nã
 |---|---:|---:|---|
 | Self-contained (atual, release) | 204 MB | 81,4 MB | nenhum |
 | FDD (dependente do runtime WinAppSDK) | 108 MB | ~43 MB | Windows App SDK 1.8 instalado |
-| FDD completa (dependente também do .NET) | **37 MB** | **10,2 MB** | .NET 8 Desktop Runtime + WinAppSDK 1.8 |
+| FDD completa (dependente também do .NET) | **37 MB** | **10,2 MB** | .NET 10 Desktop Runtime + WinAppSDK 1.8 |
 
 A variante FDD completa foi **construída, instalada e testada nesta máquina**
 (ambos os runtimes presentes): abriu em 1028 ms, Private Working Set 50,5 MB,
@@ -81,7 +81,7 @@ dotnet build Slinky/Slinky.csproj -c Release \
 
 **Decisão: a release continua self-contained.** O FDD reduz o download para
 ~10 MB, mas exige que o usuário tenha (ou instale) o runtime do Windows App SDK e
-o .NET 8 Desktop Runtime — um pacote de ~204 MB instalados que passa a viver no
+o .NET 10 Desktop Runtime — um pacote de ~204 MB instalados que passa a viver no
 sistema. Para distribuição pública sem pré-requisitos, self-contained é a escolha
 correta; o FDD fica documentado para quem distribui em ambientes controlados.
 
