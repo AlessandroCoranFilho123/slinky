@@ -82,13 +82,37 @@ namespace Slinky.Views
         /// </summary>
         private void NoteEditor_KeyDown(object sender, KeyRoutedEventArgs e)
         {
-            if (e.Key != Windows.System.VirtualKey.Tab)
+            var ctrl = Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(
+                Windows.System.VirtualKey.Control);
+            var isCtrlDown = (ctrl & Windows.UI.Core.CoreVirtualKeyStates.Down) == Windows.UI.Core.CoreVirtualKeyStates.Down;
+
+            // Colagem via teclado (Ctrl+V / Shift+Insert) forçada a texto puro:
+            // o TextBox nativo pode preservar o tamanho de fonte do clipboard
+            // (RTF/HTML) ao colar de outra aplicação, deixando o texto colado
+            // em tamanho diferente do editor. Delegamos para Paste(), que usa
+            // GetTextAsync() (texto puro) e insere no FontSize corrente do editor.
+            if (isCtrlDown && e.Key == Windows.System.VirtualKey.V)
             {
+                Paste();
+                e.Handled = true;
                 return;
             }
 
             var shift = Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(
                 Windows.System.VirtualKey.Shift);
+            if (e.Key == Windows.System.VirtualKey.Insert &&
+                (shift & Windows.UI.Core.CoreVirtualKeyStates.Down) == Windows.UI.Core.CoreVirtualKeyStates.Down)
+            {
+                Paste();
+                e.Handled = true;
+                return;
+            }
+
+            if (e.Key != Windows.System.VirtualKey.Tab)
+            {
+                return;
+            }
+
             if ((shift & Windows.UI.Core.CoreVirtualKeyStates.Down) == Windows.UI.Core.CoreVirtualKeyStates.Down)
             {
                 return;
