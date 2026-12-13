@@ -1,13 +1,13 @@
+using System;
+using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using System;
-using System.Threading.Tasks;
 using Slinky;
+using Slinky.Diagnostics;
 using Slinky.Models;
 using Slinky.Services;
-using Slinky.Diagnostics;
 using Windows.ApplicationModel.DataTransfer;
 
 namespace Slinky.Views
@@ -367,16 +367,24 @@ namespace Slinky.Views
             NoteEditor.SelectedText = string.Empty;
         }
 
-        public async void Paste()
+        public async Task Paste()
         {
-            var dataPackageView = Clipboard.GetContent();
-            if (!dataPackageView.Contains(StandardDataFormats.Text))
+            try
             {
-                return;
-            }
+                var dataPackageView = Clipboard.GetContent();
+                if (!dataPackageView.Contains(StandardDataFormats.Text))
+                {
+                    return;
+                }
 
-            var text = await dataPackageView.GetTextAsync();
-            NoteEditor.SelectedText = text;
+                var text = await dataPackageView.GetTextAsync();
+                NoteEditor.SelectedText = text;
+            }
+            catch
+            {
+                // Clipboard é recurso compartilhado e best-effort: falha aqui
+                // não deve travar o editor (ver auditoria de estática A1).
+            }
         }
 
         public void DeleteSelection() => NoteEditor.SelectedText = string.Empty;

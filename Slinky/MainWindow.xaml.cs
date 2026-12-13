@@ -1,24 +1,24 @@
-﻿using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Printing;
-using Microsoft.UI.Windowing;
-using Slinky.Models;
-using Slinky.Services;
-using Slinky.Views;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
+using Microsoft.UI;
+using Microsoft.UI.Windowing;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Printing;
+using Slinky.Models;
+using Slinky.Services;
+using Slinky.Views;
 using Windows.Graphics.Printing;
 using Windows.Storage;
 using Windows.Storage.Pickers;
 using Windows.System;
 using Windows.UI;
-using Microsoft.UI;
 
 namespace Slinky
 {
@@ -1028,7 +1028,14 @@ namespace Slinky
         private void RedoMenuItem_Click(object sender, RoutedEventArgs e) => GetActiveNotePage()?.Redo();
         private void CutMenuItem_Click(object sender, RoutedEventArgs e) => GetActiveNotePage()?.Cut();
         private void CopyMenuItem_Click(object sender, RoutedEventArgs e) => GetActiveNotePage()?.Copy();
-        private void PasteMenuItem_Click(object sender, RoutedEventArgs e) => GetActiveNotePage()?.Paste();
+        private async void PasteMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            var page = GetActiveNotePage();
+            if (page is not null)
+            {
+                await page.Paste();
+            }
+        }
         private void DeleteSelectionMenuItem_Click(object sender, RoutedEventArgs e) => GetActiveNotePage()?.DeleteSelection();
         private void SelectAllMenuItem_Click(object sender, RoutedEventArgs e) => GetActiveNotePage()?.SelectAllText();
         private void ZoomInMenuItem_Click(object sender, RoutedEventArgs e) => GetActiveNotePage()?.ZoomIn();

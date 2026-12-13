@@ -1,0 +1,58 @@
+# EditorConfig — Slinky
+# https://editorconfig.org/
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.cs]
+csharp_style_var_for_built_in_types = false
+csharp_style_var_when_type_is_apparent = true
+csharp_style_expression_bodied_methods = false
+csharp_style_expression_bodied_constructors = false
+csharp_style_expression_bodied_operators = false
+csharp_style_expression_bodied_properties = false
+csharp_style_expression_bodied_indexers = false
+csharp_style_expression_bodied_accessors = false
+csharp_style_expression_bodied_lambdas = true
+csharp_style_expression_bodied_local_functions = false
+csharp_style_pattern_matching_over_is_with_cast_check = true
+csharp_style_pattern_matching_over_is_with_not_equal = true
+csharp_prefer_braces = true
+csharp_preserve_single_line_blocks = true
+csharp_prefer_static_local_function = true
+dotnet_sort_system_directives_first = true
+dotnet_style_operator_placement = same_line
+dotnet_style_require_accessibility_modifiers = always
+dotnet_style_readonly_field = true
+dotnet_style_definition_parameter_type = coalesce_expression
+dotnet_style_object_initializer = true
+dotnet_style_collection_initializer = true
+dotnet_style_coalesce_expression = true
+dotnet_style_null_propagation = true
+dotnet_style_explicit_tuple_names = true
+dotnet_style_prefer_inferred_tuple_names = true
+dotnet_style_prefer_inferred_anonymous_type_member_names = true
+dotnet_style_prefer_auto_properties = true
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true
+dotnet_style_prefer_conditional_expression_over_assignment = true
+dotnet_style_prefer_conditional_expression_over_return = true
+dotnet_style_prefer_switch_expression = true
+dotnet_style_prefer_expression_bodied_accessors = false
+dotnet_style_prefer_expression_bodied_methods = false
+dotnet_style_property_get_requires_benefit = true
+dotnet_style_namespace_declarations = file_scoped
+dotnet_style_require_accessibility_modifiers = always
+dotnet_diagnostic.IDE0055.severity = suggestion
+dotnet_diagnostic.IDE0059.severity = suggestion
+dotnet_diagnostic.IDE0060.severity = suggestion
+
+[*.{csproj,props,targets,config,json,xml,md}]
+indent_style = space
+indent_size = 2
