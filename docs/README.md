@@ -59,3 +59,6 @@ demais documentos agrupados por categoria e **registros históricos em
 
 - [`smoke-fotos/`](smoke-fotos/) — capturas de tela por data usadas como
   evidência pelos registros acima (paths estáveis; não mover).
+- [`assets/readme/`](assets/readme/) — capturas do app (1200×624, um por tema)
+  exibidas no `README.md` da raiz; regenerar com um script de captura não
+  destrutivo (instância viva, abas de amostra em `%TEMP%`, estado restaurado).

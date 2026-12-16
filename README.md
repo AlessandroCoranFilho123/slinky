@@ -1,6 +1,10 @@
 # Slinky
 
+[![Site](https://img.shields.io/badge/site-slinky--site.vercel.app-c8401f)](https://slinky-site.vercel.app/)
+
 Um editor de texto leve para Windows, feito com WinUI 3. Nasceu da vontade de ter algo do tamanho e da simplicidade do Bloco de Notas clássico, com suporte nativo a `.txt` e abas, em vez de uma janela por arquivo.
+
+![Janela principal do Slinky: abas, superfície de edição e barra de status](docs/assets/readme/editor-claro.png)
 
 ## Funcionalidades
 
@@ -13,6 +17,19 @@ Um editor de texto leve para Windows, feito com WinUI 3. Nasceu da vontade de te
 - Recuperação automática de conteúdo não salvo após fechamento inesperado, reconectada ao arquivo original.
 - Barra de status do editor (linha/coluna, codificação, fim de linha, quantidade de caracteres) e título da janela acompanhando a aba ativa.
 - Menu completo (Arquivo / Editar) com atalhos de teclado reais.
+
+## Temas
+
+Cinco temas com contraste WCAG AA verificado — o tema claro está na captura acima; os demais:
+
+<p>
+  <img src="docs/assets/readme/tema-amarelado.png" alt="Tema amarelado" width="48%">
+  <img src="docs/assets/readme/tema-escuro.png" alt="Tema escuro" width="48%">
+</p>
+<p>
+  <img src="docs/assets/readme/tema-azulado.png" alt="Tema azulado" width="48%">
+  <img src="docs/assets/readme/tema-dracula.png" alt="Tema Dracula" width="48%">
+</p>
 
 ## Como compilar
 
