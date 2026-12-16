@@ -1,6 +1,8 @@
 # Slinky
 
-[![Site](https://img.shields.io/badge/site-slinky--site.vercel.app-c8401f)](https://slinky-site.vercel.app/)
+<p align="center">
+  <img src="https://img.shields.io/badge/SITE-c8401f?style=for-the-badge" alt="SITE">
+</p>
 
 Um editor de texto leve para Windows, feito com WinUI 3. Nasceu da vontade de ter algo do tamanho e da simplicidade do Bloco de Notas clássico, com suporte nativo a `.txt` e abas, em vez de uma janela por arquivo.
 
