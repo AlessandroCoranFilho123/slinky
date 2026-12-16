@@ -17,8 +17,12 @@
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="#recursos">Recursos</a>
         <a href="#temas">Temas</a>
+        <a href="#stack">Stack</a>
         <a href="#download">Download</a>
       </nav>
+      <a class="github-link" href="https://github.com/AlessandroCoranFilho123/Slinky" target="_blank" rel="noopener noreferrer" aria-label="GitHub do projeto Slinky" title="GitHub do projeto">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
       <button class="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false">
         <span aria-hidden="true">☼</span>
         <span class="toggle-label">Tema</span>
@@ -98,6 +102,57 @@
         </div>
       </section>
 
+      <section id="stack" class="stack-section section-shell">
+        <div class="section-intro">
+          <p class="eyebrow">Por baixo do capô</p>
+          <h2>Stack <em>transparente.</em></h2>
+        </div>
+        <p class="section-copy">O Slinky é construído só com ferramentas nativas do ecossistema .NET — nada de Electron, nada de dependências pesadas. Código aberto, do installador à esteira de release.</p>
+        <div class="stack-grid">
+          <article class="stack-card">
+            <h3>C# / .NET 10</h3>
+            <p>Linguagem e runtime mais atuais, com tipagem estrita e build rápido.</p>
+            <span class="stack-tag">net10.0-windows</span>
+          </article>
+          <article class="stack-card">
+            <h3>WinUI 3</h3>
+            <p>Interface Fluent nativa do Windows, sem camada web embutida.</p>
+            <span class="stack-tag">XAML · Fluent</span>
+          </article>
+          <article class="stack-card">
+            <h3>Windows App SDK</h3>
+            <p>Referências granulares (sem AI/Widgets) para um pacote enxuto.</p>
+            <span class="stack-tag">1.8.x</span>
+          </article>
+          <article class="stack-card">
+            <h3>MSIX</h3>
+            <p>Distribuição assinada e self-contained, instalável fora da Store.</p>
+            <span class="stack-tag">x86 · x64 · ARM64</span>
+          </article>
+          <article class="stack-card">
+            <h3>xUnit</h3>
+            <p>Testes headless, de integração e de UI cobrindo persistência, temas e acessibilidade.</p>
+            <span class="stack-tag">386+ testes</span>
+          </article>
+          <article class="stack-card">
+            <h3>GitHub Actions</h3>
+            <p>CI que builda, testa e publica releases assinadas por arquitetura.</p>
+            <span class="stack-tag">yml</span>
+          </article>
+          <article class="stack-card">
+            <h3>PowerShell</h3>
+            <p>Scripts de instalação, certificado local e automação de smoke tests.</p>
+            <span class="stack-tag">ps1</span>
+          </article>
+          <article class="stack-card">
+            <h3>Acessibilidade</h3>
+            <p>Contraste WCAG AA em todos os cinco temas, verificado por teste.</p>
+            <span class="stack-tag">WCAG AA</span>
+          </article>
+        </div>
+        <a class="text-link stack-link" href="https://github.com/AlessandroCoranFilho123/Slinky" target="_blank" rel="noopener noreferrer">Ver o código no GitHub <span>→</span></a>
+      </section>
+
       <section id="download" class="download-section section-shell">
         <div class="download-card">
           <div><p class="eyebrow">Pronto para começar?</p><h2>Abra uma nota.<br><em>E deixe o resto de lado.</em></h2></div>
@@ -109,7 +164,12 @@
     <footer class="site-footer section-shell">
       <div class="brand"><img src="assets/logo.png" alt=""><span>Slinky</span></div>
       <p>Texto simples para pensamentos que não são.</p>
-      <span>© 2026 · MIT</span>
+      <div class="footer-right">
+        <a class="github-link" href="https://github.com/AlessandroCoranFilho123/Slinky" target="_blank" rel="noopener noreferrer" aria-label="GitHub do projeto Slinky" title="GitHub do projeto">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+        <span>© 2026 · MIT</span>
+      </div>
     </footer>
     <script src="script.js"></script>
   </body>
