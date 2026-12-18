@@ -10,6 +10,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Printing;
 using Slinky.Models;
 using Slinky.Services;
@@ -69,6 +70,14 @@ namespace Slinky
             };
             InstallTabBrushesOnce();
             ApplyElementTheme();
+
+            // The TabViewListView template animates every tab added/removed
+            // (AddDeleteThemeTransition, ContentThemeTransition, ReorderThemeTransition,
+            // EntranceThemeTransition), which is what delayed the new tab from
+            // click to visible/selected. Tabs are a plain list here: no animation.
+            NotesTabView.ApplyTemplate();
+            DisableTabStripAnimations();
+            NotesTabView.Loaded += (s, e) => DisableTabStripAnimations();
 
             try
             {
@@ -307,6 +316,40 @@ namespace Slinky
         ("TabViewScrollButtonForegroundPointerOver", 2),
         ("TabViewScrollButtonForegroundPressed", 2),
         };
+
+        /// <summary>
+        /// Clears the tab list's item container transitions. The WinUI TabViewListView
+        /// template animates every added/removed/reordered tab (AddDelete, Content,
+        /// Reorder and Entrance theme transitions); while they run, a new tab is not
+        /// yet visible/selected, which is the click-to-tab delay. The tab strip is a
+        /// plain list here, so the animations are dropped entirely.
+        /// </summary>
+        private void DisableTabStripAnimations()
+        {
+            if (FindDescendant<ListView>(NotesTabView) is ListView tabList
+                && tabList.ItemContainerTransitions.Count > 0)
+            {
+                tabList.ItemContainerTransitions = new TransitionCollection();
+            }
+        }
+
+        private static T? FindDescendant<T>(DependencyObject root) where T : DependencyObject
+        {
+            int count = VisualTreeHelper.GetChildrenCount(root);
+            for (int i = 0; i < count; i++)
+            {
+                var child = VisualTreeHelper.GetChild(root, i);
+                if (child is T match)
+                {
+                    return match;
+                }
+                if (FindDescendant<T>(child) is T nested)
+                {
+                    return nested;
+                }
+            }
+            return null;
+        }
 
         // ----- Startup: crash recovery, session restore, recent files ----------------
 
