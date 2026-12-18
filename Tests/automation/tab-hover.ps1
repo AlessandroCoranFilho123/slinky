@@ -5,16 +5,18 @@
 # a rodar com 1 aba e os hovers em abas 2/3 e "+" caiam na strip vazia, passando vazio).
 # O script GARANTE 3 abas via UIA antes de medir.
 # Para cada transicao, com cursor REAL:
-#   1) hover na aba NAO selecionada: header = cor de hover da paleta e o "x" mistura
-#      com o header (estado PointerOver pinta header E close button com a mesma chave);
-#   2) hover no "x" da nao selecionada: cor de hover;
-#   3) hover na aba SELECIONADA: o header NAO muda de cor (o estado Selected mantem
-#      TabViewItemHeaderBackground; o visual vem do "pill" SelectedBackgroundPath) e o
-#      "x" continua misturando com o header;
-#   4) hover no "x" da SELECIONADA: cor de hover VISIVEL sobre o header (o sintoma
-#      relatado era o oposto: a caixa de hover PERMANECIA sem o mouse);
-#   5) PÓS-LEAVE: mouse em area neutra — o "x" volta ao fundo da aba (igual ao header,
-#      tolerancia ±5) em ambas as abas; fundo do strip e "+" normais;
+#   1) hover na aba NAO selecionada: header = Hover (sempre mais clara que
+#      Selection) e o "x" mistura com o header; cantos arredondados (4 cantos
+#      mostram o strip atras) e gap entre aba e area de escrita;
+#   2) hover no "x" da nao selecionada: overlay de hover VISIVEL (diferente do header);
+#   3) hover na aba SELECIONADA: o header NAO muda de cor (fica sempre em
+#      Selection) e o "x" continua misturando com o header; cantos arredondados
+#      e gap tambem na aba selecionada;
+#   4) hover no "x" da SELECIONADA: overlay de hover VISIVEL sobre o header;
+#   5) PÓS-LEAVE: mouse em area neutra — o "x" volta ao fundo da aba (Selection
+#      na selecionada, Surface na nao selecionada, tolerancia ±5); fundo do
+#      strip e "+" normais; gap horizontal entre abas adjacentes; "+" alinhado
+#      verticalmente ao centro do "x";
 #   6) ZERO pixels de azul-accent do SISTEMA e ZERO residuo da paleta do tema ANTERIOR.
 # Variaveis de ambiente:
 #   SO_TRANSICAO = "Origem-Destino" roda uma unica transicao (spike/investigacao)
@@ -30,6 +32,7 @@ Add-Type @'
 using System;
 using System.Runtime.InteropServices;
 public class W32H3 {
+    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n);
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
     [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
     [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
@@ -48,13 +51,14 @@ if (-not $PhotosDir) { $PhotosDir = Join-Path $dirScript ('..\..\docs\smoke-foto
 New-Item -ItemType Directory -Path $PhotosDir -Force | Out-Null
 $failures = @()
 
-# paleta esperada por tema (ThemePalette.cs): Background, Surface
+# paleta esperada por tema (ThemePalette.cs): Background (fundo do app),
+# Hover (aba nao selecionada sob o mouse), Surface (faixa) e Selection (aba selecionada)
 $paletas = @{
-    'LightDefault'   = @{ bg = @(255, 255, 255); surface = @(243, 243, 243) }
-    'LightYellowish' = @{ bg = @(244, 236, 216); surface = @(234, 223, 195) }
-    'DarkDefault'    = @{ bg = @(30, 30, 30);    surface = @(40, 40, 40) }
-    'DarkBluish'     = @{ bg = @(16, 38, 59);    surface = @(22, 48, 72) }
-    'DarkDracula'    = @{ bg = @(40, 42, 54);    surface = @(68, 71, 90) }
+    'LightDefault'   = @{ bg = @(255, 255, 255); hover = @(255, 255, 255); surface = @(243, 243, 243); selection = @(204, 204, 204) }
+    'LightYellowish' = @{ bg = @(244, 236, 216); hover = @(244, 236, 216); surface = @(234, 223, 195); selection = @(215, 196, 162) }
+    'DarkDefault'    = @{ bg = @(30, 30, 30);    hover = @(64, 64, 64);    surface = @(40, 40, 40);    selection = @(30, 30, 30) }
+    'DarkBluish'     = @{ bg = @(16, 38, 59);    hover = @(38, 80, 109);   surface = @(22, 48, 72);    selection = @(16, 38, 59) }
+    'DarkDracula'    = @{ bg = @(40, 42, 54);    hover = @(92, 86, 122);   surface = @(68, 71, 90);    selection = @(40, 42, 54) }
 }
 $temas = @('LightDefault', 'LightYellowish', 'DarkDefault', 'DarkBluish', 'DarkDracula')
 $soTransicao = $env:SO_TRANSICAO
@@ -101,6 +105,16 @@ function AtivarJanela {
     Start-Sleep -Milliseconds 200
     $p = Get-Process Slinky -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
     if (-not $p -or [W32H3]::GetForegroundWindow() -eq $p.MainWindowHandle) { return }
+    [W32H3]::ShowWindow($p.MainWindowHandle, 9) | Out-Null
+    # Solta o foreground lock (Alt) para o SetForegroundWindow nao ser recusado
+    # quando outra janela roubou o foco ao fechar a janela de tema.
+    [W32H3]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero)
+    Start-Sleep -Milliseconds 60
+    [W32H3]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)
+    Start-Sleep -Milliseconds 80
+    Foreground
+    Start-Sleep -Milliseconds 200
+    if ([W32H3]::GetForegroundWindow() -eq $p.MainWindowHandle) { return }
     $g = ColetarGeometria
     if ($g -and $g.Plus) {
         $x = [int]($g.Plus.X + $g.Plus.Width + 80)
@@ -203,8 +217,14 @@ function MesmaCor([string]$a, [string]$b, [int]$tol) {
     $pb = $b.Split(',')
     return ([Math]::Abs([int]$pa[0] - [int]$pb[0]) -le $tol -and [Math]::Abs([int]$pa[1] - [int]$pb[1]) -le $tol -and [Math]::Abs([int]$pa[2] - [int]$pb[2]) -le $tol)
 }
+# maior diferenca entre canais: mede se o hover do "x" esta VISIVEL sobre o header
+function DiferencaCor([string]$a, [string]$b) {
+    $pa = $a.Split(',')
+    $pb = $b.Split(',')
+    return [Math]::Max([Math]::Abs([int]$pa[0] - [int]$pb[0]), [Math]::Max([Math]::Abs([int]$pa[1] - [int]$pb[1]), [Math]::Abs([int]$pa[2] - [int]$pb[2])))
+}
 function CorPertoRGB($c, [int[]]$alvo) {
-    return ([Math]::Abs($c.R - $alvo[0]) -le 10 -and [Math]::Abs($c.G - $alvo[1]) -le 10 -and [Math]::Abs($c.B - $alvo[2]) -le 10)
+    return ([Math]::Abs($c.R - $alvo[0]) -le 6 -and [Math]::Abs($c.G - $alvo[1]) -le 6 -and [Math]::Abs($c.B - $alvo[2]) -le 6)
 }
 function ContaAzulSistema($bmp) {
     # azul-accent padrao do sistema (#0078D4 e vizinhos diretos)
@@ -218,18 +238,75 @@ function ContaAzulSistema($bmp) {
     return $n
 }
 function ContaResiduo($bmp, $prev, $cur, [int]$x0, [int]$x1, [int]$y0, [int]$y1) {
-    # pixels da paleta (bg/surface) do tema ANTERIOR que nao pertencem a paleta do
-    # ATUAL — sobras de pincel/recurso velho materializado apos a troca
+    # pixels da paleta (bg/surface/hover/selection) do tema ANTERIOR que nao
+    # pertencem a paleta do ATUAL — sobras de pincel/recurso velho materializado
+    # apos a troca
     $n = 0
     for ($y = $y0; $y -lt $y1; $y++) {
         for ($x = $x0; $x -lt $x1; $x++) {
             $c = $bmp.GetPixel($x, $y)
-            if (-not ((CorPertoRGB $c $prev.bg) -or (CorPertoRGB $c $prev.surface))) { continue }
-            if ((CorPertoRGB $c $cur.bg) -or (CorPertoRGB $c $cur.surface)) { continue }
+            if (-not ((CorPertoRGB $c $prev.bg) -or (CorPertoRGB $c $prev.surface) -or (CorPertoRGB $c $prev.hover) -or (CorPertoRGB $c $prev.selection))) { continue }
+            if ((CorPertoRGB $c $cur.bg) -or (CorPertoRGB $c $cur.surface) -or (CorPertoRGB $c $cur.hover) -or (CorPertoRGB $c $cur.selection)) { continue }
             $n++
         }
     }
     return $n
+}
+
+# cantos arredondados (4 cantos mostram o strip), interior com a cor da aba e
+# gap abaixo da aba ate a area de escrita (linha de strip entre a aba e o editor).
+function VerificarAba($bmp, $tabRect, $winRect, [string]$fillName, [int[]]$fill, [int[]]$strip, [string]$tag) {
+    $x0 = [int]($tabRect.X - $winRect.Left)
+    $y0 = [int]($tabRect.Y - $winRect.Top)
+    $w = [int]$tabRect.Width
+    $h = [int]$tabRect.Height
+    $cantos = @(
+        @{ n = 'TL'; x = $x0 + 1; y = $y0 + 1 },
+        @{ n = 'TR'; x = $x0 + $w - 2; y = $y0 + 1 },
+        @{ n = 'BL'; x = $x0 + 1; y = $y0 + $h - 2 },
+        @{ n = 'BR'; x = $x0 + $w - 2; y = $y0 + $h - 2 }
+    )
+    foreach ($c in $cantos) {
+        if ($c.x -lt 0 -or $c.y -lt 0 -or $c.x -ge $bmp.Width -or $c.y -ge $bmp.Height) { continue }
+        $px = $bmp.GetPixel($c.x, $c.y)
+        if (-not (CorPertoRGB $px $strip)) {
+            $script:failures += ($tag + '/canto ' + $c.n + ' da aba ' + $fillName + ' deveria mostrar strip (canto arredondado): [' + $px.R + ',' + $px.G + ',' + $px.B + ']')
+        }
+    }
+    # fora do texto e do "x", e longe do cursor (0.45*W) que fica sobre a aba medida
+    $ix = $x0 + [int]($w * 0.65)
+    $iy = $y0 + [int]($h / 2)
+    if ($ix -ge 0 -and $iy -ge 0 -and $ix -lt $bmp.Width -and $iy -lt $bmp.Height) {
+        $pi = $bmp.GetPixel($ix, $iy)
+        if (-not (CorPertoRGB $pi $fill)) {
+            $script:failures += ($tag + '/interior da aba ' + $fillName + ' deveria ser a cor da aba: [' + $pi.R + ',' + $pi.G + ',' + $pi.B + '] esperada=[' + ($fill -join ',') + ']')
+        }
+    }
+    $gy = $y0 + $h + 1
+    # amostra no canto esquerdo do vao: o tooltip do header aparece centrado
+    # abaixo do titulo durante o hover e cobriria o centro da linha de gap
+    $gx = $x0 + 12
+    if ($gx -ge 0 -and $gy -ge 0 -and $gx -lt $bmp.Width -and $gy -lt $bmp.Height) {
+        $pg = $bmp.GetPixel($gx, $gy)
+        if (-not (CorPertoRGB $pg $strip)) {
+            $script:failures += ($tag + '/gap abaixo da aba ' + $fillName + ' deveria mostrar strip: [' + $pg.R + ',' + $pg.G + ',' + $pg.B + ']')
+        }
+    }
+}
+# gap horizontal entre abas adjacentes: largura >= 2 px e o vao mostra o strip
+function VerificarGapEntreAbas($bmp, $tabs, $winRect, [int[]]$strip, [string]$tag) {
+    $ord = @($tabs | ForEach-Object { $_.Rect } | Sort-Object X)
+    for ($i = 0; $i -lt $ord.Count - 1; $i++) {
+        $gap = $ord[$i + 1].X - ($ord[$i].X + $ord[$i].Width)
+        if ($gap -lt 2) { $script:failures += ($tag + '/gap horizontal entre abas insuficiente: ' + $gap); continue }
+        $mx = [int](($ord[$i].X + $ord[$i].Width + $ord[$i + 1].X) / 2) - $winRect.Left
+        $my = [int]($ord[$i].Y + $ord[$i].Height / 2) - $winRect.Top
+        if ($mx -lt 0 -or $my -lt 0 -or $mx -ge $bmp.Width -or $my -ge $bmp.Height) { continue }
+        $px = $bmp.GetPixel($mx, $my)
+        if (-not (CorPertoRGB $px $strip)) {
+            $script:failures += ($tag + '/gap entre abas deveria mostrar strip: [' + $px.R + ',' + $px.G + ',' + $px.B + ']')
+        }
+    }
 }
 
 # ---- geometria via UIA: abas (rect, rect do "x", selecionada) e botao "+" ----
@@ -302,6 +379,12 @@ function MedirEstados([string]$de, [string]$para) {
         $script:failures += ($tag + ': aba selecionada/nao selecionada sem rect de close button')
         return
     }
+    # "+" alinhado ao centro vertical do "x" (as abas mudaram de altura/margem)
+    $tabCenterY = $g.Tabs[0].Rect.Y + $g.Tabs[0].Rect.Height / 2
+    $plusCenterY = $g.Plus.Y + $g.Plus.Height / 2
+    if ([Math]::Abs($tabCenterY - $plusCenterY) -gt 2) {
+        $script:failures += ($tag + '/+ desalinhado do centro da aba: +centroY=' + $plusCenterY + ' abaCentroY=' + $tabCenterY)
+    }
     $cxSelX = [int]($sel.CloseRect.X + $sel.CloseRect.Width / 2)
     $cxSelY = [int]($sel.CloseRect.Y + $sel.CloseRect.Height / 2)
     $cxUnX = [int]($unsel.CloseRect.X + $unsel.CloseRect.Width / 2)
@@ -314,6 +397,11 @@ function MedirEstados([string]$de, [string]$para) {
     $hUnX = [int]$unsel.CloseRect.X - 16
 
     AtivarJanela
+    $pj = Get-Process Slinky -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    if (-not $pj -or [W32H3]::GetForegroundWindow() -ne $pj.MainWindowHandle) {
+        $script:failures += ($tag + ': janela Slinky nao ficou em foreground antes de medir')
+        return
+    }
 
     # ---- (a) hover na aba NAO selecionada: header vira cor de hover e o "x" mistura ----
     MoverPara ([int]($unsel.Rect.X + $unsel.Rect.Width * 0.45)) $cxUnY
@@ -323,19 +411,21 @@ function MedirEstados([string]$de, [string]$para) {
     $mX = ModaBox $bmp $cxUnX $cxUnY 10 8
     $azul = ContaAzulSistema $bmp
     Write-Host ('  hover nao-sel: header=[' + $mHeader + '] x=[' + $mX + '] azul=' + $azul)
-    if (-not (CorPerto $mHeader $pal.bg 5)) { $script:failures += ($tag + '/header nao-sel hover deveria ser cor de hover: [' + $mHeader + ']') }
+    if (-not (CorPerto $mHeader $pal.hover 5)) { $script:failures += ($tag + '/header nao-sel hover deveria ser Hover: [' + $mHeader + ']') }
     if (-not (MesmaCor $mX $mHeader 5)) { $script:failures += ($tag + '/x nao-sel (tab hover) deveria misturar com o header: x=[' + $mX + '] header=[' + $mHeader + ']') }
     if ($azul -gt 0) { $script:failures += ($tag + '/hover nao-sel: ' + $azul + ' px azul-sistema') }
+    if (MesmaCor $mHeader ($pal.selection -join ',') 5) { $script:failures += ($tag + '/hover nao-sel nao pode igualar a cor de selecao: [' + $mHeader + ']') }
+    VerificarAba $bmp $unsel.Rect $rect 'hover' $pal.hover $pal.surface $tag
     $bmp.Dispose()
 
-    # ---- (b) hover no "x" da NAO selecionada: cor de hover ----
+    # ---- (b) hover no "x" da NAO selecionada: overlay VISIVEL sobre o header ----
     MoverPara $cxUnX $cxUnY
     Start-Sleep -Milliseconds 900
     $bmp = Tela $rect
     $mXHover = ModaBox $bmp $cxUnX $cxUnY 10 8
     $azul = ContaAzulSistema $bmp
-    Write-Host ('  hover x nao-sel: [' + $mXHover + '] azul=' + $azul)
-    if (-not (CorPerto $mXHover $pal.bg 5)) { $script:failures += ($tag + '/x nao-sel hover deveria ser cor de hover: [' + $mXHover + ']') }
+    Write-Host ('  hover x nao-sel: [' + $mXHover + '] header=[' + $mHeader + '] delta=' + (DiferencaCor $mXHover $mHeader) + ' azul=' + $azul)
+    if ((DiferencaCor $mXHover $mHeader) -lt 8) { $script:failures += ($tag + '/x nao-sel hover deveria ser VISIVEL sobre o header: x=[' + $mXHover + '] header=[' + $mHeader + ']') }
     if ($azul -gt 0) { $script:failures += ($tag + '/x nao-sel hover: ' + $azul + ' px azul-sistema') }
     $bmp.Dispose()
 
@@ -347,19 +437,21 @@ function MedirEstados([string]$de, [string]$para) {
     $mXSel = ModaBox $bmp $cxSelX $cxSelY 10 8
     $azul = ContaAzulSistema $bmp
     Write-Host ('  hover sel: header=[' + $mHeaderSel + '] x=[' + $mXSel + '] azul=' + $azul)
-    if (-not ((CorPerto $mHeaderSel $pal.bg) -or (CorPerto $mHeaderSel $pal.surface))) { $script:failures += ($tag + '/header sel hover: [' + $mHeaderSel + ']') }
+    if (-not (CorPerto $mHeaderSel $pal.selection 5)) { $script:failures += ($tag + '/header sel hover deveria manter Selection: [' + $mHeaderSel + ']') }
     if (-not (MesmaCor $mXSel $mHeaderSel 5)) { $script:failures += ($tag + '/x sel (tab hover) deveria misturar com o header: x=[' + $mXSel + '] header=[' + $mHeaderSel + ']') }
     if ($azul -gt 0) { $script:failures += ($tag + '/hover sel: ' + $azul + ' px azul-sistema') }
+    if ((MesmaCor $mHeaderSel ($pal.hover -join ',') 5)) { $script:failures += ($tag + '/header sel hover nao pode igualar a cor de hover: [' + $mHeaderSel + ']') }
+    VerificarAba $bmp $sel.Rect $rect 'selecionada' $pal.selection $pal.surface $tag
     $bmp.Dispose()
 
-    # ---- (d) hover no "x" da SELECIONADA: cor de hover VISIVEL sobre o header ----
+    # ---- (d) hover no "x" da SELECIONADA: overlay VISIVEL sobre o header ----
     MoverPara $cxSelX $cxSelY
     Start-Sleep -Milliseconds 900
     $bmp = Tela $rect
     $mXSelHover = ModaBox $bmp $cxSelX $cxSelY 10 8
     $azul = ContaAzulSistema $bmp
-    Write-Host ('  hover x sel: [' + $mXSelHover + '] azul=' + $azul)
-    if (-not (CorPerto $mXSelHover $pal.bg 5)) { $script:failures += ($tag + '/x sel hover deveria ser cor de hover: [' + $mXSelHover + ']') }
+    Write-Host ('  hover x sel: [' + $mXSelHover + '] header=[' + $mHeaderSel + '] delta=' + (DiferencaCor $mXSelHover $mHeaderSel) + ' azul=' + $azul)
+    if ((DiferencaCor $mXSelHover $mHeaderSel) -lt 8) { $script:failures += ($tag + '/x sel hover deveria ser VISIVEL sobre o header: x=[' + $mXSelHover + '] header=[' + $mHeaderSel + ']') }
     if ($azul -gt 0) { $script:failures += ($tag + '/x sel hover: ' + $azul + ' px azul-sistema') }
     $bmp.Save((Join-Path $PhotosDir ($tag + '-hoverX.png')), [System.Drawing.Imaging.ImageFormat]::Png)
     $bmp.Dispose()
@@ -377,11 +469,13 @@ function MedirEstados([string]$de, [string]$para) {
     $azul = ContaAzulSistema $bmp
     $residuo = if ($de -ne $para) { ContaResiduo $bmp $paletas[$de] $pal 8 1100 72 118 } else { 0 }
     Write-Host ('  pos-leave: headerSel=[' + $mHeaderSel2 + '] xSel=[' + $mXSelPost + '] headerUn=[' + $mHeaderUn2 + '] xUn=[' + $mXUnPost + '] strip=[' + $mStrip + '] +=[' + $mPlus + '] azul=' + $azul + ' residuo=' + $residuo)
+    if (-not (CorPerto $mHeaderSel2 $pal.selection 5)) { $script:failures += ($tag + '/header sel pos-leave deveria ser Selection: [' + $mHeaderSel2 + ']') }
     if (-not (MesmaCor $mXSelPost $mHeaderSel2 5)) { $script:failures += ($tag + '/x sel pos-leave deveria voltar ao fundo da aba: x=[' + $mXSelPost + '] header=[' + $mHeaderSel2 + ']') }
+    if (-not (CorPerto $mHeaderUn2 $pal.surface 5)) { $script:failures += ($tag + '/header nao-sel pos-leave deveria ser Surface: [' + $mHeaderUn2 + ']') }
     if (-not (MesmaCor $mXUnPost $mHeaderUn2 5)) { $script:failures += ($tag + '/x nao-sel pos-leave deveria voltar ao fundo da aba: x=[' + $mXUnPost + '] header=[' + $mHeaderUn2 + ']') }
-    foreach ($m in @(@{ n = 'header sel'; c = $mHeaderSel2 }, @{ n = 'header nao-sel'; c = $mHeaderUn2 }, @{ n = 'strip'; c = $mStrip }, @{ n = '+ normal'; c = $mPlus })) {
-        if (-not ((CorPerto $m.c $pal.bg) -or (CorPerto $m.c $pal.surface))) { $script:failures += ($tag + '/' + $m.n + ' pos-leave: [' + $m.c + ']') }
-    }
+    if (-not (CorPerto $mStrip $pal.surface 5)) { $script:failures += ($tag + '/strip pos-leave deveria ser Surface: [' + $mStrip + ']') }
+    if (-not (CorPerto $mPlus $pal.surface 5)) { $script:failures += ($tag + '/+ normal pos-leave deveria ser Surface: [' + $mPlus + ']') }
+    VerificarGapEntreAbas $bmp $g.Tabs $rect $pal.surface $tag
     if ($azul -gt 0) { $script:failures += ($tag + '/pos-leave: ' + $azul + ' px azul-sistema') }
     if ($residuo -gt 300) { $script:failures += ($tag + '/pos-leave: ' + $residuo + ' px residuais do tema anterior ' + $de) }
     $bmp.Save((Join-Path $PhotosDir ($tag + '.png')), [System.Drawing.Imaging.ImageFormat]::Png)
@@ -394,19 +488,26 @@ function MedirEstados([string]$de, [string]$para) {
     $mPlusHover = ModaBox $bmp $cPlusX $cPlusY 10 8
     $azul = ContaAzulSistema $bmp
     Write-Host ('  + hover: [' + $mPlusHover + '] azul=' + $azul)
-    if (-not ((CorPerto $mPlusHover $pal.bg) -or (CorPerto $mPlusHover $pal.surface))) { $script:failures += ($tag + '/+ hover: [' + $mPlusHover + ']') }
+    if (-not (CorPerto $mPlusHover $pal.hover 5)) { $script:failures += ($tag + '/+ hover deveria ser Hover: [' + $mPlusHover + ']') }
     if ($azul -gt 0) { $script:failures += ($tag + '/+ hover: ' + $azul + ' px azul-sistema') }
     $bmp.Dispose()
 }
 
 # ---- limpar, abrir, garantir 3 abas ----
 Get-Process Slinky -ErrorAction SilentlyContinue | Stop-Process -Force
+Wait-Process -Name Slinky -Timeout 10 -ErrorAction SilentlyContinue
 $rec = Join-Path $env:LOCALAPPDATA 'Packages\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj\LocalState\Recovery'
 Remove-Item (Join-Path $rec '*') -Force -Recurse -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $env:LOCALAPPDATA 'Packages\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj\LocalState\session-*.json') -Force -ErrorAction SilentlyContinue
-Start-Sleep -Seconds 2
+Start-Sleep -Seconds 1
 Start-Process 'shell:AppsFolder\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj!App'
 Start-Sleep -Seconds 8
+# Se sobrou snapshot de recovery (corrida com o exit do processo anterior), o
+# dialogo modal bloquearia o Ctrl+T: Esc o fecha como "Decidir depois".
+[W32H3]::keybd_event(0x1B, 0, 0, [UIntPtr]::Zero)
+Start-Sleep -Milliseconds 100
+[W32H3]::keybd_event(0x1B, 0, 2, [UIntPtr]::Zero)
+Start-Sleep -Milliseconds 600
 if (-not (GarantirAbas 3)) {
     Write-Host 'FALHA: nao consegui garantir 3 abas via UIA (Ctrl+T)'
     Get-Process Slinky -ErrorAction SilentlyContinue | Stop-Process -Force
@@ -418,12 +519,14 @@ $rect = New-Object W32H3+RECT
 
 # ---- matriz 5x5: para cada origem, medir todos os destinos ----
 foreach ($de in $temas) {
+    $destinos = @($temas | Where-Object {
+        (-not $soTema -or $_ -eq $soTema) -and (-not $soTransicao -or ($de + '-' + $_) -eq $soTransicao)
+    })
+    if ($destinos.Count -eq 0) { continue }
     if (-not (SelecionarTema ($de + 'Radio'))) { $script:failures += ($de + ': radio nao selecionado (origem)'); continue }
     Foreground
     Start-Sleep -Seconds 1
-    foreach ($para in $temas) {
-        if ($soTema -and $para -ne $soTema) { continue }
-        if ($soTransicao -and ($de + '-' + $para) -ne $soTransicao) { continue }
+    foreach ($para in $destinos) {
         Write-Host ('== ' + $de + ' -> ' + $para + ' ==')
         if (-not (SelecionarTema ($para + 'Radio'))) { $script:failures += ($de + '->' + $para + ': radio nao selecionado'); continue }
         Foreground
