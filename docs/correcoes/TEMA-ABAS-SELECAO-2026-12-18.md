@@ -21,34 +21,36 @@ qualquer aba, "+" alinhado ao "x" e foco no editor ao trocar de aba.
 
 ## Cores
 
-A regra pedida é **Selection sempre mais escura que Hover**. Para isso o hover
-deixou de reutilizar `Background` (o fundo do app) e virou papel próprio
-(`ThemePalette.Hover`), com pincel estável `ThemeService.Hover`.
+A regra pedida é uma hierarquia de claridade **ControlHover > Hover > Selection**
+(o hover do "x"/"+" é o mais claro; a aba selecionada, o mais escuro). Para isso
+o hover deixou de reutilizar `Background` (o fundo do app) e virou papel próprio,
+com um terceiro papel para os botões:
 
-| Tema | Hover | Seleção |
-|---|---|---|
-| Claro padrão | `#FFFFFF` (mantido) | `#CCCCCC` — cinza, antes azul `#C2D7E9` |
-| Claro amarelado | `#F4ECD8` (mantido) | `#D7C4A2` (mantido) |
-| Escuro padrão | `#404040` (cinza mais claro) | `#1E1E1E` (o hover antigo) |
-| Escuro azulado | `#26506D` (era a seleção) | `#10263B` (era o hover) |
-| Escuro drácula | `#5C567A` (era a seleção) | `#282A36` (era o hover) |
+| Tema | "x"/"+" hover | Hover da aba | Seleção |
+|---|---|---|---|
+| Claro padrão | `#FFFFFF` | `#E8E8E8` | `#C8C8C8` |
+| Claro amarelado | `#FEFBF2` | `#F4ECD8` | `#D7C4A2` |
+| Escuro padrão | `#5F5F5F` | `#404040` | `#1E1E1E` |
+| Escuro azulado | `#3E6E90` | `#26506D` | `#10263B` |
+| Escuro drácula | `#8A84A8` | `#5C567A` | `#282A36` |
 
 Garantias cobertas por teste headless (`Tests/ThemePaletteTests.cs`,
 `Tests/ContrastCalculatorTests.cs`):
 
-- `Selection_IsDarkerThanHover` — luminância relativa WCAG de Selection menor
-  que a de Hover em todos os temas;
-- texto `Foreground` com AA (≥ 4,5:1) sobre `Hover` E sobre `Selection`;
-- `Hover`/`Selection` distintos de `Surface` e entre si.
+- `ControlHover_IsLighterThanHover_WhichIsLighterThanSelection` — luminância
+  relativa WCAG estritamente ordenada em todos os temas, com as três cores
+  diferentes entre si;
+- texto `Foreground` com AA (≥ 4,5:1) sobre `Hover` E sobre `Selection`, e o
+  ícone do "x"/"+" com ≥ 3:1 sobre `ControlHover`;
+- `ControlHover` visivelmente distinto (delta de canal ≥ 8) de `Hover` e de
+  `Selection`, e `Hover`/`Selection` distintos de `Surface`.
 
-## Hover do "x"
+## Hover do "x" e do "+"
 
-Uma cor opaca única não consegue contrastar com hover E seleção ao mesmo tempo.
-O "x" usa um **overlay translúcido** (`CloseButtonHover`, preto 22% nos temas
-claros e branco 22% nos escuros), composto sobre o que estiver atrás. Resultado:
-o hover do "x" aparece em qualquer aba, inclusive nas não selecionadas (antes o
-`x` de aba não selecionada usava a mesma cor do header e ficava invisível), sem
-caixa permanente quando o mouse sai.
+Os dois botões compartilham o papel `ControlHover`, o mais claro da hierarquia.
+Assim o hover do "x" aparece em qualquer aba, inclusive nas não selecionadas
+(antes o `x` de aba não selecionada usava a mesma cor do header e ficava
+invisível), e some quando o mouse sai. O `+` usa a mesma cor no hover.
 
 ## Alinhamento do "+"
 
@@ -81,16 +83,17 @@ cabeçalho que ainda pode tomar o foco no release. O caret é preservado
 
 ## Evidências (18/12/2026)
 
-- `dotnet test Tests/Slinky.Tests.csproj -c Release` → **411/411 aprovados**.
+- `dotnet test Tests/Slinky.Tests.csproj -c Release` → **416/416 aprovados**.
 - MSIX x64 assinado gerado e instalado; app abre e permanece rodando.
 - `Tests/automation/tab-hover.ps1` diagonais dos 5 temas → **TODAS PASS**.
-  Exemplos medidos (hover / seleção / delta do hover do "x"): LightDefault
-  `255,255,255` / `204,204,204` / 56 e 45; DarkDefault `64,64,64` /
-  `30,30,30` / 42 e 49; DarkBluish `38,80,109` / `16,38,59` / 48 e 52;
-  DarkDracula `92,86,122` / `40,42,54` / 37 e 47; LightYellowish
-  `244,236,216` / `215,196,162` / 54 e 47.
+  Medidos (hover / seleção / "x" hover, com o delta sobre o header): claro padrão
+  `232,232,232` / `200,200,200` / `255,255,255` (23 e 55); claro amarelado
+  `244,236,216` / `215,196,162` / `254,251,242` (26 e 80); escuro padrão
+  `64,64,64` / `30,30,30` / `95,95,95` (31 e 65); escuro azulado `38,80,109` /
+  `16,38,59` / `62,110,144` (35 e 85); escuro drácula `92,86,122` / `40,42,54` /
+  `138,132,168` (46 e 114). O "+" no hover mede o mesmo `ControlHover` do tema.
 - Sweep `SO_TEMA=DarkDefault` (todas as origens → escuro padrão) → **5/5 PASS**,
-  0 px de azul-sistema, resíduo máximo 7 px (limite 300).
+  0 px de azul-sistema, resíduo máximo 75 px (limite 300).
 - `Tests/automation/tab-focus.ps1` → **PASS**: digitar logo após clicar no
   cabeçalho cai no editor; texto isolado por aba (`abc` na aba 2, `xyz` na aba 1,
   revisita à aba 2 lê `abc`).

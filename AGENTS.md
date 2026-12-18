@@ -160,13 +160,13 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   move entre rodadas e coordenadas fixas medem lugar errado).
 - **Abas redesenhadas: seleção × hover × "x" × foco (18/12, `docs/correcoes/TEMA-ABAS-SELECAO-2026-12-18.md`)**:
   pill de 4 cantos (`CornerRadius=8`, margem `2,0,2,4`, `MinHeight=36`) e título
-  centralizado; **Selection sempre mais escura que Hover** (papéis separados:
-  hover não é mais `Background`); o hover do "x" é um overlay translúcido
-  (`CloseButtonHover`) visível sobre hover E seleção; "+" com
-  `TabViewItemAddButtonContainerPadding=3,0,0,8` alinhado ao centro do "x";
-  trocar de aba foca o editor (o TabView reanexa o conteúdo, `Loaded` dispara de
-  novo + foco agendado no `SelectionChanged`). Evidência: 411 testes headless,
-  diagonais + sweep da matriz em `tab-hover.ps1` e `tab-focus.ps1`.
+  centralizado; **hierarquia de cores ControlHover > Hover > Selection** (papéis
+  separados; hover não é mais `Background`), com o hover do "x" e do "+" no papel
+  mais claro; "+" com `TabViewItemAddButtonContainerPadding=3,0,0,8` alinhado ao
+  centro do "x"; trocar de aba foca o editor (o TabView reanexa o conteúdo,
+  `Loaded` dispara de novo + foco agendado no `SelectionChanged`). Evidência:
+  416 testes headless, diagonais + sweep da matriz em `tab-hover.ps1` e
+  `tab-focus.ps1`.
 - **Auditoria da single-instancing (17/11, `docs/auditorias/QA-2026-11-17.md`)**: 7 achados
   corrigidos (redirect com timeout+fallback, fila drenada no startup, GUID na
   chave, seleção múltipla, token exato, mutex na fila, **arquivo de 0 bytes
