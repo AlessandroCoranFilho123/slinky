@@ -167,7 +167,7 @@ namespace Slinky
                     3 => theme.Accent,
                     4 => theme.Selection,
                     5 => theme.Hover,
-                    6 => theme.CloseButtonHover,
+                    6 => theme.ControlHover,
                     _ => theme.Surface
                 };
             }
@@ -178,8 +178,8 @@ namespace Slinky
         /// generic.xaml), mapped to the palette role it consumes: 0 = Surface,
         /// 1 = Background (app background; no longer the tab hover), 2 = Foreground,
         /// 3 = Accent, 4 = Selection (selected tab fill), 5 = Hover (unselected tab
-        /// hover, always lighter than Selection), 6 = CloseButtonHover (translucent
-        /// overlay for the "x", visible over both Hover and Selection).
+        /// hover), 6 = ControlHover ("x"/"+" button hover). Lightness order:
+        /// ControlHover &gt; Hover &gt; Selection.
         /// Covering ALL of them is required: the WinUI defaults for states we do not
         /// override resolve to system accent colors (the blue hover/selection flashes
         /// reported in dark mode).
@@ -243,8 +243,8 @@ namespace Slinky
         ("TabViewButtonBackground", 0),
         ("TabViewButtonBackgroundActiveTab", 0),
         ("TabViewButtonBackgroundDisabled", 0),
-        ("TabViewButtonBackgroundPointerOver", 5),
-        ("TabViewButtonBackgroundPressed", 5),
+        ("TabViewButtonBackgroundPointerOver", 6),
+        ("TabViewButtonBackgroundPressed", 6),
         ("TabViewButtonBorderBrush", 0),
         ("TabViewButtonBorderBrushDisabled", 0),
         ("TabViewButtonBorderBrushPointerOver", 0),

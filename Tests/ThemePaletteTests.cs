@@ -56,7 +56,7 @@ namespace Slinky.Tests
             => Assert.Equal((r, g, b), ThemePalette.Accent(theme));
 
         [Theory]
-        [InlineData(AppTheme.LightDefault, 0xFF, 0xFF, 0xFF)]
+        [InlineData(AppTheme.LightDefault, 0xE8, 0xE8, 0xE8)]
         [InlineData(AppTheme.LightYellowish, 0xF4, 0xEC, 0xD8)]
         [InlineData(AppTheme.DarkDefault, 0x40, 0x40, 0x40)]
         [InlineData(AppTheme.DarkBluish, 0x26, 0x50, 0x6D)]
@@ -65,7 +65,7 @@ namespace Slinky.Tests
             => Assert.Equal((r, g, b), ThemePalette.Hover(theme));
 
         [Theory]
-        [InlineData(AppTheme.LightDefault, 0xCC, 0xCC, 0xCC)]
+        [InlineData(AppTheme.LightDefault, 0xC8, 0xC8, 0xC8)]
         [InlineData(AppTheme.LightYellowish, 0xD7, 0xC4, 0xA2)]
         [InlineData(AppTheme.DarkDefault, 0x1E, 0x1E, 0x1E)]
         [InlineData(AppTheme.DarkBluish, 0x10, 0x26, 0x3B)]
@@ -74,21 +74,37 @@ namespace Slinky.Tests
             => Assert.Equal((r, g, b), ThemePalette.Selection(theme));
 
         [Theory]
+        [InlineData(AppTheme.LightDefault, 0xFF, 0xFF, 0xFF)]
+        [InlineData(AppTheme.LightYellowish, 0xFE, 0xFB, 0xF2)]
+        [InlineData(AppTheme.DarkDefault, 0x5F, 0x5F, 0x5F)]
+        [InlineData(AppTheme.DarkBluish, 0x3E, 0x6E, 0x90)]
+        [InlineData(AppTheme.DarkDracula, 0x8A, 0x84, 0xA8)]
+        public void ControlHover_ReturnsExactRgbPerTheme(AppTheme theme, byte r, byte g, byte b)
+            => Assert.Equal((r, g, b), ThemePalette.ControlHover(theme));
+
+        [Theory]
         [InlineData(AppTheme.LightDefault)]
         [InlineData(AppTheme.LightYellowish)]
         [InlineData(AppTheme.DarkDefault)]
         [InlineData(AppTheme.DarkBluish)]
         [InlineData(AppTheme.DarkDracula)]
-        public void Selection_IsDarkerThanHover(AppTheme theme)
+        public void ControlHover_IsLighterThanHover_WhichIsLighterThanSelection(AppTheme theme)
         {
-            var selection = ThemePalette.Selection(theme);
+            var control = ThemePalette.ControlHover(theme);
             var hover = ThemePalette.Hover(theme);
+            var selection = ThemePalette.Selection(theme);
 
-            var lumSelection = ContrastCalculator.RelativeLuminance(selection.R, selection.G, selection.B);
+            var lumControl = ContrastCalculator.RelativeLuminance(control.R, control.G, control.B);
             var lumHover = ContrastCalculator.RelativeLuminance(hover.R, hover.G, hover.B);
+            var lumSelection = ContrastCalculator.RelativeLuminance(selection.R, selection.G, selection.B);
 
-            Assert.True(lumSelection < lumHover,
-                $"{theme}: Selection ({lumSelection:F3}) deve ser mais escura que Hover ({lumHover:F3})");
+            Assert.True(lumControl > lumHover,
+                $"{theme}: ControlHover ({lumControl:F3}) deve ser mais claro que Hover ({lumHover:F3})");
+            Assert.True(lumHover > lumSelection,
+                $"{theme}: Hover ({lumHover:F3}) deve ser mais claro que Selection ({lumSelection:F3})");
+            Assert.NotEqual(control, hover);
+            Assert.NotEqual(hover, selection);
+            Assert.NotEqual(control, selection);
         }
 
         [Theory]
@@ -114,18 +130,17 @@ namespace Slinky.Tests
         [InlineData(AppTheme.DarkDefault)]
         [InlineData(AppTheme.DarkBluish)]
         [InlineData(AppTheme.DarkDracula)]
-        public void CloseButtonHoverOverlay_IsVisibleOverHoverAndSelection(AppTheme theme)
+        public void ControlHover_IsVisiblyDistinctFromHoverAndSelection(AppTheme theme)
         {
-            var overlay = ThemePalette.CloseButtonHover(theme);
+            var control = ThemePalette.ControlHover(theme);
             foreach (var fill in new[] { ThemePalette.Hover(theme), ThemePalette.Selection(theme) })
             {
-                var composited = ContrastCalculator.CompositeOver(overlay, fill, ThemePalette.CloseButtonHoverOpacity);
-                var delta = Math.Max(
-                    Math.Abs(composited.R - fill.R),
-                    Math.Max(Math.Abs(composited.G - fill.G), Math.Abs(composited.B - fill.B)));
-
-                Assert.True(delta >= 8, $"{theme}: overlay do \"x\" invisivel sobre ({fill.R},{fill.G},{fill.B}) — delta {delta}");
+                var delta = MaxChannelDelta(control, fill);
+                Assert.True(delta >= 8, $"{theme}: hover do \"x\"/\"+\" invisivel sobre ({fill.R},{fill.G},{fill.B}) — delta {delta}");
             }
         }
+
+        private static int MaxChannelDelta((byte R, byte G, byte B) a, (byte R, byte G, byte B) b)
+            => Math.Max(Math.Abs(a.R - b.R), Math.Max(Math.Abs(a.G - b.G), Math.Abs(a.B - b.B)));
     }
 }

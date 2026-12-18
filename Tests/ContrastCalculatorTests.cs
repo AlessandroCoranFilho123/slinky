@@ -80,6 +80,7 @@ namespace Slinky.Tests
             var surface = ThemePalette.Surface(theme);
             var hover = ThemePalette.Hover(theme);
             var selection = ThemePalette.Selection(theme);
+            var controlHover = ThemePalette.ControlHover(theme);
             var accent = ThemePalette.Accent(theme);
 
             Assert.True(ContrastCalculator.ContrastRatio(surface, foreground) >= 4.5,
@@ -88,6 +89,9 @@ namespace Slinky.Tests
                 $"{theme} hovered tab text is below 4.5:1");
             Assert.True(ContrastCalculator.ContrastRatio(selection, foreground) >= 4.5,
                 $"{theme} selected tab text is below 4.5:1");
+            // O "x"/"+" sao icones (nao texto): vale o minimo de 3:1 para componente.
+            Assert.True(ContrastCalculator.ContrastRatio(controlHover, foreground) >= 3.0,
+                $"{theme} control hover icon is below 3:1");
             Assert.True(ContrastCalculator.ContrastRatio(background, accent) >= 3.0,
                 $"{theme} accent is below 3:1 for a UI component");
         }

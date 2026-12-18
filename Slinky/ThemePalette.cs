@@ -53,17 +53,16 @@ namespace Slinky.Services
 
         /// <summary>
         /// Unselected tab hover fill. Its own role instead of reusing Background:
-        /// dark themes need a hover lighter than the app background so it stays
-        /// distinguishable from the selected tab.
+        /// it sits between ControlHover (lighter) and Selection (darker).
         /// </summary>
         public static (byte R, byte G, byte B) Hover(AppTheme theme) => theme switch
         {
-            AppTheme.LightDefault => (0xFF, 0xFF, 0xFF),
+            AppTheme.LightDefault => (0xE8, 0xE8, 0xE8),
             AppTheme.LightYellowish => (0xF4, 0xEC, 0xD8),
             AppTheme.DarkDefault => (0x40, 0x40, 0x40),
             AppTheme.DarkBluish => (0x26, 0x50, 0x6D),
             AppTheme.DarkDracula => (0x5C, 0x56, 0x7A),
-            _ => (0xFF, 0xFF, 0xFF)
+            _ => (0xE8, 0xE8, 0xE8)
         };
 
         /// <summary>
@@ -72,25 +71,28 @@ namespace Slinky.Services
         /// </summary>
         public static (byte R, byte G, byte B) Selection(AppTheme theme) => theme switch
         {
-            AppTheme.LightDefault => (0xCC, 0xCC, 0xCC),
+            AppTheme.LightDefault => (0xC8, 0xC8, 0xC8),
             AppTheme.LightYellowish => (0xD7, 0xC4, 0xA2),
             AppTheme.DarkDefault => (0x1E, 0x1E, 0x1E),
             AppTheme.DarkBluish => (0x10, 0x26, 0x3B),
             AppTheme.DarkDracula => (0x28, 0x2A, 0x36),
-            _ => (0xCC, 0xCC, 0xCC)
+            _ => (0xC8, 0xC8, 0xC8)
         };
 
         /// <summary>
-        /// Opacity of the close-button hover overlay. A translucent tint (instead
-        /// of an opaque color) stays visible over BOTH the hover and the selected
-        /// fill, so the "x" hover shows on every tab, not only the active one.
+        /// Hover fill of the "x" and "+" buttons: the lightest of the three tab
+        /// interaction colors (ControlHover &gt; Hover &gt; Selection), so the button
+        /// hover is visible over both the hovered and the selected tab header.
         /// </summary>
-        public const double CloseButtonHoverOpacity = 0.22;
-
-        /// <summary>RGB of the close-button hover overlay: black on light themes, white on dark ones.</summary>
-        public static (byte R, byte G, byte B) CloseButtonHover(AppTheme theme) => IsDark(theme)
-            ? ((byte)0xFF, (byte)0xFF, (byte)0xFF)
-            : ((byte)0x00, (byte)0x00, (byte)0x00);
+        public static (byte R, byte G, byte B) ControlHover(AppTheme theme) => theme switch
+        {
+            AppTheme.LightDefault => (0xFF, 0xFF, 0xFF),
+            AppTheme.LightYellowish => (0xFE, 0xFB, 0xF2),
+            AppTheme.DarkDefault => (0x5F, 0x5F, 0x5F),
+            AppTheme.DarkBluish => (0x3E, 0x6E, 0x90),
+            AppTheme.DarkDracula => (0x8A, 0x84, 0xA8),
+            _ => (0xFF, 0xFF, 0xFF)
+        };
 
         /// <summary>Single source of truth for which themes are dark; ThemeService reads this.</summary>
         public static bool IsDark(AppTheme theme) => theme is not (AppTheme.LightDefault or AppTheme.LightYellowish);

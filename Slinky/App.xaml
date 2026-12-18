@@ -75,8 +75,8 @@
                 - unselected hover uses the Hover palette role and Selected uses
                   Selection (always darker than Hover), kept even under
                   PointerOver/Pressed so the active tab has a constant color;
-                - the "x" hover is a translucent CloseButtonHover overlay, so it
-                  is visible over both the Hover and the Selection fill;
+                - the "x" and "+" hover use the ControlHover role (lightest of the
+                  three), so the "x" hover is visible over both Hover and Selection;
                 - header ContentPresenter is explicitly centered vertically
                   (AddNoteTab sets VerticalContentAlignment=Stretch for the page,
                   which the default template template-bound into the header).
