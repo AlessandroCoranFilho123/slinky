@@ -11,6 +11,21 @@ corpo curado pelo changelog automático (observado em v1.0.4).
 
 ## v1.0.16
 
+**Abas redesenhadas**
+
+- **Novo visual das abas**: cantos arredondados nos quatro lados com folga entre
+  as abas e a área de escrita, título centralizado e aba ativa com cor própria
+  (constante mesmo sob o mouse).
+- **Cores padronizadas por tema**: hover da aba, seleção e hover do "x"/"+" são
+  três cores distintas com hierarquia fixa — hover do "x"/"+" mais claro que o
+  hover da aba, que por sua vez é mais claro que a aba selecionada.
+- **Hover do "x" em qualquer aba**: o fechar acende mesmo em abas não
+  selecionadas (dá para fechar sem trocar para elas).
+- **Trocar de aba foca o editor**: digitar logo após clicar no cabeçalho cai no
+  texto, sem clique extra.
+- **"+" alinhado ao "x"** e **criação de aba sem animação de entrada** (transições
+  do strip removidas; aba pintada em menos de 80 ms).
+
 **Correções de robustez e higiene (Fase 5 da otimização)**
 
 - **Colagem (Paste) não trava mais o app**: `NotePage.Paste()` passou de
@@ -28,9 +43,11 @@ corpo curado pelo changelog automático (observado em v1.0.4).
 **Validação pós-otimização (Fase 6)**
 
 - Benchmarks da Fase 1 repetidos: sem regressão de desempenho.
-- 386 testes headless aprovados (eram 356; +30 novos: paleta de cores exata,
+- 416 testes headless aprovados (eram 356; +30 na Fase 6: paleta de cores exata,
   caminhos com aspas, fallback Windows-1252, `EncoderFallbackException`
-  específico, entradas inválidas de codec, `NotePage` e `Note` em UI).
+  específico, entradas inválidas de codec, `NotePage` e `Note` em UI; +30 nas
+  abas: hierarquia ControlHover > Hover > Selection, contraste de texto e ícone,
+  distinção visual das cores).
 - Build Release x64: 0 avisos, 0 erros; 0 pacotes vulneráveis.
 
 ## v1.0.15
