@@ -52,13 +52,14 @@ New-Item -ItemType Directory -Path $PhotosDir -Force | Out-Null
 $failures = @()
 
 # paleta esperada por tema (ThemePalette.cs): Background (fundo do app),
-# Hover (aba nao selecionada sob o mouse), Surface (faixa) e Selection (aba selecionada)
+# Hover (aba nao selecionada sob o mouse), Surface (faixa), Selection (aba
+# selecionada) e Control (hover do "x"/"+"; ordem de claridade Control > Hover > Selection)
 $paletas = @{
-    'LightDefault'   = @{ bg = @(255, 255, 255); hover = @(255, 255, 255); surface = @(243, 243, 243); selection = @(204, 204, 204) }
-    'LightYellowish' = @{ bg = @(244, 236, 216); hover = @(244, 236, 216); surface = @(234, 223, 195); selection = @(215, 196, 162) }
-    'DarkDefault'    = @{ bg = @(30, 30, 30);    hover = @(64, 64, 64);    surface = @(40, 40, 40);    selection = @(30, 30, 30) }
-    'DarkBluish'     = @{ bg = @(16, 38, 59);    hover = @(38, 80, 109);   surface = @(22, 48, 72);    selection = @(16, 38, 59) }
-    'DarkDracula'    = @{ bg = @(40, 42, 54);    hover = @(92, 86, 122);   surface = @(68, 71, 90);    selection = @(40, 42, 54) }
+    'LightDefault'   = @{ bg = @(255, 255, 255); hover = @(232, 232, 232); surface = @(243, 243, 243); selection = @(200, 200, 200); control = @(255, 255, 255) }
+    'LightYellowish' = @{ bg = @(244, 236, 216); hover = @(244, 236, 216); surface = @(234, 223, 195); selection = @(215, 196, 162); control = @(254, 251, 242) }
+    'DarkDefault'    = @{ bg = @(30, 30, 30);    hover = @(64, 64, 64);    surface = @(40, 40, 40);    selection = @(30, 30, 30);    control = @(95, 95, 95) }
+    'DarkBluish'     = @{ bg = @(16, 38, 59);    hover = @(38, 80, 109);   surface = @(22, 48, 72);    selection = @(16, 38, 59);    control = @(62, 110, 144) }
+    'DarkDracula'    = @{ bg = @(40, 42, 54);    hover = @(92, 86, 122);   surface = @(68, 71, 90);    selection = @(40, 42, 54);    control = @(138, 132, 168) }
 }
 $temas = @('LightDefault', 'LightYellowish', 'DarkDefault', 'DarkBluish', 'DarkDracula')
 $soTransicao = $env:SO_TRANSICAO
@@ -238,15 +239,15 @@ function ContaAzulSistema($bmp) {
     return $n
 }
 function ContaResiduo($bmp, $prev, $cur, [int]$x0, [int]$x1, [int]$y0, [int]$y1) {
-    # pixels da paleta (bg/surface/hover/selection) do tema ANTERIOR que nao
-    # pertencem a paleta do ATUAL — sobras de pincel/recurso velho materializado
-    # apos a troca
+    # pixels da paleta (bg/surface/hover/selection/control) do tema ANTERIOR que
+    # nao pertencem a paleta do ATUAL — sobras de pincel/recurso velho
+    # materializado apos a troca
     $n = 0
     for ($y = $y0; $y -lt $y1; $y++) {
         for ($x = $x0; $x -lt $x1; $x++) {
             $c = $bmp.GetPixel($x, $y)
-            if (-not ((CorPertoRGB $c $prev.bg) -or (CorPertoRGB $c $prev.surface) -or (CorPertoRGB $c $prev.hover) -or (CorPertoRGB $c $prev.selection))) { continue }
-            if ((CorPertoRGB $c $cur.bg) -or (CorPertoRGB $c $cur.surface) -or (CorPertoRGB $c $cur.hover) -or (CorPertoRGB $c $cur.selection)) { continue }
+            if (-not ((CorPertoRGB $c $prev.bg) -or (CorPertoRGB $c $prev.surface) -or (CorPertoRGB $c $prev.hover) -or (CorPertoRGB $c $prev.selection) -or (CorPertoRGB $c $prev.control))) { continue }
+            if ((CorPertoRGB $c $cur.bg) -or (CorPertoRGB $c $cur.surface) -or (CorPertoRGB $c $cur.hover) -or (CorPertoRGB $c $cur.selection) -or (CorPertoRGB $c $cur.control)) { continue }
             $n++
         }
     }
@@ -425,6 +426,7 @@ function MedirEstados([string]$de, [string]$para) {
     $mXHover = ModaBox $bmp $cxUnX $cxUnY 10 8
     $azul = ContaAzulSistema $bmp
     Write-Host ('  hover x nao-sel: [' + $mXHover + '] header=[' + $mHeader + '] delta=' + (DiferencaCor $mXHover $mHeader) + ' azul=' + $azul)
+    if (-not (CorPerto $mXHover $pal.control 6)) { $script:failures += ($tag + '/x nao-sel hover deveria ser Control: [' + $mXHover + ']') }
     if ((DiferencaCor $mXHover $mHeader) -lt 8) { $script:failures += ($tag + '/x nao-sel hover deveria ser VISIVEL sobre o header: x=[' + $mXHover + '] header=[' + $mHeader + ']') }
     if ($azul -gt 0) { $script:failures += ($tag + '/x nao-sel hover: ' + $azul + ' px azul-sistema') }
     $bmp.Dispose()
@@ -451,6 +453,7 @@ function MedirEstados([string]$de, [string]$para) {
     $mXSelHover = ModaBox $bmp $cxSelX $cxSelY 10 8
     $azul = ContaAzulSistema $bmp
     Write-Host ('  hover x sel: [' + $mXSelHover + '] header=[' + $mHeaderSel + '] delta=' + (DiferencaCor $mXSelHover $mHeaderSel) + ' azul=' + $azul)
+    if (-not (CorPerto $mXSelHover $pal.control 6)) { $script:failures += ($tag + '/x sel hover deveria ser Control: [' + $mXSelHover + ']') }
     if ((DiferencaCor $mXSelHover $mHeaderSel) -lt 8) { $script:failures += ($tag + '/x sel hover deveria ser VISIVEL sobre o header: x=[' + $mXSelHover + '] header=[' + $mHeaderSel + ']') }
     if ($azul -gt 0) { $script:failures += ($tag + '/x sel hover: ' + $azul + ' px azul-sistema') }
     $bmp.Save((Join-Path $PhotosDir ($tag + '-hoverX.png')), [System.Drawing.Imaging.ImageFormat]::Png)
@@ -488,7 +491,7 @@ function MedirEstados([string]$de, [string]$para) {
     $mPlusHover = ModaBox $bmp $cPlusX $cPlusY 10 8
     $azul = ContaAzulSistema $bmp
     Write-Host ('  + hover: [' + $mPlusHover + '] azul=' + $azul)
-    if (-not (CorPerto $mPlusHover $pal.hover 5)) { $script:failures += ($tag + '/+ hover deveria ser Hover: [' + $mPlusHover + ']') }
+    if (-not (CorPerto $mPlusHover $pal.control 6)) { $script:failures += ($tag + '/+ hover deveria ser Control: [' + $mPlusHover + ']') }
     if ($azul -gt 0) { $script:failures += ($tag + '/+ hover: ' + $azul + ' px azul-sistema') }
     $bmp.Dispose()
 }
