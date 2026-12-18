@@ -24,6 +24,7 @@ demais documentos agrupados por categoria e **registros históricos em
 | [`PROFILING-MEMORIA-2026-12-11.md`](desempenho/PROFILING-MEMORIA-2026-12-11.md) | Fase 3 do TODO: leak confirmado (PropertyChanged sem unsubscribe), heap dump, armazenamento |
 | [`TESTES-AVANCADOS-2026-12-12.md`](desempenho/TESTES-AVANCADOS-2026-12-12.md) | Fase 4 do TODO: fuzz headless 252 casos + fuzz E2E 11 cenários |
 | [`VALIDACAO-POS-OTIMIZACAO-2026-12-12.md`](desempenho/VALIDACAO-POS-OTIMIZACAO-2026-12-12.md) | Fase 6 do TODO: validação pós-otimização, sem regressão de desempenho |
+| [`LATENCIA-ABA-2026-12-18.md`](desempenho/LATENCIA-ABA-2026-12-18.md) | Criação de aba: transições do strip removidas e latência medida (UIA, seleção lógica, quadros) |
 
 ## `auditorias/` — auditorias e QA
 

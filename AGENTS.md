@@ -164,7 +164,9 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   separados; hover não é mais `Background`), com o hover do "x" e do "+" no papel
   mais claro; "+" com `TabViewItemAddButtonContainerPadding=3,0,0,8` alinhado ao
   centro do "x"; trocar de aba foca o editor (o TabView reanexa o conteúdo,
-  `Loaded` dispara de novo + foco agendado no `SelectionChanged`). Evidência:
+  `Loaded` dispara de novo + foco agendado no `SelectionChanged`). O strip tem
+  `ItemContainerTransitions` zeradas (sem animação de entrada de aba; latência
+  em `docs/desempenho/LATENCIA-ABA-2026-12-18.md`). Evidência:
   416 testes headless, diagonais + sweep da matriz em `tab-hover.ps1` e
   `tab-focus.ps1`.
 - **Auditoria da single-instancing (17/11, `docs/auditorias/QA-2026-11-17.md`)**: 7 achados
