@@ -78,10 +78,16 @@ namespace Slinky.Tests
             var background = ThemePalette.Background(theme);
             var foreground = ThemePalette.Foreground(theme);
             var surface = ThemePalette.Surface(theme);
+            var hover = ThemePalette.Hover(theme);
+            var selection = ThemePalette.Selection(theme);
             var accent = ThemePalette.Accent(theme);
 
             Assert.True(ContrastCalculator.ContrastRatio(surface, foreground) >= 4.5,
                 $"{theme} surface text is below 4.5:1");
+            Assert.True(ContrastCalculator.ContrastRatio(hover, foreground) >= 4.5,
+                $"{theme} hovered tab text is below 4.5:1");
+            Assert.True(ContrastCalculator.ContrastRatio(selection, foreground) >= 4.5,
+                $"{theme} selected tab text is below 4.5:1");
             Assert.True(ContrastCalculator.ContrastRatio(background, accent) >= 3.0,
                 $"{theme} accent is below 3:1 for a UI component");
         }

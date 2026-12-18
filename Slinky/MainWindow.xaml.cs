@@ -55,7 +55,7 @@ namespace Slinky
             SetTitleBar(AppTitleBar);
 
             ThemeService.Instance.ThemeChanged += ThemeService_ThemeChanged;
-            NotesTabView.SelectionChanged += (s, e) => UpdateWindowTitle();
+            NotesTabView.SelectionChanged += NotesTabView_SelectionChanged;
             Closed += MainWindow_Closed;
             // Another instance of the app may have changed the shared theme while this
             // window was in the background; re-read it when the window is activated —
@@ -165,6 +165,9 @@ namespace Slinky
                     1 => theme.Background,
                     2 => theme.Foreground,
                     3 => theme.Accent,
+                    4 => theme.Selection,
+                    5 => theme.Hover,
+                    6 => theme.CloseButtonHover,
                     _ => theme.Surface
                 };
             }
@@ -173,7 +176,10 @@ namespace Slinky
         /// <summary>
         /// Every color resource the TabView/TabViewItem templates consume (WinUI 1.8
         /// generic.xaml), mapped to the palette role it consumes: 0 = Surface,
-        /// 1 = Background, 2 = Foreground, 3 = Accent (the selection indicator).
+        /// 1 = Background (app background; no longer the tab hover), 2 = Foreground,
+        /// 3 = Accent, 4 = Selection (selected tab fill), 5 = Hover (unselected tab
+        /// hover, always lighter than Selection), 6 = CloseButtonHover (translucent
+        /// overlay for the "x", visible over both Hover and Selection).
         /// Covering ALL of them is required: the WinUI defaults for states we do not
         /// override resolve to system accent colors (the blue hover/selection flashes
         /// reported in dark mode).
@@ -237,8 +243,8 @@ namespace Slinky
         ("TabViewButtonBackground", 0),
         ("TabViewButtonBackgroundActiveTab", 0),
         ("TabViewButtonBackgroundDisabled", 0),
-        ("TabViewButtonBackgroundPointerOver", 1),
-        ("TabViewButtonBackgroundPressed", 1),
+        ("TabViewButtonBackgroundPointerOver", 5),
+        ("TabViewButtonBackgroundPressed", 5),
         ("TabViewButtonBorderBrush", 0),
         ("TabViewButtonBorderBrushDisabled", 0),
         ("TabViewButtonBorderBrushPointerOver", 0),
@@ -251,12 +257,12 @@ namespace Slinky
         ("TabViewItemBorderBrush", 0),
         ("TabViewItemHeaderBackground", 0),
         ("TabViewItemHeaderBackgroundDisabled", 0),
-        ("TabViewItemHeaderBackgroundPointerOver", 1),
-        ("TabViewItemHeaderBackgroundPressed", 1),
-        ("TabViewItemHeaderBackgroundSelected", 1),
+        ("TabViewItemHeaderBackgroundPointerOver", 5),
+        ("TabViewItemHeaderBackgroundPressed", 5),
+        ("TabViewItemHeaderBackgroundSelected", 4),
         ("TabViewItemHeaderCloseButtonBackground", 0),
-        ("TabViewItemHeaderCloseButtonBackgroundPointerOver", 1),
-        ("TabViewItemHeaderCloseButtonBackgroundPressed", 1),
+        ("TabViewItemHeaderCloseButtonBackgroundPointerOver", 6),
+        ("TabViewItemHeaderCloseButtonBackgroundPressed", 6),
         ("TabViewItemHeaderCloseButtonBorderBrush", 0),
         ("TabViewItemHeaderCloseButtonBorderBrushDisabled", 0),
         ("TabViewItemHeaderCloseButtonBorderBrushPointerOver", 0),
@@ -273,16 +279,14 @@ namespace Slinky
         ("TabViewItemHeaderForegroundPointerOver", 2),
         ("TabViewItemHeaderForegroundPressed", 2),
         ("TabViewItemHeaderForegroundSelected", 2),
-        ("TabViewItemHeaderPointerOverCloseButtonBackground", 1),
+        ("TabViewItemHeaderPointerOverCloseButtonBackground", 5),
         ("TabViewItemHeaderPointerOverCloseButtonForeground", 2),
-        ("TabViewItemHeaderPressedCloseButtonBackground", 1),
+        ("TabViewItemHeaderPressedCloseButtonBackground", 5),
         ("TabViewItemHeaderPressedCloseButtonForeground", 2),
-        // The Selected/PointerOverSelected/PressedSelected states set the close button
-        // to this key while the header KEEPS TabViewItemHeaderBackground (the selected
-        // look comes from the SelectedBackgroundPath pill, not the header fill). It
-        // must therefore match the header (Surface) — mapping it to the hover color
-        // painted a permanent hover-colored box on the selected tab's "x".
-        ("TabViewItemHeaderSelectedCloseButtonBackground", 0),
+        // The Selected/PointerOverSelected/PressedSelected states set the close
+        // button to this key; it must match the selected tab fill (Selection) so
+        // the "x" blends with the header instead of painting a permanent box.
+        ("TabViewItemHeaderSelectedCloseButtonBackground", 4),
         ("TabViewItemHeaderSelectedCloseButtonForeground", 2),
         ("TabViewItemIconForeground", 2),
         ("TabViewItemIconForegroundDisabled", 2),
@@ -567,6 +571,7 @@ namespace Slinky
 
             var tabItem = new TabViewItem
             {
+                Style = (Style)Application.Current.Resources["NoteTabItemStyle"],
                 Header = note.DisplayName,
                 Content = page,
                 Tag = note,
@@ -611,6 +616,20 @@ namespace Slinky
             {
                 _ = RefreshSessionAsync();
             }
+        }
+
+        /// <summary>
+        /// Trocar de aba deve deixar o editor pronto para digitar sem um clique extra
+        /// (mesmo comportamento de criar aba nova). O foco e adiado: durante o
+        /// SelectionChanged o clique no cabecalho ainda pode tomar o foco de volta, e o
+        /// conteudo da aba recem-selecionada pode ainda nao estar no visual tree.
+        /// </summary>
+        private void NotesTabView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            UpdateWindowTitle();
+            DispatcherQueue.TryEnqueue(
+                Microsoft.UI.Dispatching.DispatcherQueuePriority.Low,
+                () => GetActiveNotePage()?.FocusEditorForTabActivation());
         }
 
         /// <summary>Removes a note's tab (if it has one) and clears its recovery snapshot — the one place all tab-closing paths should go through.</summary>

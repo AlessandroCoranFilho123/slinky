@@ -54,5 +54,78 @@ namespace Slinky.Tests
         [InlineData(AppTheme.DarkDracula, 0xBD, 0x93, 0xF9)]
         public void Accent_ReturnsExactRgbPerTheme(AppTheme theme, byte r, byte g, byte b)
             => Assert.Equal((r, g, b), ThemePalette.Accent(theme));
+
+        [Theory]
+        [InlineData(AppTheme.LightDefault, 0xFF, 0xFF, 0xFF)]
+        [InlineData(AppTheme.LightYellowish, 0xF4, 0xEC, 0xD8)]
+        [InlineData(AppTheme.DarkDefault, 0x40, 0x40, 0x40)]
+        [InlineData(AppTheme.DarkBluish, 0x26, 0x50, 0x6D)]
+        [InlineData(AppTheme.DarkDracula, 0x5C, 0x56, 0x7A)]
+        public void Hover_ReturnsExactRgbPerTheme(AppTheme theme, byte r, byte g, byte b)
+            => Assert.Equal((r, g, b), ThemePalette.Hover(theme));
+
+        [Theory]
+        [InlineData(AppTheme.LightDefault, 0xCC, 0xCC, 0xCC)]
+        [InlineData(AppTheme.LightYellowish, 0xD7, 0xC4, 0xA2)]
+        [InlineData(AppTheme.DarkDefault, 0x1E, 0x1E, 0x1E)]
+        [InlineData(AppTheme.DarkBluish, 0x10, 0x26, 0x3B)]
+        [InlineData(AppTheme.DarkDracula, 0x28, 0x2A, 0x36)]
+        public void Selection_ReturnsExactRgbPerTheme(AppTheme theme, byte r, byte g, byte b)
+            => Assert.Equal((r, g, b), ThemePalette.Selection(theme));
+
+        [Theory]
+        [InlineData(AppTheme.LightDefault)]
+        [InlineData(AppTheme.LightYellowish)]
+        [InlineData(AppTheme.DarkDefault)]
+        [InlineData(AppTheme.DarkBluish)]
+        [InlineData(AppTheme.DarkDracula)]
+        public void Selection_IsDarkerThanHover(AppTheme theme)
+        {
+            var selection = ThemePalette.Selection(theme);
+            var hover = ThemePalette.Hover(theme);
+
+            var lumSelection = ContrastCalculator.RelativeLuminance(selection.R, selection.G, selection.B);
+            var lumHover = ContrastCalculator.RelativeLuminance(hover.R, hover.G, hover.B);
+
+            Assert.True(lumSelection < lumHover,
+                $"{theme}: Selection ({lumSelection:F3}) deve ser mais escura que Hover ({lumHover:F3})");
+        }
+
+        [Theory]
+        [InlineData(AppTheme.LightDefault)]
+        [InlineData(AppTheme.LightYellowish)]
+        [InlineData(AppTheme.DarkDefault)]
+        [InlineData(AppTheme.DarkBluish)]
+        [InlineData(AppTheme.DarkDracula)]
+        public void Selection_IsVisuallyDistinctFromSurfaceAndHover(AppTheme theme)
+        {
+            var selection = ThemePalette.Selection(theme);
+            var surface = ThemePalette.Surface(theme);
+            var hover = ThemePalette.Hover(theme);
+
+            Assert.NotEqual(selection, surface);
+            Assert.NotEqual(selection, hover);
+            Assert.NotEqual(hover, surface);
+        }
+
+        [Theory]
+        [InlineData(AppTheme.LightDefault)]
+        [InlineData(AppTheme.LightYellowish)]
+        [InlineData(AppTheme.DarkDefault)]
+        [InlineData(AppTheme.DarkBluish)]
+        [InlineData(AppTheme.DarkDracula)]
+        public void CloseButtonHoverOverlay_IsVisibleOverHoverAndSelection(AppTheme theme)
+        {
+            var overlay = ThemePalette.CloseButtonHover(theme);
+            foreach (var fill in new[] { ThemePalette.Hover(theme), ThemePalette.Selection(theme) })
+            {
+                var composited = ContrastCalculator.CompositeOver(overlay, fill, ThemePalette.CloseButtonHoverOpacity);
+                var delta = Math.Max(
+                    Math.Abs(composited.R - fill.R),
+                    Math.Max(Math.Abs(composited.G - fill.G), Math.Abs(composited.B - fill.B)));
+
+                Assert.True(delta >= 8, $"{theme}: overlay do \"x\" invisivel sobre ({fill.R},{fill.G},{fill.B}) — delta {delta}");
+            }
+        }
     }
 }

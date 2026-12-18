@@ -164,13 +164,19 @@ namespace Slinky.Views
         }
 
         /// <summary>
-        /// The caret being rendered is not proof that the TextBox owns keyboard focus. Request
-        /// focus after the page enters the visual tree so a new empty note can be edited
-        /// immediately, without a compensating click.
+        /// Sem unsubscribe: o TabView desanexa o conteudo de uma aba ao deselectar e
+        /// reanexa ao selecionar, entao Loaded dispara a cada troca de aba. Focar aqui
+        /// deixa o editor pronto para digitar sem clique extra (mesmo comportamento de
+        /// criar aba nova).
         /// </summary>
-        private void NotePage_Loaded(object sender, RoutedEventArgs e)
+        private void NotePage_Loaded(object sender, RoutedEventArgs e) => FocusEditorForTabActivation();
+
+        /// <summary>
+        /// Focus for tab activation (new tab or tab switch) without moving the caret.
+        /// Skips while the find bar is open so its text box keeps the focus.
+        /// </summary>
+        public void FocusEditorForTabActivation()
         {
-            Loaded -= NotePage_Loaded;
             if (FindBar.Visibility != Visibility.Visible)
             {
                 NoteEditor.Focus(FocusState.Programmatic);

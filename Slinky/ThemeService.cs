@@ -50,6 +50,18 @@ namespace Slinky.Services
         private readonly SolidColorBrush accent = new(Color.FromArgb(255, 0x00, 0x67, 0xC0));
         public SolidColorBrush Accent => accent;
 
+        /// <summary>Unselected tab hover fill; always lighter than Selection.</summary>
+        private readonly SolidColorBrush hover = new(Color.FromArgb(255, 0xFF, 0xFF, 0xFF));
+        public SolidColorBrush Hover => hover;
+
+        /// <summary>Selected tab fill (distinct from hover); mutates in place like the other stable brushes.</summary>
+        private readonly SolidColorBrush selection = new(Color.FromArgb(255, 0xCC, 0xCC, 0xCC));
+        public SolidColorBrush Selection => selection;
+
+        /// <summary>Translucent overlay for the close-button hover, composited over the tab header.</summary>
+        private readonly SolidColorBrush closeButtonHover = new(Color.FromArgb(56, 0, 0, 0));
+        public SolidColorBrush CloseButtonHover => closeButtonHover;
+
         /// <summary>Whether the *system* chrome (native checkmarks, dialogs, etc.) should run Light or Dark.</summary>
         public ElementTheme ElementTheme => ThemePalette.IsDark(Current) ? ElementTheme.Dark : ElementTheme.Light;
 
@@ -96,6 +108,14 @@ namespace Slinky.Services
             foreground.Color = ToColor(ThemePalette.Foreground(theme));
             surface.Color = ToColor(ThemePalette.Surface(theme));
             accent.Color = ToColor(ThemePalette.Accent(theme));
+            hover.Color = ToColor(ThemePalette.Hover(theme));
+            selection.Color = ToColor(ThemePalette.Selection(theme));
+            var closeHover = ThemePalette.CloseButtonHover(theme);
+            closeButtonHover.Color = Color.FromArgb(
+                (byte)Math.Round(ThemePalette.CloseButtonHoverOpacity * 255),
+                closeHover.R,
+                closeHover.G,
+                closeHover.B);
 
             // Publish the enum only after the brushes carry the new palette.
             Current = theme;
