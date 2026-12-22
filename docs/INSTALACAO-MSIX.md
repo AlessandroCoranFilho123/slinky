@@ -1,7 +1,7 @@
 # Instalação MSIX: causas raiz e receita verificada
 
 Diagnóstico consolidado em 28/10/2026 a partir do log de eventos
-`Microsoft-Windows-AppXDeploymentServer/Operational` (88 eventos do SlinkyNotes entre
+`Microsoft-Windows-AppXDeploymentServer/Operational` (88 eventos do Slinky Notes entre
 14/10 e 21/10), do estado das stores de certificados e de reproduções controladas.
 Use este documento quando `Add-AppxPackage` falhar ou antes da primeira instalação.
 
@@ -22,7 +22,7 @@ Use este documento quando `Add-AppxPackage` falhar ou antes da primeira instala�
 - **21/10 20:08** — commit `0fa950d` passa a importar o certificado para as stores
   de máquina. Às **21:11** a instalação de `SlinkyNotes-v1.0.2-x64.msixbundle`
   (publisher `CN=SlinkyNotes Release`) **succeeds** — eventos 400/478.
-- **22/10** — nenhum evento de deployment do SlinkyNotes no log: a exceção `0x80131539`
+- **22/10** — nenhum evento de deployment do Slinky Notes no log: a exceção `0x80131539`
   registrada no smoke nasceu no cliente (caminho de elevação), nunca chegou ao serviço.
 - **28/10** — reprodução controlada: certificado apenas em `CurrentUser\TrustedPeople`
   → `0x800B0109` de novo. Após importar para `LocalMachine\TrustedPeople`+`Root`

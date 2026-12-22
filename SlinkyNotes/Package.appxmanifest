@@ -10,12 +10,12 @@
   <Identity
     Name="46cebc95-b2f1-4e6a-819f-0227204d1c62"
     Publisher="CN=Alessandro"
-    Version="1.0.20.0" />
+    Version="1.0.21.0" />
 
   <mp:PhoneIdentity PhoneProductId="46cebc95-b2f1-4e6a-819f-0227204d1c62" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
-    <DisplayName>SlinkyNotes</DisplayName>
+    <DisplayName>Slinky Notes</DisplayName>
     <PublisherDisplayName>Alessandro</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -37,8 +37,8 @@
       Executable="$targetnametoken$.exe"
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="SlinkyNotes"
-        Description="SlinkyNotes"
+        DisplayName="Slinky Notes"
+        Description="Slinky Notes"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">

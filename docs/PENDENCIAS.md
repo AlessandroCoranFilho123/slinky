@@ -1,11 +1,11 @@
-# Pendências — SlinkyNotes
+# Pendências — Slinky Notes
 
 Itens conhecidos, ainda não implementados, com o motivo/limitação atual.
 
-## 1. “Editar com SlinkyNotes” no menu de contexto do Explorer
+## 1. “Editar com Slinky Notes” no menu de contexto do Explorer
 
 **Pedido:** clicar com o botão direito em um arquivo de texto e escolher uma ação
-que abra no SlinkyNotes, no lugar do verbo **Editar** do Windows (que aponta para o
+que abra no Slinky Notes, no lugar do verbo **Editar** do Windows (que aponta para o
 Notepad).
 
 **Por que não foi feito ainda:** um pacote MSIX não consegue substituir o verbo
@@ -27,4 +27,4 @@ via `desktop:Extension Category="windows.fileExplorerContextMenus"` +
 O MakeAppx rejeita essas extensões em `windows.fileTypeAssociation`
 (`Applications can't register for the ".bat" file type association`). Um item de
 menu de contexto próprio (item 1) também resolveria esse caso, desde que use o
-executável/ativação correta do SlinkyNotes.
+executável/ativação correta do Slinky Notes.

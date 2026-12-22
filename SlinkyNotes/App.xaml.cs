@@ -264,7 +264,7 @@ namespace SlinkyNotes
                     {
                         XamlRoot = root.XamlRoot,
                         Title = "Ocorreu um erro inesperado",
-                        Content = "O erro foi registrado em crash.log. Algumas operações podem não estar disponíveis; salve seu trabalho e reinicie o SlinkyNotes.",
+                        Content = "O erro foi registrado em crash.log. Algumas operações podem não estar disponíveis; salve seu trabalho e reinicie o Slinky Notes.",
                         CloseButtonText = "OK",
                         RequestedTheme = ThemeService.Instance.ElementTheme
                     };

@@ -32,7 +32,7 @@ namespace SlinkyNotes
         private IPrintDocumentSource? printDocumentSource;
         private readonly List<UIElement> printPreviewPages = new();
         private string printContentText = string.Empty;
-        private string printContentTitle = "SlinkyNotes";
+        private string printContentTitle = "Slinky Notes";
         private PrintSettings currentPrintSettings = new();
         private bool closeConfirmed;
         private bool closePromptOpen;
@@ -459,7 +459,7 @@ namespace SlinkyNotes
             {
                 XamlRoot = this.Content.XamlRoot,
                 Title = "Notas não salvas encontradas",
-                Content = $"O SlinkyNotes parece ter sido fechado sem salvar {leftovers.Count} nota(s) da última vez. Restaurar o conteúdo?",
+                Content = $"O Slinky Notes parece ter sido fechado sem salvar {leftovers.Count} nota(s) da última vez. Restaurar o conteúdo?",
                 PrimaryButtonText = "Restaurar",
                 SecondaryButtonText = "Descartar",
                 CloseButtonText = "Decidir depois",
@@ -784,7 +784,7 @@ namespace SlinkyNotes
         private void UpdateWindowTitle()
         {
             var page = GetActiveNotePage();
-            Title = page is null ? "SlinkyNotes" : page.NoteDisplayName + " - SlinkyNotes";
+            Title = page is null ? "Slinky Notes" : page.NoteDisplayName + " - Slinky Notes";
         }
 
         /// <summary>Abre um documento por caminho (ativação por arquivo / drag & drop), focando a aba se já estiver aberto.</summary>
@@ -1318,7 +1318,7 @@ namespace SlinkyNotes
         private void PrintTask_Requested(PrintManager sender, PrintTaskRequestedEventArgs args)
         {
             var printTask = args.Request.CreatePrintTask(
-                string.IsNullOrEmpty(printContentTitle) ? "SlinkyNotes" : printContentTitle,
+                string.IsNullOrEmpty(printContentTitle) ? "Slinky Notes" : printContentTitle,
                 PrintTaskSourceRequested);
 
             printTask.Completed += PrintTask_Completed;

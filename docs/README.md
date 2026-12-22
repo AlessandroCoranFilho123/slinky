@@ -1,4 +1,4 @@
-# Documentação — SlinkyNotes
+# Documentação — Slinky Notes
 
 Documentação em PT-BR. Organização: arquivos **ativos/operacionais na raiz**,
 demais documentos agrupados por categoria e **registros históricos em

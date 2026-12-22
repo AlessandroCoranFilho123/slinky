@@ -6,10 +6,14 @@ completa. Mantenha-o atualizado ao mudar o ambiente, os comandos ou o estado do 
 
 ## O que é o projeto
 
-SlinkyNotes é um editor de texto leve para Windows em WinUI 3 (C#/.NET 10), com abas,
+Slinky Notes é um editor de texto leve para Windows em WinUI 3 (C#/.NET 10), com abas,
 cinco temas com contraste WCAG AA, busca/substituição, impressão e recuperação de
 conteúdo não salvo. Detalhes: [`README.md`](README.md) e
 [`docs/auditorias/AUDITORIA-ARQUITETURA-E-PLANO.md`](docs/auditorias/AUDITORIA-ARQUITETURA-E-PLANO.md).
+
+## Nomes
+
+- GitHub: `slinky-notes` · diretório/projetos: `SlinkyNotes` · aplicação: **Slinky Notes** (com espaço).
 
 ## Mapa do repositório
 
@@ -69,7 +73,7 @@ dotnet build SlinkyNotes/SlinkyNotes.csproj -c Release --no-restore \
   -p:PublishTrimmed=false -p:WindowsAppSDKSelfContained=true \
   -p:AppxPackageSigningEnabled=true \
   -p:PackageCertificateThumbprint=307E3EC24E852C4588156FDB999433A1CCC11BC0
-# Saída: SlinkyNotes/AppPackages/SlinkyNotes_1.0.20.0_Test/*.msixbundle
+# Saída: SlinkyNotes/AppPackages/SlinkyNotes_1.0.21.0_Test/*.msixbundle
 ```
 
 **Armadilha de build do XamlCompiler**: se o XamlCompiler falhar em qualquer
@@ -95,10 +99,10 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 - Plano de correções (`docs/arquivados/PLANO-CORRECOES-E-CHECKLIST.md`): **100% concluído**,
   incluindo o smoke UI completo (automação UIA/SendInput) e a correção de dois
   defeitos encontrados por ele (diálogo duplo `Ctrl+W`, indicador de foco).
-- Versão atual: **1.0.20.0** (dev, instalada na máquina). A release `v1.0.15`
+- Versão atual: **1.0.21.0** (dev, instalada na máquina). A release `v1.0.15`
   foi publicada no GitHub em 08/12 com assets x86/x64/ARM64,
   `SlinkyNotes-Release.cer` e `Install-SlinkyNotes.ps1`; `v1.0.14` foi um build
-  intermediário não publicado; `v1.0.16`–`v1.0.20` ainda sem release —
+  intermediário não publicado; `v1.0.16`–`v1.0.21` ainda sem release —
   atualizar RELEASE-NOTES.md antes de criar a tag. A tag `v1.0.6` ficou fixada no commit
   `6207625`, anterior às melhorias de 10/11; mover tag publicada não é opção, por
   isso as versões avançam sem mover tags.
@@ -219,7 +223,7 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   partida aquecida ~0,4 s até janela / ~0,65 s até editor; 204 MB instalados
   (self-contained).
 - Pacote instalado nesta máquina:
-  `46cebc95-b2f1-4e6a-819f-0227204d1c62_1.0.20.0_x64__1xsa4dc8b90qj`
+  `46cebc95-b2f1-4e6a-819f-0227204d1c62_1.0.21.0_x64__1xsa4dc8b90qj`
   (publisher `CN=Alessandro`, assinatura Developer). O AUMID da seção anterior
   corresponde a essa família.
 - Histórico e causas raiz dos erros de instalação: `docs/INSTALACAO-MSIX.md`.

@@ -1,4 +1,4 @@
-# SlinkyNotes
+# Slinky Notes
 
 <p align="center">
   <img src="https://img.shields.io/badge/SITE-c8401f?style=for-the-badge" alt="SITE">
@@ -6,7 +6,7 @@
 
 Um editor de texto leve para Windows, feito com WinUI 3. Nasceu da vontade de ter algo do tamanho e da simplicidade do Bloco de Notas clássico, com suporte nativo a `.txt` e abas, em vez de uma janela por arquivo.
 
-![Janela principal do SlinkyNotes: abas, superfície de edição e barra de status](docs/assets/readme/editor-claro.png)
+![Janela principal do Slinky Notes: abas, superfície de edição e barra de status](docs/assets/readme/editor-claro.png)
 
 ## Funcionalidades
 
@@ -47,7 +47,7 @@ persistência usa APIs de armazenamento com identidade de pacote.
 
 ## Como instalar localmente
 
-No Windows, execute `instalar-slinkynotes.bat` na raiz do repositório. O script restaura as dependências, gera um pacote MSIX self-contained para a arquitetura da máquina, assina-o com um certificado de desenvolvimento local e instala o SlinkyNotes para o usuário atual. Na primeira instalação, o Windows pode solicitar elevação para confiar no certificado de desenvolvimento; isso também é necessário para reinstalações.
+No Windows, execute `instalar-slinkynotes.bat` na raiz do repositório. O script restaura as dependências, gera um pacote MSIX self-contained para a arquitetura da máquina, assina-o com um certificado de desenvolvimento local e instala o Slinky Notes para o usuário atual. Na primeira instalação, o Windows pode solicitar elevação para confiar no certificado de desenvolvimento; isso também é necessário para reinstalações.
 
 Para apenas gerar o pacote sem instalar, execute `instalar-slinkynotes.bat --build-only`. O arquivo será criado em `SlinkyNotes/AppPackages`.
 
@@ -61,9 +61,9 @@ Durante a instalação local, o certificado autoassinado é registrado em
 [`docs/auditorias/AUDITORIA-CERTIFICADOS-2026-11-02.md`](docs/auditorias/AUDITORIA-CERTIFICADOS-2026-11-02.md)).
 Esse certificado é apenas de desenvolvimento; não é usado nos pacotes de distribuição.
 
-Para instalar um pacote publicado, baixe na [release mais recente](https://github.com/AlessandroCoranFilho123/slinky-notes/releases/latest) o `.msixbundle`, `SlinkyNotes-Release.cer` e `Install-SlinkyNotes.ps1` na mesma pasta. Execute `Install-SlinkyNotes.ps1` e aceite o UAC: ele valida que o certificado é o signatário do pacote, registra-o em `TrustedPeople` (não em `Root` — comprovado suficiente para MSIX; ver `docs/auditorias/AUDITORIA-CERTIFICADOS-2026-11-02.md`), remove somente o pacote de identidade do SlinkyNotes e instala.
+Para instalar um pacote publicado, baixe na [release mais recente](https://github.com/AlessandroCoranFilho123/slinky-notes/releases/latest) o `.msixbundle`, `SlinkyNotes-Release.cer` e `Install-SlinkyNotes.ps1` na mesma pasta. Execute `Install-SlinkyNotes.ps1` e aceite o UAC: ele valida que o certificado é o signatário do pacote, registra-o em `TrustedPeople` (não em `Root` — comprovado suficiente para MSIX; ver `docs/auditorias/AUDITORIA-CERTIFICADOS-2026-11-02.md`), remove somente o pacote de identidade do Slinky Notes e instala.
 Para removê-lo, abra `certmgr.msc` ou o Gerenciador de Certificados do computador e
-remova os certificados `CN=Alessandro` que foram criados para o SlinkyNotes.
+remova os certificados `CN=Alessandro` que foram criados para o Slinky Notes.
 
 ## Testes
 
@@ -83,7 +83,7 @@ trimmed continua disponível na CI como diagnóstico, não como artefato de rele
 ### Persistência de documentos
 
 O editor mantém o texto internamente com finais de linha `LF`. Ao abrir um arquivo,
-o SlinkyNotes detecta UTF-8, UTF-8 com BOM, UTF-16 LE/BE e Windows-1252, preservando a
+o Slinky Notes detecta UTF-8, UTF-8 com BOM, UTF-16 LE/BE e Windows-1252, preservando a
 codificação, o BOM e o estilo de final de linha ao salvar. Novos documentos usam
 UTF-8 sem BOM e CRLF.
 

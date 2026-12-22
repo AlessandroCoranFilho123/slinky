@@ -1,4 +1,4 @@
-# Release notes — SlinkyNotes
+# Release notes — Slinky Notes
 
 Este arquivo é a fonte única das notas de release. O workflow `release.yml` o usa
 como `body` via `GITHUB_OUTPUT` (action `softprops/action-gh-release@v3` — veja
@@ -9,6 +9,12 @@ publicado vazio) — este caminho via GITHUB_OUTPUT evita o problema.
 `generate_release_notes: false` de propósito: na v2 ele também substituía o
 corpo curado pelo changelog automático (observado em v1.0.4).
 
+## v1.0.21
+
+**Nome de exibição com espaço**
+
+- A aplicação passa a se exibir como **Slinky Notes** na janela, no manifest, no menu Iniciar e no site. Diretório, projetos, namespaces e executável continuam `SlinkyNotes`.
+
 ## v1.0.20
 
 **Novo ícone do aplicativo**
@@ -18,9 +24,9 @@ corpo curado pelo changelog automático (observado em v1.0.4).
 
 ## v1.0.19
 
-**Renomeação para SlinkyNotes**
+**Renomeação para Slinky Notes**
 
-- Projeto, app, executáveis, namespaces, scripts e assets passam a usar o nome **SlinkyNotes**.
+- Projeto, app, executáveis, namespaces, scripts e assets passam a usar `SlinkyNotes` nos identificadores e **Slinky Notes** como nome de exibição.
 - A identidade do pacote MSIX (GUID) foi mantida: a atualização substitui a instalação existente e preserva sessões, arquivos recentes e recovery.
 - Novos assets de release: `SlinkyNotes-Release.cer` e `Install-SlinkyNotes.ps1`.
 
@@ -81,8 +87,8 @@ corpo curado pelo changelog automático (observado em v1.0.4).
 - **Tab no editor indenta**: Tab insere uma tabulação no texto em vez de mover o
   foco para outro controle. Shift+Tab continua saindo do editor.
 - **Abrir arquivo restaura a janela minimizada**: uma ativação externa com o
-  SlinkyNotes minimizado agora desminimiza e traz a janela para frente.
-- **Associação de arquivos ampliada**: além de `.txt`, o SlinkyNotes passa a ser
+  Slinky Notes minimizado agora desminimiza e traz a janela para frente.
+- **Associação de arquivos ampliada**: além de `.txt`, o Slinky Notes passa a ser
   oferecido em "Abrir com" para os principais tipos de texto, configuração e
   código (`.json`, `.md`, `.xml`, `.yaml`, `.ps1`, `.js`, `.cs`, `.sql`, etc.).
 - **Limitações do Windows**: `.bat`/`.cmd` não podem ser associados por pacotes
@@ -190,7 +196,7 @@ corpo curado pelo changelog automático (observado em v1.0.4).
 
 **Novidades**
 
-- **Duplo clique no Explorer**: `.txt` se associa ao SlinkyNotes na instalação; abrir um
+- **Duplo clique no Explorer**: `.txt` se associa ao Slinky Notes na instalação; abrir um
   arquivo do Explorer abre a aba com o documento. A causa raiz do bloqueio anterior
   não era o empacotador — o contêiner sob `<Application>` deve ser `<Extensions>`
   (namespace foundation) e o arquivo chega via `FileActivatedEventArgs`, não via
