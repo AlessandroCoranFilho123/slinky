@@ -9,6 +9,13 @@ publicado vazio) — este caminho via GITHUB_OUTPUT evita o problema.
 `generate_release_notes: false` de propósito: na v2 ele também substituía o
 corpo curado pelo changelog automático (observado em v1.0.4).
 
+## v1.0.20
+
+**Novo ícone do aplicativo**
+
+- Ícone atualizado em todos os assets do pacote: tiles, logos, splash e `.ico` multi-tamanho para a barra de tarefas e a barra de título.
+- Fonte única em `SlinkyNotes/Assets/AppIcon.png`.
+
 ## v1.0.19
 
 **Renomeação para SlinkyNotes**
