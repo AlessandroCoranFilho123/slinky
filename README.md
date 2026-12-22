@@ -1,7 +1,7 @@
 # Slinky Notes
 
 <p align="center">
-  <img src="https://img.shields.io/badge/SITE-c8401f?style=for-the-badge" alt="SITE">
+  <a href="https://slinky-notes-site.vercel.app/"><img src="https://img.shields.io/badge/SITE-c8401f?style=for-the-badge" alt="SITE"></a>
 </p>
 
 Um editor de texto leve para Windows, feito com WinUI 3. Nasceu da vontade de ter algo do tamanho e da simplicidade do Bloco de Notas clássico, com suporte nativo a `.txt` e abas, em vez de uma janela por arquivo.
