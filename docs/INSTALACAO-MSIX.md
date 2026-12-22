@@ -9,7 +9,7 @@ Use este documento quando `Add-AppxPackage` falhar ou antes da primeira instala�
 
 | Sintoma | Causa raiz | Correção |
 |---|---|---|
-| `0x800B0109` "certificado raiz deve ser confiável" (muitas vezes embrulhado em `0x87E80034`/`0x87EA0003` "leitura do manifesto falhou" e `0x80073CF0` "não foi possível abrir o pacote") | O certificado de assinatura não está nas stores **de máquina**. O AppXSvc roda como SYSTEM e **não consulta** as stores do usuário — confiança só em `CurrentUser\TrustedPeople` não basta. | Importar o `.cer` para `LocalMachine\TrustedPeople` (e `Root`), o que exige aprovação UAC interativa. |
+| `0x800B0109` "certificado raiz deve ser confiável" (muitas vezes embrulhado em `0x87E80034`/`0x87EA0003` "leitura do manifesto falhou" e `0x80073CF0` "não foi possível abrir o pacote") | O certificado de assinatura não está nas stores **de máquina**. O AppXSvc roda como SYSTEM e **não consulta** as stores do usuário — confiança só em `CurrentUser\TrustedPeople` não basta. | Importar o `.cer` para `LocalMachine\TrustedPeople` (o `Root` não é necessário — ver `AUDITORIA-CERTIFICADOS-2026-11-02.md`), o que exige aprovação UAC interativa. |
 | `0x80131539` `PlatformNotSupportedException` | Falha **no cliente**, antes de chegar ao AppXSvc (elevação `Start-Process -Verb RunAs` cancelada/indisponível em execução não assistida). O módulo Appx em si funciona — verificado em PowerShell 5.1 x86 e x64. | Rodar a instalação em sessão interativa e aprovar o UAC, ou importar o certificado antes, em passo elevado separado. |
 | `0x80073CF3` "pacote diferente com o mesmo nome já está instalado" | Duas famílias com o mesmo `Name` (GUID) e publishers diferentes: dev `CN=Alessandro` (família `…_1xsa4dc8b90qj`) vs release `CN=SlinkyNotes Release` da CI (família `…_b2zjezss9gtqm`). São identidades distintas para o Windows. | `Remove-AppxPackage` da família antiga antes de instalar a nova (o `Install-SlinkyNotes.ps1` já faz isso). |
 | `0xC0000135` no executável unpackaged | VC++ Redistributable clássico (x64/x86) ausente — só havia pacotes UWP `VCLibs`, que não servem para processo sem identidade de pacote. | Instalar o VC++ Redistributable ou usar o app empacotado (o perfil unpackaged foi removido do projeto por design). |
@@ -42,8 +42,8 @@ Use este documento quando `Add-AppxPackage` falhar ou antes da primeira instala�
 3. **Confiança de máquina** (uma vez por certificado; exige UAC interativo):
    ```powershell
    Import-Certificate -FilePath <cert.cer> -CertStoreLocation 'Cert:\LocalMachine\TrustedPeople'
-   Import-Certificate -FilePath <cert.cer> -CertStoreLocation 'Cert:\LocalMachine\Root'
    ```
+   `Root` não é necessário para MSIX self-signed (decisão P8 da auditoria de certificados).
 4. **Remover família conflitante**, se houver (identificar por publisher):
    ```powershell
    Get-AppxPackage -Name '46cebc95-b2f1-4e6a-819f-0227204d1c62' | Format-List PackageFullName, Publisher

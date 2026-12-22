@@ -70,11 +70,11 @@ if not exist "%PROJECT%" (
 
 fltmc >nul 2>&1
 if errorlevel 1 (
-    set "slinkynotes_INSTALLER=%~f0"
-    set "slinkynotes_ARGS=%*"
-    "%POWERSHELL%" -NoProfile -ExecutionPolicy Bypass -Command "$process = Start-Process -FilePath $env:slinkynotes_INSTALLER -ArgumentList $env:slinkynotes_ARGS -Verb RunAs -Wait -PassThru; exit $process.ExitCode"
-    set "slinkynotes_EXIT=!errorlevel!"
-    exit /b !slinkynotes_EXIT!
+    set "SLINKYNOTES_INSTALLER=%~f0"
+    set "SLINKYNOTES_ARGS=%*"
+    "%POWERSHELL%" -NoProfile -ExecutionPolicy Bypass -Command "$process = Start-Process -FilePath $env:SLINKYNOTES_INSTALLER -ArgumentList $env:SLINKYNOTES_ARGS -Verb RunAs -Wait -PassThru; exit $process.ExitCode"
+    set "SLINKYNOTES_EXIT=!errorlevel!"
+    exit /b !SLINKYNOTES_EXIT!
 )
 
 where.exe dotnet >nul 2>&1
@@ -92,8 +92,8 @@ if "%SIGN_PACKAGE%"=="1" (
     set "CERT_PUBLIC_FILE=!CERT_DIR!\SlinkyNotes.cer"
     set "CERT_THUMBPRINT="
     if not exist "!CERT_DIR!" md "!CERT_DIR!"
-    set "slinkynotes_CERT_DIR=!CERT_DIR!"
-    set "slinkynotes_CERT_PUBLIC_FILE=!CERT_PUBLIC_FILE!"
+    set "SLINKYNOTES_CERT_DIR=!CERT_DIR!"
+    set "SLINKYNOTES_CERT_PUBLIC_FILE=!CERT_PUBLIC_FILE!"
     "%POWERSHELL%" -NoLogo -NoProfile -NonInteractive -STA -ExecutionPolicy Bypass -File "%ROOT%scripts\Prepare-DevelopmentCertificate.ps1" -OutputCertificatePath "!CERT_PUBLIC_FILE!" > "!CERT_DIR!\thumbprint.txt"
     if errorlevel 1 goto failed
     set /p CERT_THUMBPRINT=<"!CERT_DIR!\thumbprint.txt"
@@ -130,11 +130,11 @@ if "%SIGN_PACKAGE%"=="1" (
 )
 if errorlevel 1 goto failed
 
-set "slinkynotes_APP_PACKAGES=%APP_PACKAGES%"
+set "SLINKYNOTES_APP_PACKAGES=%APP_PACKAGES%"
 set "PACKAGE="
-for /f "usebackq delims=" %%P in (`powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$best = $null; foreach($item in (Get-ChildItem -LiteralPath $env:slinkynotes_APP_PACKAGES -Filter '*.msixbundle' -Recurse -File -ErrorAction SilentlyContinue)){if($null -eq $best -or $item.LastWriteTime -gt $best.LastWriteTime){$best = $item}}; if($best){$best.FullName}"`) do set "PACKAGE=%%P"
+for /f "usebackq delims=" %%P in (`powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$best = $null; foreach($item in (Get-ChildItem -LiteralPath $env:SLINKYNOTES_APP_PACKAGES -Filter '*.msixbundle' -Recurse -File -ErrorAction SilentlyContinue)){if($null -eq $best -or $item.LastWriteTime -gt $best.LastWriteTime){$best = $item}}; if($best){$best.FullName}"`) do set "PACKAGE=%%P"
 
-if not defined PACKAGE for /f "usebackq delims=" %%P in (`powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$best = $null; foreach($item in (Get-ChildItem -LiteralPath $env:slinkynotes_APP_PACKAGES -Filter '*.msix' -Recurse -File -ErrorAction SilentlyContinue)){if($item.Name -notmatch 'scale-' -and ($null -eq $best -or $item.LastWriteTime -gt $best.LastWriteTime)){$best = $item}}; if($best){$best.FullName}"`) do set "PACKAGE=%%P"
+if not defined PACKAGE for /f "usebackq delims=" %%P in (`powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$best = $null; foreach($item in (Get-ChildItem -LiteralPath $env:SLINKYNOTES_APP_PACKAGES -Filter '*.msix' -Recurse -File -ErrorAction SilentlyContinue)){if($item.Name -notmatch 'scale-' -and ($null -eq $best -or $item.LastWriteTime -gt $best.LastWriteTime)){$best = $item}}; if($best){$best.FullName}"`) do set "PACKAGE=%%P"
 
 if not defined PACKAGE (
     echo ERRO: o build terminou, mas nenhum pacote MSIX foi encontrado.
@@ -146,28 +146,29 @@ if "%BUILD_ONLY%"=="1" goto success_build_only
 
 echo.
 echo [3/3] Instalando o pacote para o usuario atual...
-set "slinkynotes_PACKAGE=%PACKAGE%"
+set "SLINKYNOTES_PACKAGE=%PACKAGE%"
 if "%SIGN_PACKAGE%"=="1" (
     for %%D in ("%PACKAGE%") do set "PACKAGE_DIR=%%~dpD"
     set "INSTALL_SCRIPT=!PACKAGE_DIR!Add-AppDevPackage.ps1"
     if exist "!INSTALL_SCRIPT!" (
         del /q "!PACKAGE_DIR!*.cer" >nul 2>&1
-        copy /y "%CERT_PUBLIC_FILE%" "!PACKAGE_DIR!SlinkyNotes_1.0.11.0_x64.cer" >nul
+        for %%F in ("%PACKAGE%") do set "PACKAGE_BASE=%%~nF"
+        copy /y "%CERT_PUBLIC_FILE%" "!PACKAGE_DIR!!PACKAGE_BASE!.cer" >nul
         if errorlevel 1 goto failed
-        set "slinkynotes_CERT_PUBLIC_FILE=%CERT_PUBLIC_FILE%"
-        rem Somente TrustedPeople: comprovado (docs/AUDITORIA-CERTIFICADOS-2026-11-02.md)
+        set "SLINKYNOTES_CERT_PUBLIC_FILE=%CERT_PUBLIC_FILE%"
+        rem Somente TrustedPeople: comprovado (docs/auditorias/AUDITORIA-CERTIFICADOS-2026-11-02.md)
         rem que o MSIX self-signed instala sem o certificado no Root.
-        powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; $process = Start-Process -FilePath 'certutil.exe' -Verb RunAs -ArgumentList @('-addstore', 'TrustedPeople', $env:slinkynotes_CERT_PUBLIC_FILE) -Wait -PassThru; if($process.ExitCode -ne 0) { exit $process.ExitCode }"
+        powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; $process = Start-Process -FilePath 'certutil.exe' -Verb RunAs -ArgumentList @('-addstore', 'TrustedPeople', $env:SLINKYNOTES_CERT_PUBLIC_FILE) -Wait -PassThru; if($process.ExitCode -ne 0) { exit $process.ExitCode }"
         if errorlevel 1 goto failed
-        powershell.exe -NoProfile -ExecutionPolicy Bypass -File "!INSTALL_SCRIPT!" -Force -SkipLoggingTelemetry -CertificatePath "!PACKAGE_DIR!SlinkyNotes_1.0.11.0_x64.cer"
+        powershell.exe -NoProfile -ExecutionPolicy Bypass -File "!INSTALL_SCRIPT!" -Force -SkipLoggingTelemetry -CertificatePath "!PACKAGE_DIR!!PACKAGE_BASE!.cer"
     ) else (
-        set "slinkynotes_CERT_PUBLIC_FILE=%CERT_PUBLIC_FILE%"
+        set "SLINKYNOTES_CERT_PUBLIC_FILE=%CERT_PUBLIC_FILE%"
         rem Mesma confianca de maquina no fallback: CurrentUser\TrustedPeople nao
         rem e honrado pela validacao do AppXSvc e era um caminho sem teste.
-        powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; $process = Start-Process -FilePath 'certutil.exe' -Verb RunAs -ArgumentList @('-addstore', 'TrustedPeople', $env:slinkynotes_CERT_PUBLIC_FILE) -Wait -PassThru; if($process.ExitCode -ne 0) { exit $process.ExitCode }; Add-AppxPackage -Path $env:slinkynotes_PACKAGE -ForceApplicationShutdown -ForceUpdateFromAnyVersion"
+        powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; $process = Start-Process -FilePath 'certutil.exe' -Verb RunAs -ArgumentList @('-addstore', 'TrustedPeople', $env:SLINKYNOTES_CERT_PUBLIC_FILE) -Wait -PassThru; if($process.ExitCode -ne 0) { exit $process.ExitCode }; Add-AppxPackage -Path $env:SLINKYNOTES_PACKAGE -ForceApplicationShutdown -ForceUpdateFromAnyVersion"
     )
 ) else (
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; $command = Get-Command Add-AppxPackage -ErrorAction Stop; if(-not $command.Parameters.ContainsKey('AllowUnsigned')){throw 'Esta versao do Windows nao oferece instalacao de pacotes unsigned. Use o modo padrao, que assina o pacote com um certificado de desenvolvimento.'}; Add-AppxPackage -Path $env:slinkynotes_PACKAGE -AllowUnsigned -ForceApplicationShutdown -ForceUpdateFromAnyVersion"
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; $command = Get-Command Add-AppxPackage -ErrorAction Stop; if(-not $command.Parameters.ContainsKey('AllowUnsigned')){throw 'Esta versao do Windows nao oferece instalacao de pacotes unsigned. Use o modo padrao, que assina o pacote com um certificado de desenvolvimento.'}; Add-AppxPackage -Path $env:SLINKYNOTES_PACKAGE -AllowUnsigned -ForceApplicationShutdown -ForceUpdateFromAnyVersion"
 )
 if errorlevel 1 goto failed
 
@@ -206,7 +207,7 @@ echo.
 goto help
 
 :cleanup_certificate
-if "%SIGN_PACKAGE%"=="1" if defined CERT_DIR powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Remove-Item -LiteralPath $env:slinkynotes_CERT_DIR -Recurse -Force -ErrorAction SilentlyContinue"
+if "%SIGN_PACKAGE%"=="1" if defined CERT_DIR powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Remove-Item -LiteralPath $env:SLINKYNOTES_CERT_DIR -Recurse -Force -ErrorAction SilentlyContinue"
 exit /b 0
 
 :end

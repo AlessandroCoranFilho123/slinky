@@ -12,4 +12,4 @@ if ($LASTEXITCODE -ne 0) { "FALHA nos testes headless"; exit 1 }
 if ($LASTEXITCODE -ne 0) { "FALHA no build"; exit 1 }
 
 "TUDO VERDE (headless + build)"
-"Nota: smoke-e2e.ps1 e as baterias de UI (encodings/stress) sao execucoes manuais — UIA por sleep e instavel; ver Testsutomation\README.md"
+"Nota: smoke-e2e.ps1 e as baterias de UI (encodings/stress) sao execucoes manuais — UIA por sleep e instavel; ver Tests\automation\README.md"

@@ -31,13 +31,16 @@ $windowsPowerShell = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powe
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    # Start-Process junta o array com espaços, sem citar: caminhos com espaço
+    # quebrariam a elevação. Cada valor vai entre aspas duplas.
+    $quote = { param($value) '"' + ($value -replace '"', '\"') + '"' }
     $arguments = @(
         '-NoProfile'
         '-ExecutionPolicy', 'Bypass'
-        '-File', $PSCommandPath
-        '-PackagePath', $PackagePath
-        '-CertificatePath', $CertificatePath
-    )
+        '-File', (& $quote $PSCommandPath)
+        '-PackagePath', (& $quote $PackagePath)
+        '-CertificatePath', (& $quote $CertificatePath)
+    ) -join ' '
     # Propaga o resultado do processo elevado: sem -PassThru o exit code do filho
     # era descartado e uma instalacao que falhou elevada aparecia como sucesso.
     try {

@@ -12,4 +12,5 @@
   </Project>
   <Project Path="Tests/SlinkyNotes.Tests.csproj" />
   <Project Path="Tests/SlinkyNotes.IntegrationTests/SlinkyNotes.IntegrationTests.csproj" />
+  <Project Path="Tests/SlinkyNotes.UITests/SlinkyNotes.UITests.csproj" />
 </Solution>

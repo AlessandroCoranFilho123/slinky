@@ -63,7 +63,7 @@
   <!-- Publish Properties -->
   <PropertyGroup>
     <!-- R2R off everywhere: the shipping decision is untrimmed + non-R2R (see
-         docs/DESEMPENHO-E-TAMANHO.md) and with net10 a local R2R build without an
+         docs/desempenho/DESEMPENHO-E-TAMANHO.md) and with net10 a local R2R build without an
          explicit RID fails with NETSDK1094. Recipes that want it pass it explicitly. -->
     <PublishReadyToRun>False</PublishReadyToRun>
     <!-- Production stays untrimmed while persistence uses reflection-based JSON. -->

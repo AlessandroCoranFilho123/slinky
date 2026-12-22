@@ -1,7 +1,3 @@
-!**/[Pp]ackages/build/
-!.axoCover/settings.json
-!?*.[Cc]ache/
-!SlinkyNotes/Properties/PublishProfiles/*.pubxml
 # !tools/packages.config
 # (https://github.com/github/gitignore/pull/1529#issuecomment-104372622)
 # (https://github.com/github/gitignore/pull/2483#issue-259490424)
@@ -272,7 +268,6 @@ _UpgradeReport_Files/
 __pycache__/
 _pkginfo.txt
 artifacts/
-artifacts/
 bld/
 coverage*.info
 coverage*.json
@@ -298,3 +293,9 @@ x86/
 
 # Ferramentas locais de agentes
 .zcode/
+
+# Exceções: precisam vir depois das regras de ignore acima (a última regra vence)
+!**/[Pp]ackages/build/
+!.axoCover/settings.json
+!?*.[Cc]ache/
+!SlinkyNotes/Properties/PublishProfiles/*.pubxml

@@ -5,7 +5,7 @@
 #    aceleradores estao registrados). A tooltip NAO e elemento UIA ToolTip e
 #    sai quase toda acima do topo da janela — deteccao por pixel-diff de
 #    captura de tela com margem ao redor da janela.
-#    Causa raiz e correcao: docs/ATALHOS-TOOLTIP-2026-11-11.md
+#    Causa raiz e correcao: docs/correcoes/ATALHOS-TOOLTIP-2026-11-11.md
 #    (KeyboardAcceleratorPlacementMode="Hidden" no Grid raiz).
 # Requisitos: pacote de desenvolvimento instalado. Nao usa documentos do usuario.
 # Arquivo 100% ASCII de proposito (PowerShell 5.1 + UTF-8 sem BOM quebram acentos).
