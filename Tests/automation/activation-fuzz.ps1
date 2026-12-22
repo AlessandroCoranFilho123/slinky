@@ -4,7 +4,7 @@
 # ativacao durante o startup, estado sujo kill -9 + reativacao (cenario 12:54)
 # e recovery (snapshot preservado -> Decidir depois -> Restaurar com texto exato).
 # Deteccao de crash: delta de Application Error no Event Log + processo vivo.
-# Requisitos: pacote 1.0.16+ instalado; nao usa documentos do usuario.
+# Requisitos: pacote 1.0.18+ instalado; nao usa documentos do usuario.
 # ASCII de proposito (PowerShell 5.1 + UTF-8 sem BOM quebram acentos).
 # Uso: powershell -ExecutionPolicy Bypass -File Tests\automation\activation-fuzz.ps1
 $ErrorActionPreference = 'Continue'

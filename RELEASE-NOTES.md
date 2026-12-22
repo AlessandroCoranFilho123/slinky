@@ -9,6 +9,14 @@ publicado vazio) — este caminho via GITHUB_OUTPUT evita o problema.
 `generate_release_notes: false` de propósito: na v2 ele também substituía o
 corpo curado pelo changelog automático (observado em v1.0.4).
 
+## v1.0.18
+
+**Renomeação para SlinkNotes**
+
+- Projeto, app, executáveis, namespaces, scripts e assets passam a usar o nome **SlinkNotes**.
+- A identidade do pacote MSIX (GUID) foi mantida: a atualização substitui a instalação existente e preserva sessões, arquivos recentes e recovery.
+- Novos assets de release: `SlinkNotes-Release.cer` e `Install-SlinkNotes.ps1`.
+
 ## v1.0.16
 
 **Abas redesenhadas**
