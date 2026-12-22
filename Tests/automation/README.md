@@ -1,4 +1,4 @@
-﻿# Automação de interface — SlinkNotes
+﻿# Automação de interface — SlinkyNotes
 
 Scripts de validação de interface executados contra o **pacote de desenvolvimento
 instalado** (família `46cebc95-…_1xsa4dc8b90qj`). Requisitos: Windows com o pacote
@@ -15,7 +15,7 @@ instalado (`Add-AppxPackage` — ver `docs/INSTALACAO-MSIX.md`), PowerShell 5.1
   salvas dos testes anteriores). Documentos salvos, recentes reais e configurações
   do usuário não são apagados.
 - **Efeito prático**: rodar a suíte descarta conteúdo não salvo que por acaso
-  estivesse aberto no SlinkNotes no momento (os próprios scripts fecham as abas antes,
+  estivesse aberto no SlinkyNotes no momento (os próprios scripts fecham as abas antes,
   quando possível). Se você tiver trabalho não salvo no app, salve antes de rodar.
 
 ## Scripts
@@ -40,5 +40,5 @@ silenciosamente de forma intermitente (cooldown não determinístico; 2 s e 10 s
 ambos já falharam, e o mesmo launch manual funciona em seguida); (2) diálogos
 nativos não expõem campos via UIA e a ordem da árvore varia. O fluxo de recovery
 em si está validado por diagnósticos controlados e pelos testes de integração
-(`SlinkNotes.IntegrationTests`), que executam os mesmos serviços de forma
+(`SlinkyNotes.IntegrationTests`), que executam os mesmos serviços de forma
 determinística contra pasta real isolada.

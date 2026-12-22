@@ -2,7 +2,7 @@
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $ws = New-Object -ComObject WScript.Shell
 function Janela {
-  $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1
+  $p = Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1
   if (-not $p -or $p.MainWindowHandle -eq 0) { return $null }
   [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
 }
@@ -10,12 +10,12 @@ function Eds($r) { @($r.FindAll([Windows.Automation.TreeScope]::Descendants, (Ne
 function Btns($r) { @($r.FindAll([Windows.Automation.TreeScope]::Descendants, (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::Button)))) }
 function Tabs($r) { @($r.FindAll([Windows.Automation.TreeScope]::Descendants, (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::TabItem)))) }
 function Metrica {
-  $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Select-Object -First 1
+  $p = Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Select-Object -First 1
   if (-not $p) { return 'sem processo' }
   $wmi = Get-CimInstance Win32_PerfFormattedData_PerfProc_Process -Filter "IDProcess = $($p.Id)"
   "WS=$([Math]::Round($p.WorkingSet64/1MB,0))MB PWS=$([Math]::Round($wmi.WorkingSetPrivate/1MB,0))MB PB=$([Math]::Round($p.PrivateMemorySize64/1MB,0))MB handles=$($p.HandleCount) threads=$($p.Threads.Count)"
 }
-Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 $ls = Join-Path $env:LOCALAPPDATA 'Packages\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj\LocalState'
 Remove-Item (Join-Path $ls 'Recovery\*') -Force -Recurse -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $ls 'session-*.json') -Force -ErrorAction SilentlyContinue
@@ -109,5 +109,5 @@ for ($i = 0; $i -lt 3; $i++) {
 }
 Start-Sleep -Seconds 5
 "stress fim: $(Metrica)"
-$vivo = Get-Process SlinkNotes -ErrorAction SilentlyContinue
+$vivo = Get-Process SlinkyNotes -ErrorAction SilentlyContinue
 "app vivo apos stress: $([bool]$vivo) | responding: $(if ($vivo) { $vivo[0].Responding } else { 'n/a' })"

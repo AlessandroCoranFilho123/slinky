@@ -1,4 +1,4 @@
-# SlinkNotes
+# SlinkyNotes
 
 <p align="center">
   <img src="https://img.shields.io/badge/SITE-c8401f?style=for-the-badge" alt="SITE">
@@ -6,13 +6,13 @@
 
 Um editor de texto leve para Windows, feito com WinUI 3. Nasceu da vontade de ter algo do tamanho e da simplicidade do Bloco de Notas clássico, com suporte nativo a `.txt` e abas, em vez de uma janela por arquivo.
 
-![Janela principal do SlinkNotes: abas, superfície de edição e barra de status](docs/assets/readme/editor-claro.png)
+![Janela principal do SlinkyNotes: abas, superfície de edição e barra de status](docs/assets/readme/editor-claro.png)
 
 ## Funcionalidades
 
 - Abas — várias notas na mesma janela.
 - Documentos de texto (`.txt`, `.log`, `.ini`, `.json`, `.csv`, `.md`, configuração e código-fonte), com uma superfície de edição simples e rápida. Tab indenta dentro do editor; Shift+Tab continua movendo o foco.
-- Abrir arquivos por duplo clique/“Abrir com” no Explorer (associação registrada para os tipos de texto suportados), por linha de comando (`SlinkNotes.exe "arquivo.txt"`) e por drag & drop na janela. Com a janela minimizada, abrir um arquivo a restaura.
+- Abrir arquivos por duplo clique/“Abrir com” no Explorer (associação registrada para os tipos de texto suportados), por linha de comando (`SlinkyNotes.exe "arquivo.txt"`) e por drag & drop na janela. Com a janela minimizada, abrir um arquivo a restaura.
 - 5 temas (Claro Padrão/Amarelado, Escuro Padrão/Azulado/Dracula), todos com contraste WCAG AA verificado; o tema escolhido se aplica às outras janelas ao ativá-las.
 - Localizar / Localizar e substituir.
 - Impressão com margens, orientação e escala configuráveis.
@@ -38,18 +38,18 @@ Cinco temas com contraste WCAG AA verificado — o tema claro está na captura a
 1. Instale o [Visual Studio](https://visualstudio.microsoft.com/) (Community serve).
 2. No instalador, em **Cargas de trabalho**, marque **Desenvolvimento de aplicativo WinUI**.
 3. Se o restore de pacotes reclamar não encontrando `Microsoft.WindowsAppSDK` ou `Microsoft.Windows.SDK.NET.Ref`, adicione o NuGet.org como fonte em **Ferramentas → Opções → Gerenciador de Pacotes NuGet → Fontes de Pacotes** (`https://api.nuget.org/v3/index.json`), caso ainda não esteja lá.
-4. Abra `SlinkNotes.slnx` e rode com F5.
+4. Abra `SlinkyNotes.slnx` e rode com F5.
 
 Requer Windows 10 versão 1809 (build 17763) ou mais recente e Visual Studio
 17.13 ou mais recente, com o workload de WinUI instalado. O perfil suportado é
-o empacotado (`SlinkNotes (Package)`); o perfil sem pacote foi removido porque a
+o empacotado (`SlinkyNotes (Package)`); o perfil sem pacote foi removido porque a
 persistência usa APIs de armazenamento com identidade de pacote.
 
 ## Como instalar localmente
 
-No Windows, execute `instalar-slinknotes.bat` na raiz do repositório. O script restaura as dependências, gera um pacote MSIX self-contained para a arquitetura da máquina, assina-o com um certificado de desenvolvimento local e instala o SlinkNotes para o usuário atual. Na primeira instalação, o Windows pode solicitar elevação para confiar no certificado de desenvolvimento; isso também é necessário para reinstalações.
+No Windows, execute `instalar-slinkynotes.bat` na raiz do repositório. O script restaura as dependências, gera um pacote MSIX self-contained para a arquitetura da máquina, assina-o com um certificado de desenvolvimento local e instala o SlinkyNotes para o usuário atual. Na primeira instalação, o Windows pode solicitar elevação para confiar no certificado de desenvolvimento; isso também é necessário para reinstalações.
 
-Para apenas gerar o pacote sem instalar, execute `instalar-slinknotes.bat --build-only`. O arquivo será criado em `SlinkNotes/AppPackages`.
+Para apenas gerar o pacote sem instalar, execute `instalar-slinkynotes.bat --build-only`. O arquivo será criado em `SlinkyNotes/AppPackages`.
 
 Se a instalação falhar, consulte [`docs/INSTALACAO-MSIX.md`](docs/INSTALACAO-MSIX.md): ele mapeia os erros do AppX (confiança de certificado, conflito de identidade entre builds locais e de release) às causas raiz verificadas e à receita de instalação que funciona. Orientação de trabalho para agentes de IA está em [`AGENTS.md`](AGENTS.md).
 
@@ -61,13 +61,13 @@ Durante a instalação local, o certificado autoassinado é registrado em
 [`docs/auditorias/AUDITORIA-CERTIFICADOS-2026-11-02.md`](docs/auditorias/AUDITORIA-CERTIFICADOS-2026-11-02.md)).
 Esse certificado é apenas de desenvolvimento; não é usado nos pacotes de distribuição.
 
-Para instalar um pacote publicado, baixe na [release mais recente](https://github.com/AlessandroCoranFilho123/slinky-notes/releases/latest) o `.msixbundle`, `SlinkNotes-Release.cer` e `Install-SlinkNotes.ps1` na mesma pasta. Execute `Install-SlinkNotes.ps1` e aceite o UAC: ele valida que o certificado é o signatário do pacote, registra-o em `TrustedPeople` (não em `Root` — comprovado suficiente para MSIX; ver `docs/auditorias/AUDITORIA-CERTIFICADOS-2026-11-02.md`), remove somente o pacote de identidade do SlinkNotes e instala.
+Para instalar um pacote publicado, baixe na [release mais recente](https://github.com/AlessandroCoranFilho123/slinky-notes/releases/latest) o `.msixbundle`, `SlinkyNotes-Release.cer` e `Install-SlinkyNotes.ps1` na mesma pasta. Execute `Install-SlinkyNotes.ps1` e aceite o UAC: ele valida que o certificado é o signatário do pacote, registra-o em `TrustedPeople` (não em `Root` — comprovado suficiente para MSIX; ver `docs/auditorias/AUDITORIA-CERTIFICADOS-2026-11-02.md`), remove somente o pacote de identidade do SlinkyNotes e instala.
 Para removê-lo, abra `certmgr.msc` ou o Gerenciador de Certificados do computador e
-remova os certificados `CN=Alessandro` que foram criados para o SlinkNotes.
+remova os certificados `CN=Alessandro` que foram criados para o SlinkyNotes.
 
 ## Testes
 
-Os testes automatizados (`SlinkNotes.Tests`, xUnit) cobrem busca/substituição, contraste WCAG, estados de abas, transições entre temas e leitura/escrita de texto com diferentes codificações e finais de linha. O workflow do GitHub Actions executa os testes e também compila o aplicativo WinUI x64 em Release.
+Os testes automatizados (`SlinkyNotes.Tests`, xUnit) cobrem busca/substituição, contraste WCAG, estados de abas, transições entre temas e leitura/escrita de texto com diferentes codificações e finais de linha. O workflow do GitHub Actions executa os testes e também compila o aplicativo WinUI x64 em Release.
 
 O CI também valida builds x86, x64 e ARM64, gera e inspeciona o MSIX x64, executa
 um smoke test de instalação do pacote e compila o aplicativo com trimming habilitado.
@@ -83,7 +83,7 @@ trimmed continua disponível na CI como diagnóstico, não como artefato de rele
 ### Persistência de documentos
 
 O editor mantém o texto internamente com finais de linha `LF`. Ao abrir um arquivo,
-o SlinkNotes detecta UTF-8, UTF-8 com BOM, UTF-16 LE/BE e Windows-1252, preservando a
+o SlinkyNotes detecta UTF-8, UTF-8 com BOM, UTF-16 LE/BE e Windows-1252, preservando a
 codificação, o BOM e o estilo de final de linha ao salvar. Novos documentos usam
 UTF-8 sem BOM e CRLF.
 

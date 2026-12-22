@@ -6,35 +6,35 @@ completa. Mantenha-o atualizado ao mudar o ambiente, os comandos ou o estado do 
 
 ## O que é o projeto
 
-SlinkNotes é um editor de texto leve para Windows em WinUI 3 (C#/.NET 10), com abas,
+SlinkyNotes é um editor de texto leve para Windows em WinUI 3 (C#/.NET 10), com abas,
 cinco temas com contraste WCAG AA, busca/substituição, impressão e recuperação de
 conteúdo não salvo. Detalhes: [`README.md`](README.md) e
 [`docs/auditorias/AUDITORIA-ARQUITETURA-E-PLANO.md`](docs/auditorias/AUDITORIA-ARQUITETURA-E-PLANO.md).
 
 ## Mapa do repositório
 
-- `SlinkNotes/` — app WinUI 3 (`SlinkNotes.csproj`, `Package.appxmanifest`, serviços de
+- `SlinkyNotes/` — app WinUI 3 (`SlinkyNotes.csproj`, `Package.appxmanifest`, serviços de
   sessão, recovery, arquivos recentes e tema).
-- `Tests/SlinkNotes.Tests.csproj` — xUnit headless (`net10.0`, sem WinUI): persistência,
+- `Tests/SlinkyNotes.Tests.csproj` — xUnit headless (`net10.0`, sem WinUI): persistência,
   busca, contraste, paginação, estado de aba, temas. Zero dependência de XAML/WinRT;
   roda em qualquer ambiente.
-- `Tests/SlinkNotes.IntegrationTests/` — xUnit WinUI (`net10.0-windows10.0.19041.0`,
+- `Tests/SlinkyNotes.IntegrationTests/` — xUnit WinUI (`net10.0-windows10.0.19041.0`,
   sem `UseWinUI`): serviços de armazenamento WinRT reais contra pasta temporária
   isolada (recovery, sessão, arquivos recentes, código de texto). Não instancia
   janelas WinUI.
-- `Tests/SlinkNotes.UITests/` — xUnit WinUI (`net10.0-windows10.0.19041.0`, com
+- `Tests/SlinkyNotes.UITests/` — xUnit WinUI (`net10.0-windows10.0.19041.0`, com
   `UseWinUI=true`): instancia `NotePage` e testa interação de UI real — teclado
   (Tab, Ctrl+V, Shift+Insert), colagem (Paste/Copy/Cut), zoom (FontSize), busca,
   foco. Cobrem regressões de comportamento que o headless não alcança.
 - `scripts/` — `Prepare-DevelopmentCertificate.ps1` (cert local `CN=Alessandro`),
-  `Install-SlinkNotes.ps1` (instala bundle de release, exige UAC — publicado como asset `Install-SlinkNotes.ps1`)
-  e `Remove-StaleSlinkNotesOpenWith.ps1` (limpa entradas antigas do SlinkNotes em “Abrir com”).
-- `instalar-slinknotes.bat` — fluxo local completo: cert + build assinado self-contained +
+  `Install-SlinkyNotes.ps1` (instala bundle de release, exige UAC — publicado como asset `Install-SlinkyNotes.ps1`)
+  e `Remove-StaleSlinkyNotesOpenWith.ps1` (limpa entradas antigas do SlinkyNotes em “Abrir com”).
+- `instalar-slinkynotes.bat` — fluxo local completo: cert + build assinado self-contained +
   registro do cert nas stores de máquina (UAC) + `Add-AppxPackage`.
 - `.github/workflows/tests.yml` — CI: testes, builds x86/x64/ARM64, MSIX x64 assinado
   com cert efêmero, smoke de instalação e build trimmed diagnóstico.
 - `.github/workflows/release.yml` — packages assinados por arquitetura
-  (cert efêmero `CN=SlinkNotes Release`) publicados como release com `SlinkNotes-Release.cer`.
+  (cert efêmero `CN=SlinkyNotes Release`) publicados como release com `SlinkyNotes-Release.cer`.
 
 ## Ambiente (máquina do Alessandro, verificado em 12/12/2026)
 
@@ -47,29 +47,29 @@ conteúdo não salvo. Detalhes: [`README.md`](README.md) e
   - `307E3EC24E852C4588156FDB999433A1CCC11BC0` (usado na instalação de 28/10;
     também está nas stores de máquina `TrustedPeople` e `Root`)
   - `DF0BAEE0AD5C5F59F40443B4148B77D445B7BCB1`
-- O `instalar-slinknotes.bat` reutiliza o certificado existente mais novo, não cria outro.
+- O `instalar-slinkynotes.bat` reutiliza o certificado existente mais novo, não cria outro.
 
 ## Comandos essenciais
 
 ```bash
 # Testes (devem passar antes de qualquer commit)
-dotnet test Tests/SlinkNotes.Tests.csproj -c Release
+dotnet test Tests/SlinkyNotes.Tests.csproj -c Release
 
 # Build Release x64
-dotnet build SlinkNotes/SlinkNotes.csproj -c Release -p:Platform=x64
+dotnet build SlinkyNotes/SlinkyNotes.csproj -c Release -p:Platform=x64
 ```
 
 MSIX assinado self-contained (receita idêntica à da CI; troque o thumbprint se o
 certificado mudou):
 
 ```bash
-dotnet build SlinkNotes/SlinkNotes.csproj -c Release --no-restore \
+dotnet build SlinkyNotes/SlinkyNotes.csproj -c Release --no-restore \
   -p:Platform=x64 -p:RuntimeIdentifier=win-x64 \
   -p:GenerateAppxPackageOnBuild=true -p:PublishReadyToRun=false \
   -p:PublishTrimmed=false -p:WindowsAppSDKSelfContained=true \
   -p:AppxPackageSigningEnabled=true \
   -p:PackageCertificateThumbprint=307E3EC24E852C4588156FDB999433A1CCC11BC0
-# Saída: SlinkNotes/AppPackages/SlinkNotes_1.0.18.0_Test/*.msixbundle
+# Saída: SlinkyNotes/AppPackages/SlinkyNotes_1.0.19.0_Test/*.msixbundle
 ```
 
 **Armadilha de build do XamlCompiler**: se o XamlCompiler falhar em qualquer
@@ -95,10 +95,10 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 - Plano de correções (`docs/arquivados/PLANO-CORRECOES-E-CHECKLIST.md`): **100% concluído**,
   incluindo o smoke UI completo (automação UIA/SendInput) e a correção de dois
   defeitos encontrados por ele (diálogo duplo `Ctrl+W`, indicador de foco).
-- Versão atual: **1.0.18.0** (dev, instalada na máquina). A release `v1.0.15`
+- Versão atual: **1.0.19.0** (dev, instalada na máquina). A release `v1.0.15`
   foi publicada no GitHub em 08/12 com assets x86/x64/ARM64,
-  `SlinkNotes-Release.cer` e `Install-SlinkNotes.ps1`; `v1.0.14` foi um build
-  intermediário não publicado; `v1.0.16`–`v1.0.18` ainda sem release —
+  `SlinkyNotes-Release.cer` e `Install-SlinkyNotes.ps1`; `v1.0.14` foi um build
+  intermediário não publicado; `v1.0.16`–`v1.0.19` ainda sem release —
   atualizar RELEASE-NOTES.md antes de criar a tag. A tag `v1.0.6` ficou fixada no commit
   `6207625`, anterior às melhorias de 10/11; mover tag publicada não é opção, por
   isso as versões avançam sem mover tags.
@@ -133,7 +133,7 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   handlers nomeados com `-=` no `RemoveTab`, `Note.StopAutosave()`,
   `GC.Collect` não-bloqueante para docs >5 MB. Gerenciado ocioso pós-ciclos:
   62–82 MB → **1,4 MB**; residual nativo é platô (não linear). Harness de ciclos
-  em `%TEMP%\opencode\slinknotes-mem\scripts\` (ativação por arquivo + UIA Invoke,
+  em `%TEMP%\opencode\slinkynotes-mem\scripts\` (ativação por arquivo + UIA Invoke,
   sem foco; reusar na Fase 5 como critério de aceite).
   Achados de estática para a Fase 5: A1 `Paste()` async void (crash via
   clipboard), A2 49 violações de formatação em 2 arquivos, A3 `.editorconfig`
@@ -219,7 +219,7 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   partida aquecida ~0,4 s até janela / ~0,65 s até editor; 204 MB instalados
   (self-contained).
 - Pacote instalado nesta máquina:
-  `46cebc95-b2f1-4e6a-819f-0227204d1c62_1.0.18.0_x64__1xsa4dc8b90qj`
+  `46cebc95-b2f1-4e6a-819f-0227204d1c62_1.0.19.0_x64__1xsa4dc8b90qj`
   (publisher `CN=Alessandro`, assinatura Developer). O AUMID da seção anterior
   corresponde a essa família.
 - Histórico e causas raiz dos erros de instalação: `docs/INSTALACAO-MSIX.md`.
@@ -265,7 +265,7 @@ visuais ficam em `docs/smoke-fotos/` (paths estáveis, não mover).
 | [`docs/correcoes/ASSOCIACAO-ARQUIVOS-2026-11-10.md`](docs/correcoes/ASSOCIACAO-ARQUIVOS-2026-11-10.md) | Associação `.txt`: causa raiz do C00CE014, rota de ativação por arquivo e evidência E2E |
 | [`docs/correcoes/FIXES-2026-12-08.md`](docs/correcoes/FIXES-2026-12-08.md) | Correções de uso: Tab, restauração de janela minimizada e associação de tipos de texto; limitações de `.bat`/`.cmd` e do verbo Editar |
 | [`docs/correcoes/FIX-LEAK-MEMORIA-2026-12-11.md`](docs/correcoes/FIX-LEAK-MEMORIA-2026-12-11.md) | Correção do vazamento de memória: causa raiz (x:Bind no singleton + handlers sem unsubscribe), antes/depois do harness e armadilha de build do XamlCompiler |
-| [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md) | Pendências conhecidas: item “Editar com SlinkNotes” no menu de contexto e associação de `.bat`/`.cmd` |
+| [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md) | Pendências conhecidas: item “Editar com SlinkyNotes” no menu de contexto e associação de `.bat`/`.cmd` |
 | [`docs/correcoes/JANELA-UNICA-ABAS-2026-11-17.md`](docs/correcoes/JANELA-UNICA-ABAS-2026-11-17.md) | Single-instancing com abas: design, armadilhas (argv vazio, chave órfã) e evidência E2E |
 | [`docs/correcoes/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`](docs/correcoes/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md) | Tema: causa raiz (pincéis trocados vs `{ThemeResource}`), pincéis estáveis, matriz 5×5 de transições e limitações |
 | [`docs/auditorias/QA-2026-11-17.md`](docs/auditorias/QA-2026-11-17.md) | Auditoria da single-instancing: 7 achados corrigidos + bateria completa (byte a byte) |

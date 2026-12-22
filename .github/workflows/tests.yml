@@ -23,23 +23,23 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restaurar testes
-        run: dotnet restore Tests/SlinkNotes.Tests.csproj
+        run: dotnet restore Tests/SlinkyNotes.Tests.csproj
 
       - name: Rodar testes headless
-        run: dotnet test Tests/SlinkNotes.Tests.csproj --configuration Release --no-restore
+        run: dotnet test Tests/SlinkyNotes.Tests.csproj --configuration Release --no-restore
 
       - name: Restaurar testes de integração
-        run: dotnet restore Tests/SlinkNotes.IntegrationTests/SlinkNotes.IntegrationTests.csproj
+        run: dotnet restore Tests/SlinkyNotes.IntegrationTests/SlinkyNotes.IntegrationTests.csproj
 
       - name: Rodar testes de integração
-        run: dotnet test Tests/SlinkNotes.IntegrationTests/SlinkNotes.IntegrationTests.csproj --configuration Release --no-restore
+        run: dotnet test Tests/SlinkyNotes.IntegrationTests/SlinkyNotes.IntegrationTests.csproj --configuration Release --no-restore
 
       - name: Restaurar aplicativo WinUI x64
-        run: dotnet restore SlinkNotes/SlinkNotes.csproj --runtime win-x64
+        run: dotnet restore SlinkyNotes/SlinkyNotes.csproj --runtime win-x64
 
       - name: Compilar aplicativo WinUI x64
         run: >-
-          dotnet build SlinkNotes/SlinkNotes.csproj
+          dotnet build SlinkyNotes/SlinkyNotes.csproj
           --configuration Release
           --no-restore
           --property:Platform=x64
@@ -72,7 +72,7 @@ jobs:
 
       - name: Restaurar ${{ matrix.platform }}
         run: >-
-          dotnet restore SlinkNotes/SlinkNotes.csproj
+          dotnet restore SlinkyNotes/SlinkyNotes.csproj
           --runtime ${{ matrix.rid }}
           --property:Platform=${{ matrix.platform }}
           --property:PublishTrimmed=false
@@ -81,7 +81,7 @@ jobs:
 
       - name: Compilar ${{ matrix.platform }}
         run: >-
-          dotnet build SlinkNotes/SlinkNotes.csproj
+          dotnet build SlinkyNotes/SlinkyNotes.csproj
           --configuration Release
           --no-restore
           --property:Platform=${{ matrix.platform }}
@@ -106,7 +106,7 @@ jobs:
 
       - name: Restaurar pacote x64
         run: >-
-          dotnet restore SlinkNotes/SlinkNotes.csproj
+          dotnet restore SlinkyNotes/SlinkyNotes.csproj
           --runtime win-x64
           --property:Platform=x64
           --property:PublishTrimmed=false
@@ -116,13 +116,13 @@ jobs:
       - name: Criar certificado temporário de CI
         shell: pwsh
         run: |
-          $certificate = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=SlinkNotes CI' -CertStoreLocation 'Cert:\CurrentUser\My' -HashAlgorithm SHA256 -KeyExportPolicy Exportable
+          $certificate = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=SlinkyNotes CI' -CertStoreLocation 'Cert:\CurrentUser\My' -HashAlgorithm SHA256 -KeyExportPolicy Exportable
           Export-Certificate -Cert $certificate -FilePath "$env:GITHUB_WORKSPACE\msix-signing.cer" -Type CERT | Out-Null
           "APPX_CERT_THUMBPRINT=$($certificate.Thumbprint)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - name: Gerar MSIX x64 assinado com cert efêmero
         run: >-
-          dotnet build SlinkNotes/SlinkNotes.csproj
+          dotnet build SlinkyNotes/SlinkyNotes.csproj
           --configuration Release
           --no-restore
           --property:Platform=x64
@@ -137,7 +137,7 @@ jobs:
       - name: Verificar artefatos MSIX
         shell: pwsh
         run: |
-          $root = (Resolve-Path SlinkNotes).Path
+          $root = (Resolve-Path SlinkyNotes).Path
           $bundle = Get-ChildItem -Path $root -Filter *.msixbundle -Recurse -File |
             Where-Object { $_.FullName -notmatch '\\obj\\' } |
             Select-Object -First 1
@@ -154,9 +154,9 @@ jobs:
       - name: Publicar MSIX
         uses: actions/upload-artifact@v7
         with:
-          name: slinknotes-msix-x64
+          name: slinkynotes-msix-x64
           path: |
-            SlinkNotes/**/*.msix*
+            SlinkyNotes/**/*.msix*
             msix-signing.cer
           if-no-files-found: error
 
@@ -172,7 +172,7 @@ jobs:
       - name: Baixar MSIX validado
         uses: actions/download-artifact@v8
         with:
-          name: slinknotes-msix-x64
+          name: slinkynotes-msix-x64
           path: msix
 
       - name: Confiar no certificado temporário
@@ -196,9 +196,9 @@ jobs:
         shell: pwsh
         run: |
           $installed = Get-AppxPackage | Where-Object {
-            $_.Name -eq '46cebc95-b2f1-4e6a-819f-0227204d1c62' -or $_.DisplayName -eq 'SlinkNotes'
+            $_.Name -eq '46cebc95-b2f1-4e6a-819f-0227204d1c62' -or $_.DisplayName -eq 'SlinkyNotes'
           }
-          if ($null -eq $installed) { throw 'O pacote SlinkNotes não foi encontrado após a instalação.' }
+          if ($null -eq $installed) { throw 'O pacote SlinkyNotes não foi encontrado após a instalação.' }
           $installed | Format-List Name, Version, Architecture
 
       - name: Remover pacote de smoke test
@@ -206,10 +206,10 @@ jobs:
         shell: pwsh
         run: |
           Get-AppxPackage | Where-Object {
-            $_.Name -eq '46cebc95-b2f1-4e6a-819f-0227204d1c62' -or $_.DisplayName -eq 'SlinkNotes'
+            $_.Name -eq '46cebc95-b2f1-4e6a-819f-0227204d1c62' -or $_.DisplayName -eq 'SlinkyNotes'
           } | Remove-AppxPackage -ErrorAction SilentlyContinue
           Get-ChildItem Cert:\LocalMachine\TrustedPeople,Cert:\LocalMachine\Root -ErrorAction SilentlyContinue |
-            Where-Object { $_.Subject -eq 'CN=SlinkNotes CI' } |
+            Where-Object { $_.Subject -eq 'CN=SlinkyNotes CI' } |
             Remove-Item -Force -ErrorAction SilentlyContinue
 
   trimmed-build:
@@ -228,7 +228,7 @@ jobs:
 
       - name: Restaurar x64 para trimming
         run: >-
-          dotnet restore SlinkNotes/SlinkNotes.csproj
+          dotnet restore SlinkyNotes/SlinkyNotes.csproj
           --runtime win-x64
           --property:Platform=x64
           --property:PublishTrimmed=true
@@ -239,7 +239,7 @@ jobs:
 
       - name: Compilar com trimming
         run: >-
-          dotnet publish SlinkNotes/SlinkNotes.csproj
+          dotnet publish SlinkyNotes/SlinkyNotes.csproj
           --configuration Release
           --no-restore
           --property:Platform=x64

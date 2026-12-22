@@ -1,13 +1,13 @@
 ﻿# Auditoria de certificados e instalação — 02/11/2026
 
 > **Decisões do Alessandro executadas em 02/11:** (1) os dois certificados efêmeros
-> `CN=SlinkNotes Release` foram removidos de `LocalMachine\Root` por thumbprint
+> `CN=SlinkyNotes Release` foram removidos de `LocalMachine\Root` por thumbprint
 > (E5850D19…/A7C060FB…, validados por subject/EKU/validade, log completo gerado;
 > restou apenas o `CN=Alessandro` do processo de assinatura local); (2) o asset de
-> certificado das releases passou a se chamar `SlinkNotes-Release.cer` (nome canônico,
+> certificado das releases passou a se chamar `SlinkyNotes-Release.cer` (nome canônico,
 > sem compatibilidade com o nome legado — releases anteriores à v1.0.6 publicam
-> `SlinkNotes-Development.cer`); (3) o fallback `CurrentUser\TrustedPeople` do
-> `instalar-slinknotes.bat` foi removido — toda a confiança de pacote é de máquina
+> `SlinkyNotes-Development.cer`); (3) o fallback `CurrentUser\TrustedPeople` do
+> `instalar-slinkynotes.bat` foi removido — toda a confiança de pacote é de máquina
 > (`LocalMachine\TrustedPeople`, elevada) e o import em `Root` foi retirado do
 > instalador de release e do bat; (4) correção documental: o gerenciador correto
 > para `LocalMachine` é `certlm.msc` (não `certmgr.msc`).
@@ -24,34 +24,34 @@ enganam:
 
 | Fluxo | Cert de assinatura | Onde nasce | Package family |
 |---|---|---|---|
-| Build local (`instalar-slinknotes.bat`) | `CN=Alessandro` (persistente, `CurrentUser\My`, 307E/DF0B) | `scripts/Prepare-DevelopmentCertificate.ps1` | `…_1xsa4dc8b90qj` |
-| Release CI (`release.yml`) | `CN=SlinkNotes Release` (efêmero por run) | gerado no runner; publicado como asset **`SlinkNotes-Release.cer`** (antes: `SlinkNotes-Development.cer` — nome enganoso, corrigido) | `…_b2zjezss9gtqm` |
+| Build local (`instalar-slinkynotes.bat`) | `CN=Alessandro` (persistente, `CurrentUser\My`, 307E/DF0B) | `scripts/Prepare-DevelopmentCertificate.ps1` | `…_1xsa4dc8b90qj` |
+| Release CI (`release.yml`) | `CN=SlinkyNotes Release` (efêmero por run) | gerado no runner; publicado como asset **`SlinkyNotes-Release.cer`** (antes: `SlinkyNotes-Development.cer` — nome enganoso, corrigido) | `…_b2zjezss9gtqm` |
 
 **Resposta à pergunta central**: o certificado criado por
 `Prepare-DevelopmentCertificate.ps1` **NÃO é** o que assina os pacotes instalados
-por `scripts/Install-SlinkNotes.ps1`. O instalador de release consome o `.cer`
-publicado pela CI (assinatário `CN=SlinkNotes Release`); o script de preparo atende
+por `scripts/Install-SlinkyNotes.ps1`. O instalador de release consome o `.cer`
+publicado pela CI (assinatário `CN=SlinkyNotes Release`); o script de preparo atende
 apenas o fluxo local. As assinaturas dos dois fluxos são válidas porque o
 empacotamento MSIX **reescreve o `Publisher` do manifesto para o subject do
 certificado** em tempo de build (observado nos pacotes instalados: publisher
-`CN=Alessandro` no build local e `CN=SlinkNotes Release` no de release, com o
+`CN=Alessandro` no build local e `CN=SlinkyNotes Release` no de release, com o
 manifesto do repositório dizendo `CN=Alessandro`).
 
-`scripts/Install-SlinkNotes.ps1` **participa da distribuição pública**: é publicado
-como asset `Install-SlinkNotes.ps1` em cada release. `Prepare-DevelopmentCertificate.ps1`
-é exclusivamente local (chamado por `instalar-slinknotes.bat`).
+`scripts/Install-SlinkyNotes.ps1` **participa da distribuição pública**: é publicado
+como asset `Install-SlinkyNotes.ps1` em cada release. `Prepare-DevelopmentCertificate.ps1`
+é exclusivamente local (chamado por `instalar-slinkynotes.bat`).
 
 ## 2. Prepare-DevelopmentCertificate.ps1
 
 ### A. Identidade (`CN=Alessandro`) — mantida
 - O subject **precisa** corresponder ao Publisher efetivo do pacote (o
   empacotador reescreve o Publisher para o subject do cert; o processo de
-  assinatura valida essa igualdade). Mudar para `CN=SlinkNotes Development`
+  assinatura valida essa igualdade). Mudar para `CN=SlinkyNotes Development`
   funcionaria tecnicamente, mas: (a) criaria uma terceira família de pacote
   (`…_<hash novo>`), invalidando a atualização in-place das instalações dev
   desta máquina; (b) o nome `CN=Alessandro` já é público (consta no manifesto
   instalado) — não é exposição; (c) a identidade institucional para
-  distribuição pública já existe (`CN=SlinkNotes Release`). **Decisão: manter**, com
+  distribuição pública já existe (`CN=SlinkyNotes Release`). **Decisão: manter**, com
   esta justificativa registrada.
 - Dependências do nome: manifesto (`Publisher`), stores desta máquina
   (`TrustedPeople`/`Root`), e o parâmetro `-Subject` do próprio script. Nenhum
@@ -83,7 +83,7 @@ outro passo a partir do mesmo certificado exportado.
 PFX no script). O diretório de destino é criado se faltar; o arquivo de saída é
 sobrescrito sem prompt (comportamento aceitável para um nome com GUID/temp).
 
-## 3. scripts/Install-SlinkNotes.ps1
+## 3. scripts/Install-SlinkyNotes.ps1
 
 ### A. Elevação — necessária, agora com resultado propagado
 - A importação em `LocalMachine\*` exige admin; a remoção de pacote do usuário
@@ -105,7 +105,7 @@ sobrescrito sem prompt (comportamento aceitável para um nome com GUID/temp).
 - **Motivo da correção ser de segurança real**: o store `Root` é a lista de
   autoridades certificadora da máquina inteira. Importar o cert efêmero de cada
   release como **raiz permanente** fazia cada instalação acumular uma âncora de
-  confiança (constatado: 2 certs `CN=SlinkNotes Release` acumulados em
+  confiança (constatado: 2 certs `CN=SlinkyNotes Release` acumulados em
   `LocalMachine\Root` desta máquina). Qualquer certificado futuro assinado por
   essas chaves seria confiável para a máquina em outros contextos.
 - **Compatibilidade**: instalações existentes não são afetadas (a confiança já
@@ -114,10 +114,10 @@ sobrescrito sem prompt (comportamento aceitável para um nome com GUID/temp).
   autoassinado e a âncora é ele mesmo.
 
 ### C. Remoção de versões anteriores — corrigida
-- **Correção (P1)**: a remoção anterior casava `DisplayName -eq 'SlinkNotes'` —
-  qualquer aplicativo de terceiro chamado "SlinkNotes" seria removido. Agora
+- **Correção (P1)**: a remoção anterior casava `DisplayName -eq 'SlinkyNotes'` —
+  qualquer aplicativo de terceiro chamado "SlinkyNotes" seria removido. Agora
   remove somente pela identidade do manifesto
-  (`Name -eq '46cebc95-b2f1-4e6a-819f-0227204d1c62'`), que é única do SlinkNotes
+  (`Name -eq '46cebc95-b2f1-4e6a-819f-0227204d1c62'`), que é única do SlinkyNotes
   (dev e release compartilham o `Name`; o publisher muda).
 - A remoção prévia **continua necessária**: `-ForceUpdateFromAnyVersion` não
   resolve reinstalação de versão idêntica com conteúdo diferente (0x80073CFB,
@@ -141,11 +141,11 @@ sobrescrito sem prompt (comportamento aceitável para um nome com GUID/temp).
   artefatos de publicação antigos (incluindo 2 `.cer` públicos da v1.0.0).
   Removidos do índice (`git rm --cached`; arquivos permanecem no disco) e
   `artifacts/` adicionado ao `.gitignore`.
-- O asset `SlinkNotes-Development.cer` das releases era o cert **de release**
-  (`CN=SlinkNotes Release`) com nome de desenvolvimento — **corrigido** para
-  `SlinkNotes-Release.cer` no `release.yml` e no instalador (releases a partir da
+- O asset `SlinkyNotes-Development.cer` das releases era o cert **de release**
+  (`CN=SlinkyNotes Release`) com nome de desenvolvimento — **corrigido** para
+  `SlinkyNotes-Release.cer` no `release.yml` e no instalador (releases a partir da
   v1.0.6; a v1.0.5 mantém o nome antigo, anotado no README).
-- `scripts/SlinkNotes-Development.cer` no disco local (export meu durante testes,
+- `scripts/SlinkyNotes-Development.cer` no disco local (export meu durante testes,
   cert público `CN=Alessandro`) colidia com o nome esperado pelo instalador de
   release — removido do disco (público e regenerável).
 
@@ -154,28 +154,28 @@ sobrescrito sem prompt (comportamento aceitável para um nome com GUID/temp).
 - Instalações existentes (famílias `…_1xsa4dc8b90qj` dev e `…_b2zjezss9gtqm`
   release) mantêm a confiança já estabelecida; nada foi removido dos stores
   (o experimento removeu e **restaurou** o 307E do `Root`).
-- Releases a partir da v1.0.6 publicam `SlinkNotes-Release.cer`; usuários da
-  v1.0.5 seguem com `SlinkNotes-Development.cer` documentado no README da época.
+- Releases a partir da v1.0.6 publicam `SlinkyNotes-Release.cer`; usuários da
+  v1.0.5 seguem com `SlinkyNotes-Development.cer` documentado no README da época.
 - O Subject `CN=Alessandro` permanece; nenhuma família nova foi criada.
 
 ## 6. Tabela de findings
 
 | Problema | Arquivo | Risco | Classificação | Solução |
 |---|---|---|---|---|
-| P1: remoção por `DisplayName` pode pegar app de terceiro | scripts/Install-SlinkNotes.ps1 | médio | confirmado → corrigido | remover só pela identidade `Name` |
-| P2: exit code elevado descartado; UAC cancelado sem tratamento | scripts/Install-SlinkNotes.ps1 | médio | confirmado → corrigido | `-PassThru` + `exit` + catch de cancelamento |
-| P3: `.cer` confiado sem validar ser o signatário do pacote | scripts/Install-SlinkNotes.ps1 | alto | confirmado → corrigido | `Get-AuthenticodeSignature` + comparação de thumbprint antes de importar |
-| P4: asset/cert de release com nome de desenvolvimento | release.yml | médio (confusão de confiança) | confirmado → corrigido | renomeado para `SlinkNotes-Release.cer` |
+| P1: remoção por `DisplayName` pode pegar app de terceiro | scripts/Install-SlinkyNotes.ps1 | médio | confirmado → corrigido | remover só pela identidade `Name` |
+| P2: exit code elevado descartado; UAC cancelado sem tratamento | scripts/Install-SlinkyNotes.ps1 | médio | confirmado → corrigido | `-PassThru` + `exit` + catch de cancelamento |
+| P3: `.cer` confiado sem validar ser o signatário do pacote | scripts/Install-SlinkyNotes.ps1 | alto | confirmado → corrigido | `Get-AuthenticodeSignature` + comparação de thumbprint antes de importar |
+| P4: asset/cert de release com nome de desenvolvimento | release.yml | médio (confusão de confiança) | confirmado → corrigido | renomeado para `SlinkyNotes-Release.cer` |
 | P5: chave privada dev Exportável sem necessidade | Prepare-DevelopmentCertificate.ps1 | médio-baixo | confirmado → corrigido (novos certificados) | `KeyExportPolicy NonExportable` |
 | P6: 5 jobs da CI sem `permissions` (CodeQL ×5) | tests.yml | médio (supply chain) | confirmado → corrigido | `permissions: contents: read` no workflow |
 | P7: `artifacts/release-1.0.0/` versionado no repo público | repo | baixo (higiene) | confirmado → corrigido | `git rm --cached` + `.gitignore` |
-| P8: import em `LocalMachine\Root` desnecessário | scripts/Install-SlinkNotes.ps1, instalar-slinknotes.bat | alto (acúmulo de âncoras de confiança) | confirmado → corrigido no instalador de release | somente `TrustedPeople`; experimento E1 anexado |
-| P9: stray `scripts/SlinkNotes-Development.cer` (dev) colidia com o nome esperado pelo instalador de release | disco local | baixo | confirmado → corrigido | arquivo público removido do disco |
+| P8: import em `LocalMachine\Root` desnecessário | scripts/Install-SlinkyNotes.ps1, instalar-slinkynotes.bat | alto (acúmulo de âncoras de confiança) | confirmado → corrigido no instalador de release | somente `TrustedPeople`; experimento E1 anexado |
+| P9: stray `scripts/SlinkyNotes-Development.cer` (dev) colidia com o nome esperado pelo instalador de release | disco local | baixo | confirmado → corrigido | arquivo público removido do disco |
 | — Subject pessoal `CN=Alessandro` | Prepare | nenhum (público no manifesto) | configuração necessária | mantido (mudança criaria 3ª família sem ganho) |
 | — `Export-Certificate` emite só o público | Prepare | nenhum | configuração necessária | mantido |
-| — Elevação admin | scripts/Install-SlinkNotes.ps1 | nenhum (import em LocalMachine exige) | configuração necessária | mantida |
-| — Remoção prévia por identidade | scripts/Install-SlinkNotes.ps1 | nenhum (0x80073CFB provado) | configuração necessária | mantida |
-| — `ForceApplicationShutdown`/`ForceUpdateFromAnyVersion` | scripts/Install-SlinkNotes.ps1 | nenhum | configuração necessária | mantidos |
+| — Elevação admin | scripts/Install-SlinkyNotes.ps1 | nenhum (import em LocalMachine exige) | configuração necessária | mantida |
+| — Remoção prévia por identidade | scripts/Install-SlinkyNotes.ps1 | nenhum (0x80073CFB provado) | configuração necessária | mantida |
+| — `ForceApplicationShutdown`/`ForceUpdateFromAnyVersion` | scripts/Install-SlinkyNotes.ps1 | nenhum | configuração necessária | mantidos |
 
 ## 7. Validação executada
 
@@ -190,10 +190,10 @@ sobrescrito sem prompt (comportamento aceitável para um nome com GUID/temp).
 
 ## 8. Riscos residuais
 
-- Instalações antigas deixaram certs efêmeros `CN=SlinkNotes Release` em
+- Instalações antigas deixaram certs efêmeros `CN=SlinkyNotes Release` em
   `LocalMachine\Root` (2 nesta máquina) — remover é decisão do usuário
   (`certmgr.msc`), não feito automaticamente.
-- O caminho sem elevação do `instalar-slinknotes.bat` usa
+- O caminho sem elevação do `instalar-slinkynotes.bat` usa
   `Cert:\CurrentUser\TrustedPeople` (não testado neste ciclo; fluxo alternativo
   documentado).
 - `Cert:\LocalMachine\Root` da máquina ainda contém os 2 certs efêmeros — ver

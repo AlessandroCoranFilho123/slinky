@@ -1,7 +1,7 @@
-using SlinkNotes.Services;
+using SlinkyNotes.Services;
 using Xunit;
 
-namespace SlinkNotes.Tests
+namespace SlinkyNotes.Tests
 {
     [Trait("Category", "Unit")]
     public class TextSearchTests

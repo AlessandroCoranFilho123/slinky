@@ -1,7 +1,7 @@
-using SlinkNotes;
+using SlinkyNotes;
 using Xunit;
 
-namespace SlinkNotes.Tests;
+namespace SlinkyNotes.Tests;
 
 public sealed class PrintPaginationTests
 {

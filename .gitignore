@@ -1,7 +1,7 @@
 !**/[Pp]ackages/build/
 !.axoCover/settings.json
 !?*.[Cc]ache/
-!SlinkNotes/Properties/PublishProfiles/*.pubxml
+!SlinkyNotes/Properties/PublishProfiles/*.pubxml
 # !tools/packages.config
 # (https://github.com/github/gitignore/pull/1529#issuecomment-104372622)
 # (https://github.com/github/gitignore/pull/2483#issue-259490424)

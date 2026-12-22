@@ -10,7 +10,7 @@
 
 | Verificação | Resultado |
 |---|---|
-| `dotnet test Tests/SlinkNotes.Tests.csproj -c Release --no-restore` | Aprovado: 72/72 |
+| `dotnet test Tests/SlinkyNotes.Tests.csproj -c Release --no-restore` | Aprovado: 72/72 |
 | Build Release x64 via MSBuild | Aprovado: 0 erros, 0 avisos |
 | Geração de MSIX x64 via `dotnet build` | Aprovado: bundle x64 gerado |
 | Validação XML do projeto e JSON de launch settings | Aprovado |
@@ -25,7 +25,7 @@ Os testes de interface não puderam ser concluídos neste ambiente:
 2. O MSIX foi gerado, mas a instalação não pôde ser concluída: o módulo AppX do
    ambiente retorna `Operation is not supported on this platform (0x80131539)` e o
    instalador tentou elevar por um caminho indisponível.
-3. A automação de janelas confirmou que nenhuma janela do SlinkNotes estava disponível;
+3. A automação de janelas confirmou que nenhuma janela do SlinkyNotes estava disponível;
    portanto não foram marcados como aprovados os cenários de foco, busca, tema,
    impressão, atalhos ou duas instâncias.
 

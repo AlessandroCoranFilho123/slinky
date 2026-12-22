@@ -2,7 +2,7 @@
 # Roda em POWERSHELL NOVO por chamada — o client UIA do pai fica amarrado a
 # janelas mortas depois de um Stop-Process no mesmo processo (descoberta
 # 17/11/2026), e cada filho nasce com cache de UIA limpo.
-# Saida: JSON em %TEMP%\slinknotes-e2e-child.json com
+# Saida: JSON em %TEMP%\slinkynotes-e2e-child.json com
 #   { temEditor, temRestaurar, valor }  (valor = texto do editor da aba ativa)
 # Arquivo 100% ASCII de proposito (PowerShell 5.1 + UTF-8 sem BOM quebram acentos).
 param(
@@ -26,8 +26,8 @@ public class W32C {
     public struct RECT { public int Left, Top, Right, Bottom; }
 }
 '@
-$out = Join-Path $env:TEMP 'slinknotes-e2e-child.json'
-$iterLog = Join-Path $env:TEMP 'slinknotes-e2e-child-iter.log'
+$out = Join-Path $env:TEMP 'slinkynotes-e2e-child.json'
+$iterLog = Join-Path $env:TEMP 'slinkynotes-e2e-child-iter.log'
 Remove-Item $iterLog -Force -ErrorAction SilentlyContinue
 function LogIter([string]$m) { try { Add-Content -Path $iterLog -Value $m -ErrorAction SilentlyContinue } catch { } }
 $temEditor = $false
@@ -36,7 +36,7 @@ $valor = ''
 $ws = New-Object -ComObject WScript.Shell
 
 function Janela {
-    foreach ($p in (Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 })) {
+    foreach ($p in (Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 })) {
         try {
             $el = [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
             if ($el) { return $el }
@@ -77,12 +77,12 @@ for ($i = 0; $i -lt ($TimeoutSegundos * 2); $i++) {
     $btns = @($r.FindAll([Windows.Automation.TreeScope]::Descendants, $condB))
     $restaurar = $btns | Where-Object { $_.Current.Name -eq 'Restaurar' } | Select-Object -First 1
     $temRestaurar = ($null -ne $restaurar)
-    LogIter ('t' + $i + ' procs=' + @(Get-Process SlinkNotes -ErrorAction SilentlyContinue).Count + ' temEditor=' + $temEditor + ' temRestaurar=' + $temRestaurar + ' btns=[' + (($btns | ForEach-Object { $_.Current.Name }) -join ',') + ']')
+    LogIter ('t' + $i + ' procs=' + @(Get-Process SlinkyNotes -ErrorAction SilentlyContinue).Count + ' temEditor=' + $temEditor + ' temRestaurar=' + $temRestaurar + ' btns=[' + (($btns | ForEach-Object { $_.Current.Name }) -join ',') + ']')
 
     if ($temEditor -and $Acao -eq 'digitar' -and $Texto) {
         $valor = ValorEditor
         if ($valor -notmatch [regex]::Escape($Texto)) {
-            [W32C]::SetForegroundWindow((Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1).MainWindowHandle) | Out-Null
+            [W32C]::SetForegroundWindow((Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1).MainWindowHandle) | Out-Null
             Start-Sleep -Milliseconds 300
             try { $edits[0].SetFocus() | Out-Null } catch { }
             Start-Sleep -Milliseconds 200
@@ -112,7 +112,7 @@ if ($temEditor -and $Foto) {
 $fotoErro = ''
 if ($temEditor -and $Foto) {
     try {
-        $pf = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+        $pf = Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
         if ($pf) {
             $rectF = New-Object W32C+RECT
             [W32C]::GetWindowRect($pf.MainWindowHandle, [ref]$rectF) | Out-Null

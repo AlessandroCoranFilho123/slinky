@@ -1,10 +1,10 @@
-# Profiling de desempenho — SlinkNotes 1.0.15 (2026-12-10)
+# Profiling de desempenho — SlinkyNotes 1.0.15 (2026-12-10)
 
-Medição em execução do SlinkNotes (versão instalada `1.0.15.0`, Windows App SDK 1.8.25090401, MSIX self-contained x64, `46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj`) na máquina de desenvolvimento (Windows 10 19045, AMD Ryzen 7 5700X, 16 threads lógicas).
+Medição em execução do SlinkyNotes (versão instalada `1.0.15.0`, Windows App SDK 1.8.25090401, MSIX self-contained x64, `46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj`) na máquina de desenvolvimento (Windows 10 19045, AMD Ryzen 7 5700X, 16 threads lógicas).
 
 Objetivo: medir CPU, memória, I/O, threads e "I/O lógico" (JSON em `LocalState` = equivalente a consultas) em vez de apenas perceber lentidão. Não é uma auditoria de código; é a foto de desempenho com evidências de runtime.
 
-**Nada no código de produção foi alterado nesta sessão.** Só scripts de medição em `%TEMP%\opencode\slinknotes-perf\`. O `LocalState` do usuário foi copiado antes dos testes e restaurado byte a byte no final (hashes conferidos).
+**Nada no código de produção foi alterado nesta sessão.** Só scripts de medição em `%TEMP%\opencode\slinkynotes-perf\`. O `LocalState` do usuário foi copiado antes dos testes e restaurado byte a byte no final (hashes conferidos).
 
 ---
 
@@ -35,11 +35,11 @@ Causa-raiz comum dos problemas: o documento inteiro vive num único `TextBox` co
 - **Microbenchmarks** (`harness/`, console net10.0 Release, `dotnet run`): chama os fontes reais (`TextFileCodec`, `TextSearch`, `RecoverySnapshot`, `SessionStateCodec`), cultura invariante.
 - **UI de ponta a ponta**: harness próprio (`measure-ui.ps1`) com UIA + `SendKeys`; conclusão de abertura medida pelo `mtime` de `session-<pid>.json` (o que reflete a abertura real do arquivo); contagem de caracteres lida do status; memória/CPU/I/O por amostragem do processo.
 - **Traces**: `dotnet-trace` (sample profiler) e `dotnet-counters` (GC/alloc/LOH/locks/exceções) separados (ver §9 — rodar os dois juntos contamina o trace).
-- **Corpus**: `%TEMP%\slinknotes-perf-corpus` — `big-1mb/10mb/50mb`, `replace-1mb/10mb` (200 ocorrências de `needle`), `line-10mb-*` (variantes de quebra de linha). `big-10mb.txt` terminou com 10.000.041 caracteres (recebeu um `x` do teste de save).
+- **Corpus**: `%TEMP%\slinkynotes-perf-corpus` — `big-1mb/10mb/50mb`, `replace-1mb/10mb` (200 ocorrências de `needle`), `line-10mb-*` (variantes de quebra de linha). `big-10mb.txt` terminou com 10.000.041 caracteres (recebeu um `x` do teste de save).
 - **Variabilidade**: wall time varia ±30–50% entre execuções (abertura 10 MB: 9,1–17,8 s); CPU é estável (17,8 s ±0,1). Onde há divergência, o número de CPU prevalece.
 - **Restrição importante**: sem alterar o código do app; sem reiniciar o hardware; medições com o usuário logado (carga de fundo normal).
 
-Ambiente: Windows 10 19045 x64, .NET SDK 10.0.401, app `SlinkNotes 1.0.15.0` (Release, x64), Windows App SDK 1.8 (granular: WinUI 1.8 + Runtime 1.8.25090401 + DWrite 1.8).
+Ambiente: Windows 10 19045 x64, .NET SDK 10.0.401, app `SlinkyNotes 1.0.15.0` (Release, x64), Windows App SDK 1.8 (granular: WinUI 1.8 + Runtime 1.8.25090401 + DWrite 1.8).
 
 ---
 
@@ -264,19 +264,19 @@ Sem vazamento de handles/threads. Crescimento de ~0,5 MB/aba merece vigilância 
 
 ## 9. Arquivos de dados
 
-Em `%TEMP%\opencode\slinknotes-perf\`: `harness-results.csv`, `ui-results-*.csv`, `counters-*.csv`, `trace-*.nettrace/.speedscope.json`, `stress.log`, `startup-runs.csv`, `baseline.log`, scripts (`measure-ui.ps1`, `hot-trace.ps1`, `probe-linecount.ps1`, `session-start.ps1`, `measure-baseline.ps1`), microbench (`harness/`). Nenhum arquivo de medição foi commitado.
+Em `%TEMP%\opencode\slinkynotes-perf\`: `harness-results.csv`, `ui-results-*.csv`, `counters-*.csv`, `trace-*.nettrace/.speedscope.json`, `stress.log`, `startup-runs.csv`, `baseline.log`, scripts (`measure-ui.ps1`, `hot-trace.ps1`, `probe-linecount.ps1`, `session-start.ps1`, `measure-baseline.ps1`), microbench (`harness/`). Nenhum arquivo de medição foi commitado.
 
 ## 10. Apêndice — comandos reproduzíveis (essencial)
 
 ```powershell
 # microbench (usa os fontes de produção)
-dotnet run --project "%TEMP%\opencode\slinknotes-perf\harness\Harness.csproj" -c Release
+dotnet run --project "%TEMP%\opencode\slinkynotes-perf\harness\Harness.csproj" -c Release
 
 # testes de UI por estágio
-powershell -File "%TEMP%\opencode\slinknotes-perf\measure-ui.ps1" -Stage find|replace|autosave|save|open-type
+powershell -File "%TEMP%\opencode\slinkynotes-perf\measure-ui.ps1" -Stage find|replace|autosave|save|open-type
 
 # traces
-powershell -File "%TEMP%\opencode\slinknotes-perf\hot-trace.ps1" -Scenario typing -NoCounters
+powershell -File "%TEMP%\opencode\slinkynotes-perf\hot-trace.ps1" -Scenario typing -NoCounters
 dotnet-trace report trace-typing.nettrace topN -n 40 --inclusive
 ```
 

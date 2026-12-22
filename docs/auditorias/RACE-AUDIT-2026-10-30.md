@@ -1,11 +1,11 @@
-# Auditoria de race conditions — SlinkNotes (30/10/2026)
+# Auditoria de race conditions — SlinkyNotes (30/10/2026)
 
 Diagnóstico completo de concorrência sobre a master (`24cdd14`). **Nenhuma correção
 aplicada ainda** — este documento é o pedido de autorização. Cada item indica:
 arquivo/método, fluxo atual, o que acontece num conflito, gravidade, probabilidade
 e se o problema é real ou teórico.
 
-## Modelo de concorrência do SlinkNotes (contexto)
+## Modelo de concorrência do SlinkyNotes (contexto)
 
 - **Uma UI thread por processo**: todo o estado do documento (Note, NotePage,
   TabView, diálogos, flags `contentDialogOpen`/`closePromptOpen`/`startupRestorationInProgress`)
@@ -58,7 +58,7 @@ e se o problema é real ou teórico.
 | `RecentFilesService.AddAsync` fire-and-forget | `SemaphoreSlim` cobre o read-modify-write completo (M12 corrigido) | Protegido |
 | Tema em duas instâncias | `LocalSettings` é gravação atômica por valor (last-write-wins); instâncias vivas não sincronizam em tempo real | Limitação conhecida (C3) — documentada; correção exigiria IPC |
 | Duas instâncias salvando o mesmo arquivo | Last-write-wins, sem lock — política deliberada do §15-3 (paridade Notepad) | Deliberado |
-| App encerrando com E/S em voo | `Exit()`/fechamento mata `WriteBytesSafeAsync`/autosave no meio: o alvo é íntegro **porque** a gravação é atômica; resta `.tmp` órfão (`*.slinknotes-tmp`, `session-*.json.tmp`) | Baixo — dado íntegro; limpeza de órfãos no startup é melhoria trivial |
+| App encerrando com E/S em voo | `Exit()`/fechamento mata `WriteBytesSafeAsync`/autosave no meio: o alvo é íntegro **porque** a gravação é atômica; resta `.tmp` órfão (`*.slinkynotes-tmp`, `session-*.json.tmp`) | Baixo — dado íntegro; limpeza de órfãos no startup é melhoria trivial |
 | `ContentDialog` flag `contentDialogOpen` | Só UI thread | Sem corrida |
 | Busca/substituição durante autosave | Ambos na UI thread; autosave só lê `Text` | Sem corrida |
 | `FindLeftoverSnapshotsAsync` lendo enquanto outra instância grava | Snapshots são por PID; `IsOwnedByLiveProcess` filtra vivos; tmp com GUID + `MoveAsync` | Protegido por design |
@@ -90,10 +90,10 @@ integração das corridas E dos fluxos F1–F5 na camada headless. Proposta: ext
 
 ## Arquivos que precisarão ser modificados (com autorização)
 
-1. `SlinkNotes/Models/Note.cs` — geração de snapshot (C-R1/R2).
-2. `SlinkNotes/RecoveryService.cs` — limpeza de `*.tmp` (C-R5); injeção de pasta (C-Testes).
-3. `SlinkNotes/SessionService.cs` — limpeza de tmp (C-R5); injeção de pasta (C-Testes).
-4. `SlinkNotes/RecentFilesService.cs` — injeção de pasta (C-Testes).
+1. `SlinkyNotes/Models/Note.cs` — geração de snapshot (C-R1/R2).
+2. `SlinkyNotes/RecoveryService.cs` — limpeza de `*.tmp` (C-R5); injeção de pasta (C-Testes).
+3. `SlinkyNotes/SessionService.cs` — limpeza de tmp (C-R5); injeção de pasta (C-Testes).
+4. `SlinkyNotes/RecentFilesService.cs` — injeção de pasta (C-Testes).
 5. `Tests/ConcurrencyTests.cs` (novo) — R1/R4 determinísticos: salvar durante
    autosave em voo; excluir durante autosave em voo; snapshot órfão ignorado.
 6. `Tests/PersistenceTests.cs` — ajustes se a assinatura dos serviços mudar.

@@ -30,7 +30,7 @@ Este documento é o checklist de execução da revisão dos problemas levantados
 ## Build, documentação e higiene
 
 - [x] Corrigir `PublishProfiles` ignorados ou remover a dependência de perfis locais; perfis versionados e exceção incluída no `.gitignore` raiz. Validado em clone limpo (`file://` de `dbff66a`) em 29/10/2026: 3 perfis presentes, build Release x64 com 0 erros.
-- [x] Mesclar regras úteis de `SlinkNotes/gitignore` no `.gitignore` raiz e remover o arquivo sem efeito.
+- [x] Mesclar regras úteis de `SlinkyNotes/gitignore` no `.gitignore` raiz e remover o arquivo sem efeito.
 - [x] Limpar entradas obsoletas do `.csproj` e conferir assets do manifest com build MSIX: entradas `None Remove` mortas de `BadgeLogo` removidas, `LockScreenLogo.scale-200.png` (não referenciado pelo manifesto) e `StoreLogo.backup.png` excluídos; rebuild MSIX x64 confirmou todos os logos referenciados presentes no pacote e o lixo ausente.
 - [x] Corrigir comentários/documentação desatualizados, incluindo `ThemeService`, versão mínima do Visual Studio e modo Unpackaged.
 - [x] Consolidar ou renomear testes de tema para refletir o nível real de integração; ambos agora são identificados como testes unitários headless.

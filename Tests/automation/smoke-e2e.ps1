@@ -10,7 +10,7 @@ $failures = @()
 $dirScript = $PSScriptRoot
 $PhotosDir = Join-Path $dirScript ('..\..\docs\smoke-fotos\' + (Get-Date -Format 'yyyy-MM-dd'))
 New-Item -ItemType Directory -Path $PhotosDir -Force | Out-Null
-$out = Join-Path $env:TEMP 'slinknotes-e2e-child.json'
+$out = Join-Path $env:TEMP 'slinkynotes-e2e-child.json'
 
 $rec = Join-Path $env:LOCALAPPDATA 'Packages\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj\LocalState\Recovery'
 function SnapshotsJson { @(Get-ChildItem $rec -Filter '*.json' -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch '\.tmp' }).Count }
@@ -24,7 +24,7 @@ function Filho {
     try { return (Get-Content $out -Raw | ConvertFrom-Json) } catch { return @{ temEditor = $false; temRestaurar = $false; valor = '' } }
 }
 function LimparEstado {
-    Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
+    Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Stop-Process -Force
     Remove-Item (Join-Path $rec '*') -Force -Recurse -ErrorAction SilentlyContinue
     Remove-Item (Join-Path $env:LOCALAPPDATA 'Packages\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj\LocalState\session-*.json') -Force -ErrorAction SilentlyContinue
     Start-Sleep -Seconds 1
@@ -33,7 +33,7 @@ function Lancar {
     Start-Process 'shell:AppsFolder\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj!App'
     # reativacao MSIX pode falhar silenciosamente (gotcha documentado): se em 8s nao
     # ha processo, tenta de novo uma vez
-    if (-not (Esperar { (Get-Process SlinkNotes -ErrorAction SilentlyContinue) } 8)) {
+    if (-not (Esperar { (Get-Process SlinkyNotes -ErrorAction SilentlyContinue) } 8)) {
         Start-Process 'shell:AppsFolder\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj!App'
     }
 }
@@ -61,7 +61,7 @@ if (-not (Esperar { (SnapshotsJson) -ge 1 } 10)) { $failures += 'autosave nao gr
 "   snapshots no disco: " + (SnapshotsJson)
 
 # ---- 4. crash + relaunch + Restaurar (filho novo por tentativa) ----
-Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep -Seconds 10
 foreach ($s in (Get-ChildItem $rec -ErrorAction SilentlyContinue)) {
     Write-Host ('  disco pos-kill: ' + $s.Name + ' len=' + $s.Length + ' marcador=' + ((Get-Content $s.FullName -Raw) -match 'recovery marcador'))
@@ -71,7 +71,7 @@ foreach ($tentativa in 1..3) {
     Lancar
     $r2 = Filho -Timeout 30 -Acao 'restaurar' -Foto (Join-Path $env:TEMP 'e2e-pos-restore.png')
     if ($r2.temEditor) { $reabriu = $true; break }
-    Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
+    Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Stop-Process -Force
     Start-Sleep -Seconds 10
 }
 if (-not $reabriu) {
@@ -89,7 +89,7 @@ if (-not $restoreOk) { $failures += 'restore nao regravou o snapshot com o conte
 if (Test-Path (Join-Path $env:TEMP 'e2e-pos-restore.png')) { Copy-Item (Join-Path $env:TEMP 'e2e-pos-restore.png') (Join-Path $PhotosDir 'e2e-pos-restore.png') -Force }
 
 # ---- 5. segundo ciclo: a nota restaurada segue suja -> novo snapshot -> novo prompt ----
-Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep -Seconds 10
 $temNovoSnapshot = Esperar { (SnapshotsJson) -ge 1 } 12
 if (-not $temNovoSnapshot) { $failures += 'nota restaurada nao gerou novo snapshot em 12s' }
@@ -103,7 +103,7 @@ if (-not $restoreOk2) { $failures += 'segundo ciclo de recovery nao regravou o s
 if (Test-Path (Join-Path $env:TEMP 'e2e-pos-restore2.png')) { Copy-Item (Join-Path $env:TEMP 'e2e-pos-restore2.png') (Join-Path $PhotosDir 'e2e-pos-restore2.png') -Force }
 
 # ---- limpar ----
-Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 LimparEstado
 
 if (@($failures).Count -eq 0) { 'SMOKE-E2E: PASS' } else { "SMOKE-E2E: FAIL - $($failures -join '; ')" }

@@ -31,7 +31,7 @@ if ($null -eq $certificate) {
     $certificate = New-SelfSignedCertificate `
         -Type CodeSigningCert `
         -Subject 'CN=Alessandro' `
-        -FriendlyName 'SlinkNotes Development Certificate' `
+        -FriendlyName 'SlinkyNotes Development Certificate' `
         -CertStoreLocation 'Cert:\CurrentUser\My' `
         -HashAlgorithm SHA256 `
         -KeyExportPolicy NonExportable

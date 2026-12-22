@@ -1,7 +1,7 @@
-using SlinkNotes.Services;
+using SlinkyNotes.Services;
 using Xunit;
 
-namespace SlinkNotes.Tests
+namespace SlinkyNotes.Tests
 {
     /// <summary>
     /// ThemePalette.IsDark is the single source of truth for the Light/Dark split —

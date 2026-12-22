@@ -9,7 +9,7 @@
 
 | Verificação | Resultado |
 |---|---|
-| `dotnet test Tests/SlinkNotes.Tests.csproj -c Release` | Aprovado: 72/72 (inclui persistência, concorrência, contraste e paginação) |
+| `dotnet test Tests/SlinkyNotes.Tests.csproj -c Release` | Aprovado: 72/72 (inclui persistência, concorrência, contraste e paginação) |
 | Build Release x64 via `dotnet build` | Aprovado: 0 erros, 0 avisos |
 | Geração de MSIX x64 (`GenerateAppxPackageOnBuild`, SideloadOnly) | Aprovado: bundle gerado |
 | Auditoria de assets do pacote MSIX | Aprovada: 56 assets; todos os logos referenciados pelo manifesto presentes |
@@ -42,7 +42,7 @@ em [`INSTALACAO-MSIX.md`](../INSTALACAO-MSIX.md)):
 2. Importação do certificado para `LocalMachine\TrustedPeople` e `Root` com UAC
    aprovado — a confiança só no usuário não basta para o AppXSvc.
 3. Remoção da família antiga do release (`…_b2zjezss9gtqm`, publisher
-   `CN=SlinkNotes Release`) que conflitava com a família dev (`0x80073CF3`).
+   `CN=SlinkyNotes Release`) que conflitava com a família dev (`0x80073CF3`).
 4. `Add-AppxPackage` aprovado: pacote
    `46cebc95-…_1.0.0.0_x64__1xsa4dc8b90qj` instalado (assinatura Developer).
 5. Lançamento via `shell:AppsFolder\…!App` confirmado: processo em execução

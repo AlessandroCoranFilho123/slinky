@@ -1,7 +1,7 @@
 using System.Text;
 using Xunit;
 
-namespace SlinkNotes.Tests
+namespace SlinkyNotes.Tests
 {
     /// <summary>
     /// Casos adicionais de fallback Windows-1252 para bytes que não são UTF-8 valido.

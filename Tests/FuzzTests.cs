@@ -1,9 +1,9 @@
 using System.Text;
-using SlinkNotes;
-using SlinkNotes.Services;
+using SlinkyNotes;
+using SlinkyNotes.Services;
 using Xunit;
 
-namespace SlinkNotes.Tests;
+namespace SlinkyNotes.Tests;
 
 /// <summary>
 /// Fuzzing determinístico (semente fixa) contra os contratos de entrada não

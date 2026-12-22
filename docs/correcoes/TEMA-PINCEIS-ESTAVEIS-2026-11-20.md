@@ -8,7 +8,7 @@ hover azul, texto invisível, Dracula fora de sequência) sem tocar a causa.
 
 ## 1. Causa raiz
 
-O WinUI só conhece dois temas (Light/Dark); o SlinkNotes tem cinco, e três deles são
+O WinUI só conhece dois temas (Light/Dark); o SlinkyNotes tem cinco, e três deles são
 "Dark" para o framework. As referências `{ThemeResource}` dentro dos templates de
 `TabView`/`TabViewItem`/`TextBox` só são **reavaliadas quando o `ActualTheme` do
 elemento muda** — o que não acontece entre temas do mesmo grupo (Dracula→Azulado,
@@ -87,7 +87,7 @@ Resultado: o diff **diminui** — saíram ~290 linhas, entraram ~90.
   strip. **25/25 PASS** — fotos em `docs/smoke-fotos/2026-11-20/`.
 - **Sync entre instâncias**: `theme-sync.ps1` PASS (troca em B, ativação de A,
   fundo pixel-exato).
-- **Headless**: 104 testes aprovados (`dotnet test Tests/SlinkNotes.Tests.csproj -c Release`).
+- **Headless**: 104 testes aprovados (`dotnet test Tests/SlinkyNotes.Tests.csproj -c Release`).
 - Correções colaterais na automação: a tabela de paletas do script tinha as surfaces
   de Amarelado/Azulado/Dracula duplicadas com os backgrounds (asserts mais fracos);
   `PostMessage` não existia no Add-Type e a janela de tema nunca fechava (janelas

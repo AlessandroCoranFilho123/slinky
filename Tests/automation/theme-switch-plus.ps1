@@ -1,5 +1,5 @@
 ﻿# Smoke de NAO-REGRESSAO: a sequencia exata do relato do usuario (18/11).
-# Relato: abrir o SlinkNotes (no claro padrao) com arquivo -> trocar para Azulado ->
+# Relato: abrir o SlinkyNotes (no claro padrao) com arquivo -> trocar para Azulado ->
 # trocar para Escuro padrao -> criar aba "Sem titulo" DEPOIS -> o hover na aba e
 # no botao "+" ficava com cores erradas (+ branco com hover preto; hover azul).
 # Causa raiz: o botao "+" vive no template do TabView FORA de todo tabItem, e o
@@ -27,7 +27,7 @@ public class W32V2 {
 $dirScript = $PSScriptRoot
 $failures = @()
 
-function Foreground { foreach ($p in (Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 })) { [W32V2]::SetForegroundWindow($p.MainWindowHandle) | Out-Null } }
+function Foreground { foreach ($p in (Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 })) { [W32V2]::SetForegroundWindow($p.MainWindowHandle) | Out-Null } }
 function Chord([byte]$vk) {
     [W32V2]::keybd_event(0x11, 0, 0, [UIntPtr]::Zero)
     Start-Sleep -Milliseconds 60
@@ -44,7 +44,7 @@ function Esperar($condicao, $segundos) {
     return $false
 }
 function SelecionarTema([string]$radioId) {
-    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    $p = Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
     $r = [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
     $condBar = New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::MenuItem)
     for ($t = 0; $t -lt 10; $t++) {
@@ -85,7 +85,7 @@ function SelecionarTema([string]$radioId) {
     return $ok
 }
 function CorTextoAba {
-    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    $p = Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
     $rect = New-Object W32V2+RECT
     [W32V2]::GetWindowRect($p.MainWindowHandle, [ref]$rect) | Out-Null
     $bmp = New-Object System.Drawing.Bitmap(($rect.Right - $rect.Left), ($rect.Bottom - $rect.Top))
@@ -118,7 +118,7 @@ function ForegroundEsperada([string]$tema) {
     return @(0, 0, 0)
 }
 function FotoEAvalia([string]$nome, [int]$hoverX) {
-    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    $p = Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
     $rect = New-Object W32V2+RECT
     [W32V2]::GetWindowRect($p.MainWindowHandle, [ref]$rect) | Out-Null
     $bmp = New-Object System.Drawing.Bitmap(($rect.Right - $rect.Left), ($rect.Bottom - $rect.Top))
@@ -142,7 +142,7 @@ function FotoEAvalia([string]$nome, [int]$hoverX) {
 }
 
 # ---- limpar ----
-Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 $rec = Join-Path $env:LOCALAPPDATA 'Packages\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj\LocalState\Recovery'
 Remove-Item (Join-Path $rec '*') -Force -Recurse -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $env:LOCALAPPDATA 'Packages\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj\LocalState\session-*.json') -Force -ErrorAction SilentlyContinue
@@ -166,7 +166,7 @@ Foreground
 Start-Sleep -Seconds 1
 Write-Host '4. aba sem titulo criada depois; hover em cada area:'
 
-$p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+$p = Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
 $rect = New-Object W32V2+RECT
 [W32V2]::GetWindowRect($p.MainWindowHandle, [ref]$rect) | Out-Null
 $areas = @(
@@ -186,7 +186,7 @@ foreach ($a in $areas) {
 
 # voltar ao escuro padrao (tema do usuario) e limpar
 SelecionarTema 'DarkDefaultRadio' | Out-Null
-Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 '---'
 if ($failures.Count -gt 0) { 'FALHAS:'; $failures | ForEach-Object { ' - ' + $_ }; exit 1 }
 'SEQUENCIA DO RELATO: SEM AZUL E SEM BRANCO PASS'

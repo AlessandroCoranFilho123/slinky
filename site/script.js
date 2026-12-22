@@ -1,6 +1,6 @@
 ﻿const toggle = document.querySelector('.theme-toggle');
 function lerTemaSalvo() {
-  try { return localStorage.getItem('slinknotes-site-theme'); } catch { return null; }
+  try { return localStorage.getItem('slinkynotes-site-theme'); } catch { return null; }
 }
 const savedTheme = lerTemaSalvo();
 
@@ -14,5 +14,5 @@ setTheme(savedTheme === 'dark');
 toggle?.addEventListener('click', () => {
   const dark = !document.body.classList.contains('dark');
   setTheme(dark);
-  try { localStorage.setItem('slinknotes-site-theme', dark ? 'dark' : 'light'); } catch { }
+  try { localStorage.setItem('slinkynotes-site-theme', dark ? 'dark' : 'light'); } catch { }
 });

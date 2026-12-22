@@ -25,7 +25,7 @@ public class W32F {
 $failures = @()
 
 function Foreground {
-    foreach ($p in (Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 })) {
+    foreach ($p in (Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 })) {
         [W32F]::SetForegroundWindow($p.MainWindowHandle) | Out-Null
     }
 }
@@ -76,7 +76,7 @@ function Chord([byte]$vk) {
 }
 # abas visiveis via UIA: rect e estado de selecao
 function ColetarAbas {
-    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    $p = Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
     if (-not $p) { return @() }
     $r = [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
     $condTab = New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::TabItem)
@@ -93,7 +93,7 @@ function ColetarAbas {
 }
 # texto do editor visivel (TextBox expoe ValuePattern)
 function LerEditor {
-    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    $p = Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
     if (-not $p) { return $null }
     $r = [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
     $condEdit = New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::Edit)
@@ -122,8 +122,8 @@ function SelecionarAba([int]$indice) {
 }
 
 # ---- limpar, abrir, garantir 2 abas ----
-Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
-Wait-Process -Name SlinkNotes -Timeout 10 -ErrorAction SilentlyContinue
+Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Stop-Process -Force
+Wait-Process -Name SlinkyNotes -Timeout 10 -ErrorAction SilentlyContinue
 $rec = Join-Path $env:LOCALAPPDATA 'Packages\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj\LocalState\Recovery'
 Remove-Item (Join-Path $rec '*') -Force -Recurse -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $env:LOCALAPPDATA 'Packages\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj\LocalState\session-*.json') -Force -ErrorAction SilentlyContinue
@@ -143,7 +143,7 @@ for ($i = 0; $i -lt 3 -and (ColetarAbas).Count -lt 2; $i++) {
 $abas = ColetarAbas
 if ($abas.Count -lt 2) {
     Write-Host 'FALHA: nao consegui garantir 2 abas via UIA'
-    Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
+    Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Stop-Process -Force
     exit 1
 }
 
@@ -177,7 +177,7 @@ if ($texto2b -notmatch 'abc') {
     $failures += 'aba 2: texto abc sumiu ao voltar para a aba'
 }
 
-Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 '---'
 if ($failures.Count -gt 0) { 'FALHAS:'; $failures | ForEach-Object { ' - ' + $_ }; exit 1 }
 'TROCA DE ABA FOCOU O EDITOR: PASS'

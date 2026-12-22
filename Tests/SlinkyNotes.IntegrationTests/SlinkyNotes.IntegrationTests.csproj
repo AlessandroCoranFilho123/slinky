@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Windows TFM: os serviços testados usam StorageFolder/FileIO (WinRT), que
+         existem sem identidade de pacote quando a pasta vem de um caminho real
+         (StorageFolder.GetFolderFromPathAsync). -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Fontes linkadas que usam apenas WinRT de armazenamento (sem XAML/WinUI):
+      com a pasta de estado injetada (StateFolders), rodam de verdade contra uma
+      pasta temporária isolada — banco de teste real, sem tocar dados do usuário.
+    -->
+    <Compile Include="..\..\SlinkyNotes\StateFolders.cs" Link="Linked\StateFolders.cs" />
+    <Compile Include="..\..\SlinkyNotes\TextFileCodec.cs" Link="Linked\TextFileCodec.cs" />
+    <Compile Include="..\..\SlinkyNotes\RecoveryService.cs" Link="Linked\RecoveryService.cs" />
+    <Compile Include="..\..\SlinkyNotes\RecoverySnapshot.cs" Link="Linked\RecoverySnapshot.cs" />
+    <Compile Include="..\..\SlinkyNotes\RecoveryLifecycle.cs" Link="Linked\RecoveryLifecycle.cs" />
+    <Compile Include="..\..\SlinkyNotes\RecoveryReattachPolicy.cs" Link="Linked\RecoveryReattachPolicy.cs" />
+    <Compile Include="..\..\SlinkyNotes\SessionService.cs" Link="Linked\SessionService.cs" />
+    <Compile Include="..\..\SlinkyNotes\SessionStateCodec.cs" Link="Linked\SessionStateCodec.cs" />
+    <Compile Include="..\..\SlinkyNotes\SessionRestorePolicy.cs" Link="Linked\SessionRestorePolicy.cs" />
+    <Compile Include="..\..\SlinkyNotes\RecentFilesService.cs" Link="Linked\RecentFilesService.cs" />
+    <Compile Include="..\..\SlinkyNotes\RecentFileListPolicy.cs" Link="Linked\RecentFileListPolicy.cs" />
+  </ItemGroup>
+
+</Project>

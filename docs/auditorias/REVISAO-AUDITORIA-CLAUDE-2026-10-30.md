@@ -10,7 +10,7 @@ atual (`a589319`+) e registra o veredito: **JÁ CORRIGIDO** (com evidência),
 Dos 4 críticos apontados, **3 já estavam corrigidos e validados** pelo plano de
 correções/QA; 1 (C3, tema entre processos) tinha resquício de copy no site — corrigido.
 Dos 8 altos, 6 já corrigidos, 2 parcialmente válidos (tema dos diálogos → corrigido
-agora; resíduo de `.slinknotes-tmp` → documentado). Dos 15 médios, 11 já corrigidos,
+agora; resíduo de `.slinkynotes-tmp` → documentado). Dos 15 médios, 11 já corrigidos,
 5 válidos → 4 corrigidos agora (M1, M2, M3, M5, M6) e 1 verificado como
 comportamento correto (M7).
 
@@ -59,7 +59,7 @@ comportamento correto (M7).
 
 | Achado | Veredito |
 |---|---|
-| `SlinkNotes/gitignore` sem ponto | **JÁ CORRIGIDO** (mesclado e removido) |
+| `SlinkyNotes/gitignore` sem ponto | **JÁ CORRIGIDO** (mesclado e removido) |
 | `*.pubxml` ignorado | **JÁ CORRIGIDO** (versionados + exceção; validado em clone limpo) |
 | Entradas mortas no `.csproj` (`NotePAge` etc.) | **JÁ CORRIGIDO** (limpeza de 28/10) |
 | Assets do manifesto | **JÁ CORRIGIDO** (auditoria de 28/10: todos os logos presentes, lixo removido) |
@@ -105,7 +105,7 @@ comportamento correto (M7).
 
 1. ~~Migrar para `net10.0-windows` antes de 10/11/2026~~ **EXECUTADA (30/10)** — TFM dos 3 projetos + CI em 10.0.x; MSIX self-contained net10 instalado e validado; release v1.0.5 publicada no runtime suportado.
 2. Versionar as baterias de QA em `Tests/automation/` — esforço baixo, valor alto.
-3. Limpeza de `.slinknotes-tmp` órfãos no startup — trivial.
+3. Limpeza de `.slinkynotes-tmp` órfãos no startup — trivial.
 4. Associação de arquivos + abertura por linha de comando — impacto alto para substituto do Bloco de Notas, esforço médio.
 5. Barra de status (linha/coluna/encoding/EOL) e Ctrl+Y — médio.
 6. Dependabot (NuGet + Actions) — trivial, só configuração.

@@ -9,7 +9,7 @@ aberta (comportamento do Bloco de Notas do Windows 11).
 ## Causa raiz
 
 Apps WinUI 3 são **multi-instância por padrão**: cada ativação por arquivo
-lançava um processo novo com a sua própria janela. O SlinkNotes não implementava o
+lançava um processo novo com a sua própria janela. O SlinkyNotes não implementava o
 mecanismo de instância única/redirecionamento do AppLifecycle.
 
 ## Design implementado
@@ -21,7 +21,7 @@ mecanismo de instância única/redirecionamento do AppLifecycle.
   (`RedirectActivationToAsync`) em vez de abrir janela, e então sai
   (`Application.Current.Exit()`).
 - O documento viaja pela **fila em LocalSettings**
-  (`SlinkNotes.Services.ExternalOpenQueue` sobre `ExternalOpenQueuePolicy`, puro e
+  (`SlinkyNotes.Services.ExternalOpenQueue` sobre `ExternalOpenQueuePolicy`, puro e
   testado): o `Data` do redirect não sobrevive a ativações por linha de
   comando, e o LocalSettings é compartilhado por todos os processos do pacote.
   A principal consome a fila no evento `AppInstance.Activated`
@@ -78,7 +78,7 @@ desenvolvimento instalado): abre `a.txt` e depois `b.txt` pela rota FUA
 (ProgId) — resultado esperado: **1 processo, 2 abas com os dois arquivos**;
 menu Arquivo → Nova janela → **2 processos**. PASS em 17/11/2026 (pacote dev
 1.0.10.0, Windows 10.0.19045 x64): `processos=1, abas=[Sem título |
-slinknotes-si-a.txt | slinknotes-si-b.txt]` → foto
+slinkynotes-si-a.txt | slinkynotes-si-b.txt]` → foto
 `docs/smoke-fotos/2026-11-17/single-instancia-abas.png`; Nova janela →
 `processos=2`. Regressão do smoke da barra de status (mesmo fluxo de
 abertura/restore): PASS. Headless: `ExternalOpenQueuePolicy` (8) +

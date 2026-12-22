@@ -52,7 +52,7 @@ function Esperar($condicao, $segundos) {
 }
 function Lancar {
     Start-Process "shell:AppsFolder\$aumid"
-    return (Esperar { $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -Last 1; $p -and (TemEditor (JanelaPorPid $p.Id)) } 30)
+    return (Esperar { $p = Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -Last 1; $p -and (TemEditor (JanelaPorPid $p.Id)) } 30)
 }
 
 # Abre Arquivo -> item do menu via UIA (ExpandCollapse no MenuBarItem).
@@ -123,22 +123,22 @@ function NomeDoTema($cor) {
 }
 
 # ---- 1. limpeza e duas instancias ----
-Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 $ls = Join-Path $env:LOCALAPPDATA "Packages\$family\LocalState"
 Remove-Item (Join-Path $ls 'Recovery\*') -Force -Recurse -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $ls 'session-*.json') -Force -Recurse -ErrorAction SilentlyContinue
 Start-Sleep -Seconds 10
 
 if (-not (Lancar)) { 'FALHA: instancia A nao abriu'; exit 1 }
-$aProc = Get-Process SlinkNotes | Sort-Object StartTime | Select-Object -First 1
+$aProc = Get-Process SlinkyNotes | Sort-Object StartTime | Select-Object -First 1
 '1. instancia A aberta (PID ' + $aProc.Id + ')'
 
 if (-not (ItemDeMenu (JanelaPorPid $aProc.Id) 'Nova janela')) { $failures += 'menu Nova janela nao invocado' }
-if (-not (Esperar { @(Get-Process SlinkNotes -ErrorAction SilentlyContinue).Count -ge 2 } 20)) { $failures += 'segunda instancia nao surgiu' }
+if (-not (Esperar { @(Get-Process SlinkyNotes -ErrorAction SilentlyContinue).Count -ge 2 } 20)) { $failures += 'segunda instancia nao surgiu' }
 # Nota: Esperar roda o scriptblock em escopo proprio — atribuicoes dentro dele
 # nao propagam. Busca do processo de B fica fora do Esperar.
-if (-not (Esperar { $b = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -Last 1; $b -and $b.Id -ne $aProc.Id -and (TemEditor (JanelaPorPid $b.Id)) } 25)) { $failures += 'editor da instancia B nao apareceu' }
-$bProc = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -Last 1
+if (-not (Esperar { $b = Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -Last 1; $b -and $b.Id -ne $aProc.Id -and (TemEditor (JanelaPorPid $b.Id)) } 25)) { $failures += 'editor da instancia B nao apareceu' }
+$bProc = Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -Last 1
 if ($bProc -and $bProc.Id -ne $aProc.Id) { '2. instancia B aberta (PID ' + $bProc.Id + ')' } else { 'FALHA: instancia B ausente'; exit 1 }
 
 $aHwnd = [IntPtr]$aProc.MainWindowHandle
@@ -180,7 +180,7 @@ if ($temaInicial -and $temaInicial -ne 'DarkDefault') {
     }
     if (-not (Esperar { (Probe $aHwnd) -eq $paletas[$temaInicial] } 8)) { 'nota: restauracao do tema inicial nao confirmada (cosmetico)' }
 }
-Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkyNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 
 '---'
 if ($failures.Count -gt 0) { 'FALHAS:'; $failures | ForEach-Object { ' - ' + $_ }; exit 1 }
