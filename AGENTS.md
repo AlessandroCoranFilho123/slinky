@@ -14,6 +14,7 @@ conteúdo não salvo. Detalhes: [`README.md`](README.md) e
 ## Nomes
 
 - GitHub: `slinky-notes` · diretório/projetos: `SlinkyNotes` · aplicação: **Slinky Notes** (com espaço).
+- Checklist completo de uniformidade: [`docs/CONVENCAO-NOMES.md`](docs/CONVENCAO-NOMES.md).
 
 ## Mapa do repositório
 
@@ -257,6 +258,7 @@ visuais ficam em `docs/smoke-fotos/` (paths estáveis, não mover).
 | [`docs/auditorias/AUDITORIA-ARQUITETURA-E-PLANO.md`](docs/auditorias/AUDITORIA-ARQUITETURA-E-PLANO.md) | Auditoria completa da arquitetura e plano original |
 | [`docs/arquivados/PLANO-CORRECOES-E-CHECKLIST.md`](docs/arquivados/PLANO-CORRECOES-E-CHECKLIST.md) | Checklist de execução com evidências por item |
 | [`docs/INSTALACAO-MSIX.md`](docs/INSTALACAO-MSIX.md) | Erros de MSIX: causas raiz, evidências e receita de instalação verificada |
+| [`docs/CONVENCAO-NOMES.md`](docs/CONVENCAO-NOMES.md) | Checklist completo de uniformidade para renomeação/rebranding de projetos |
 | [`docs/SMOKE-UI.md`](docs/SMOKE-UI.md) | Roteiro de smoke test visual a executar no app instalado |
 | [`docs/arquivados/SMOKE-TESTES-2026-10-22.md`](docs/arquivados/SMOKE-TESTES-2026-10-22.md) | Registro da tentativa de 22/10 e dos bloqueios da época |
 | [`docs/arquivados/SMOKE-TESTES-2026-10-28.md`](docs/arquivados/SMOKE-TESTES-2026-10-28.md) | Registro de 28–29/10: testes, build, MSIX, instalação e lançamento |

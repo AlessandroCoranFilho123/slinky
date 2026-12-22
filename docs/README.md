@@ -12,6 +12,7 @@ demais documentos agrupados por categoria e **registros históricos em
 | [`TODO.md`](TODO.md) | Plano de auditoria de otimizações (Fases 1–6) com progresso por fase |
 | [`PENDENCIAS.md`](PENDENCIAS.md) | Pendências conhecidas e limitações registradas |
 | [`INSTALACAO-MSIX.md`](INSTALACAO-MSIX.md) | Erros de MSIX: causas raiz, evidências e receita de instalação verificada |
+| [`CONVENCAO-NOMES.md`](CONVENCAO-NOMES.md) | Checklist de uniformidade para renomeação/rebranding de projetos |
 | [`SMOKE-UI.md`](SMOKE-UI.md) | Roteiro de smoke test visual a executar no app instalado |
 
 ## `desempenho/` — medições e otimizações
