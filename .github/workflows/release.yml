@@ -110,7 +110,7 @@ jobs:
       - name: Publicar release
         uses: softprops/action-gh-release@v3
         with:
-          name: SlinkyNotes ${{ github.ref_name }}
+          name: Slinky Notes ${{ github.ref_name }}
           body: ${{ steps.notes.outputs.body }}
           generate_release_notes: false
           files: release-assets/*
