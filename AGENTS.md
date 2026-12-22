@@ -36,10 +36,10 @@ conteúdo não salvo. Detalhes: [`README.md`](README.md) e
 - `.github/workflows/release.yml` — packages assinados por arquitetura
   (cert efêmero `CN=SlinkyNotes Release`) publicados como release com `SlinkyNotes-Release.cer`.
 
-## Ambiente (máquina do Alessandro, verificado em 12/12/2026)
+## Ambiente (máquina do Alessandro, verificado em 22/12/2026)
 
 - Windows 10 19045 x64; shell Git Bash.
-- .NET SDKs locais: `10.0.401` e `11.0.100-rc.2`; alvo `net10.0-windows10.0.19041.0` (mínimo 17763).
+- .NET SDKs locais: `10.0.401` (alvo), `11.0.101`, `10.0.301` e `8.0.428`; alvo `net10.0-windows10.0.19041.0` (mínimo 17763).
 - Apenas Windows PowerShell 5.1 (`powershell.exe`). **Não há `pwsh` nem `gh` instalados.**
 - Modo de desenvolvedor ativo (`AllowAllTrustedApps=1`); AppXSvc em execução.
 - Certificados de assinatura locais: dois `CN=Alessandro` em `CurrentUser\My` com
@@ -90,7 +90,7 @@ Start-Process 'shell:AppsFolder\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90
 Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 `PRI249 DESKTOP-EVENTLOG-INSTRUMENTATION`.
 
-## Estado atual (12/12/2026)
+## Estado atual (22/12/2026)
 
 - Plano de correções (`docs/arquivados/PLANO-CORRECOES-E-CHECKLIST.md`): **100% concluído**,
   incluindo o smoke UI completo (automação UIA/SendInput) e a correção de dois
@@ -256,10 +256,14 @@ visuais ficam em `docs/smoke-fotos/` (paths estáveis, não mover).
 | [`docs/SMOKE-UI.md`](docs/SMOKE-UI.md) | Roteiro de smoke test visual a executar no app instalado |
 | [`docs/arquivados/SMOKE-TESTES-2026-10-22.md`](docs/arquivados/SMOKE-TESTES-2026-10-22.md) | Registro da tentativa de 22/10 e dos bloqueios da época |
 | [`docs/arquivados/SMOKE-TESTES-2026-10-28.md`](docs/arquivados/SMOKE-TESTES-2026-10-28.md) | Registro de 28–29/10: testes, build, MSIX, instalação e lançamento |
+| [`docs/arquivados/VISTORIA-2026-11-19.md`](docs/arquivados/VISTORIA-2026-11-19.md) | Vistoria técnica da janela Codex → GLM (19–20/11) |
 | [`docs/desempenho/DESEMPENHO-E-TAMANHO.md`](docs/desempenho/DESEMPENHO-E-TAMANHO.md) | Medições de CPU/RAM/partida/tamanho, experimentos (FDD, GC) e decisões |
 | [`docs/desempenho/DESEMPENHO-PROFILING-2026-12-10.md`](docs/desempenho/DESEMPENHO-PROFILING-2026-12-10.md) | Profiling em runtime: abertura/digitação/busca/autosave, evidências (traces, counters) e recomendações P0–P3 |
 | [`docs/desempenho/ANALISE-ESTATICA-2026-12-11.md`](docs/desempenho/ANALISE-ESTATICA-2026-12-11.md) | Análise estática (Fase 2 do TODO): 0 warnings, 0 pacotes vulneráveis; `Paste()` async void e 49 violações de formatação |
 | [`docs/desempenho/PROFILING-MEMORIA-2026-12-11.md`](docs/desempenho/PROFILING-MEMORIA-2026-12-11.md) | Profiling de memória (Fase 3 do TODO): **leak confirmado** (~105–123 MB por abrir/fechar aba de 10 MB; raiz = `PropertyChanged` sem unsubscribe; crash 0xc000027b sem crash.log) |
+| [`docs/desempenho/TESTES-AVANCADOS-2026-12-12.md`](docs/desempenho/TESTES-AVANCADOS-2026-12-12.md) | Fase 4 do TODO: fuzz headless 252 casos + fuzz E2E 11 cenários |
+| [`docs/desempenho/VALIDACAO-POS-OTIMIZACAO-2026-12-12.md`](docs/desempenho/VALIDACAO-POS-OTIMIZACAO-2026-12-12.md) | Fase 6 do TODO: validação pós-otimização, sem regressão de desempenho |
+| [`docs/desempenho/LATENCIA-ABA-2026-12-18.md`](docs/desempenho/LATENCIA-ABA-2026-12-18.md) | Criação de aba: transições do strip removidas e latência medida (UIA, seleção lógica, quadros) |
 | [`docs/TODO.md`](docs/TODO.md) | Plano de auditoria de otimizações (Fases 1–6) com progresso por fase |
 | [`docs/auditorias/QA-2026-10-30.md`](docs/auditorias/QA-2026-10-30.md) | QA profundo: codificações, arquivos grandes (limites), stress, integridade de dados, segurança |
 | [`docs/correcoes/ASSOCIACAO-ARQUIVOS-2026-11-10.md`](docs/correcoes/ASSOCIACAO-ARQUIVOS-2026-11-10.md) | Associação `.txt`: causa raiz do C00CE014, rota de ativação por arquivo e evidência E2E |
@@ -268,6 +272,7 @@ visuais ficam em `docs/smoke-fotos/` (paths estáveis, não mover).
 | [`docs/PENDENCIAS.md`](docs/PENDENCIAS.md) | Pendências conhecidas: item “Editar com SlinkyNotes” no menu de contexto e associação de `.bat`/`.cmd` |
 | [`docs/correcoes/JANELA-UNICA-ABAS-2026-11-17.md`](docs/correcoes/JANELA-UNICA-ABAS-2026-11-17.md) | Single-instancing com abas: design, armadilhas (argv vazio, chave órfã) e evidência E2E |
 | [`docs/correcoes/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`](docs/correcoes/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md) | Tema: causa raiz (pincéis trocados vs `{ThemeResource}`), pincéis estáveis, matriz 5×5 de transições e limitações |
+| [`docs/correcoes/TEMA-ABAS-SELECAO-2026-12-18.md`](docs/correcoes/TEMA-ABAS-SELECAO-2026-12-18.md) | Abas: pill de 4 cantos, Selection mais escura que Hover, hover do "x" visível, "+" alinhado, foco ao trocar de aba |
 | [`docs/auditorias/QA-2026-11-17.md`](docs/auditorias/QA-2026-11-17.md) | Auditoria da single-instancing: 7 achados corrigidos + bateria completa (byte a byte) |
 | [`docs/auditorias/RACE-AUDIT-2026-10-30.md`](docs/auditorias/RACE-AUDIT-2026-10-30.md) | Auditoria de corridas: R1/R2 (snapshot ressuscitado), R5 (tmp órfão) |
 | [`docs/auditorias/REVISAO-AUDITORIA-CLAUDE-2026-10-30.md`](docs/auditorias/REVISAO-AUDITORIA-CLAUDE-2026-10-30.md) | Revisão cruzada de auditoria externa: achados M/H corrigidos |

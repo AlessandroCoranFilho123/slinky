@@ -32,6 +32,8 @@ instalado (`Add-AppxPackage` — ver `docs/INSTALACAO-MSIX.md`), PowerShell 5.1
 | `tab-focus.ps1` | **Foco ao trocar de aba**: clique no cabeçalho (nunca na área de escrita) + digitação real; o texto deve cair no editor da aba clicada, ficar isolado por aba e sobreviver à revisita | **manual** |
 | `theme-switch-plus.ps1` | Sequencia do relato (claro → Azulado → Escuro → criar aba → hover): sem paleta clara preservada no botao "+" nem azul; fotos | **manual** |
 | `encodings.ps1` | Round-trip byte-exato de UTF-8/±BOM/UTF-16 LE/BE/1252/emoji/mistos/vazio | **manual** |
+| `integrity.ps1` | Integridade byte a byte na abertura/salvamento (UTF-8 CRLF, UTF-8 LF, Windows-1252), redirect de instância viva e multi-arquivos por argv | **manual** |
+| `activation-fuzz.ps1` | Fuzz E2E das rotas de ativação: nomes hostis, arquivo vazio/binário, dupla ativação, startup em curso, kill -9 e recovery | **manual** |
 | `stress.ps1` | 100 abas, 300 edições/undos, buscas e alternâncias, com amostragem de memória/handles | **manual** |
 
 **Por que os scripts de UI são manuais**: dois problemas conhecidos, nenhum do

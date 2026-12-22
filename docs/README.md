@@ -47,6 +47,7 @@ demais documentos agrupados por categoria e **registros históricos em
 | [`TEMA-PINCEIS-ESTAVEIS-2026-11-20.md`](correcoes/TEMA-PINCEIS-ESTAVEIS-2026-11-20.md) | Tema: causa raiz (pincéis trocados vs `{ThemeResource}`), pincéis estáveis, matriz 5×5 |
 | [`TEMA-ABAS-SELECAO-2026-12-18.md`](correcoes/TEMA-ABAS-SELECAO-2026-12-18.md) | Abas: pill de 4 cantos, Selection mais escura que Hover, hover do "x" visível, "+" alinhado, foco ao trocar de aba |
 | [`FIXES-2026-12-08.md`](correcoes/FIXES-2026-12-08.md) | Tab no editor, restauração de janela minimizada, associação de tipos de texto |
+| [`FIX-LEAK-MEMORIA-2026-12-11.md`](correcoes/FIX-LEAK-MEMORIA-2026-12-11.md) | Leak de memória: causa raiz, correção e armadilha de build do XamlCompiler |
 
 ## `arquivados/` — registros históricos
 
