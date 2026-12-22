@@ -1,4 +1,4 @@
-﻿# Auditoria de arquitetura, implementação e plano do Slinky
+﻿# Auditoria de arquitetura, implementação e plano do SlinkNotes
 
 ## 1. Escopo
 
@@ -275,7 +275,7 @@ Essa decisão continua pendente.
 
 ## 12. Testes atuais
 
-A suíte `Slinky.Tests` possui 119 testes no estado atual do código-base (incluindo os testes de codificação, single-instancing e filas adicionados em 17–19/11). A suíte cobre:
+A suíte `SlinkNotes.Tests` possui 119 testes no estado atual do código-base (incluindo os testes de codificação, single-instancing e filas adicionados em 17–19/11). A suíte cobre:
 
 - busca e substituição;
 - contraste e temas;
@@ -367,7 +367,7 @@ O projeto usa:
 - MSIX single-project;
 - Runtime Identifiers `win-x86`, `win-x64` e `win-arm64`.
 
-O script `instalar-slinky.bat`:
+O script `instalar-slinknotes.bat`:
 
 - restaura dependências;
 - cria ou reutiliza certificado de desenvolvimento;

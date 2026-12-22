@@ -1,4 +1,4 @@
-# Análise estática — Slinky 1.0.15 (2026-12-11)
+# Análise estática — SlinkNotes 1.0.15 (2026-12-11)
 
 Fase 2 do plano [`docs/TODO.md`](../TODO.md): linters, analisadores, dependências,
 complexidade, duplicação e padrões perigosos. Nenhum código de produção foi
@@ -32,14 +32,14 @@ estruturais que a Fase 5 já vai tocar de qualquer forma.
 ## 2. Método (comandos reproduzíveis)
 
 ```bash
-dotnet build Slinky/Slinky.csproj -c Release -p:Platform=x64 --no-incremental \
+dotnet build SlinkNotes/SlinkNotes.csproj -c Release -p:Platform=x64 --no-incremental \
   -p:EnforceCodeStyleInBuild=true -v minimal
-dotnet build Tests/Slinky.Tests.csproj -c Release --no-incremental -v minimal
-dotnet format Slinky/Slinky.csproj --verify-no-changes --no-restore
-dotnet format Tests/Slinky.Tests.csproj --verify-no-changes --no-restore
-dotnet list Slinky/Slinky.csproj package --vulnerable --include-transitive
-dotnet list Slinky/Slinky.csproj package --outdated
-dotnet test Tests/Slinky.Tests.csproj -c Release --no-build
+dotnet build Tests/SlinkNotes.Tests.csproj -c Release --no-incremental -v minimal
+dotnet format SlinkNotes/SlinkNotes.csproj --verify-no-changes --no-restore
+dotnet format Tests/SlinkNotes.Tests.csproj --verify-no-changes --no-restore
+dotnet list SlinkNotes/SlinkNotes.csproj package --vulnerable --include-transitive
+dotnet list SlinkNotes/SlinkNotes.csproj package --outdated
+dotnet test Tests/SlinkNotes.Tests.csproj -c Release --no-build
 ```
 
 Mais greps de padrões (`async void`, `.Result`/`.Wait()`/`GetAwaiter().GetResult()`,
@@ -67,8 +67,8 @@ duplicadas de 5 linhas normalizadas).
 
 | Arquivo | Linhas | Problema |
 |---|---|---|
-| `Slinky/TextFileCodec.cs` | 195–240 (~39) | Bloco inteiro (`LooksLikeBinary`, `EncodingLabel`, `LineEndingLabel`) com **um nível extra de indentação** (8 espaços onde o resto da classe usa 4); doc comment de 196–197 fora do padrão |
-| `Slinky/App.xaml.cs` | 13, 17, 263–270 (10) | Linha 17 em branco com espaços dentro do doc header; bloco do `ContentDialog` de crash (263–270) com indentação 4 níveis menor que o contexto |
+| `SlinkNotes/TextFileCodec.cs` | 195–240 (~39) | Bloco inteiro (`LooksLikeBinary`, `EncodingLabel`, `LineEndingLabel`) com **um nível extra de indentação** (8 espaços onde o resto da classe usa 4); doc comment de 196–197 fora do padrão |
+| `SlinkNotes/App.xaml.cs` | 13, 17, 263–270 (10) | Linha 17 em branco com espaços dentro do doc header; bloco do `ContentDialog` de crash (263–270) com indentação 4 níveis menor que o contexto |
 
 Causa raiz estrutural: **não existe `.editorconfig`** no repositório. Por isso
 `EnforceCodeStyleInBuild` não avalia `ide0055` (indentação) e a deriva se

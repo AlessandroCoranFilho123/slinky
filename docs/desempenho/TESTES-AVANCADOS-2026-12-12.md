@@ -2,7 +2,7 @@
 
 **Data:** 12/12/2026
 **Estado:** concluída com achados — relatório abaixo
-**Versão alvo:** Slinky 1.0.16.0 dev (build `0x6aff0000`) e 1.0.15.0 release instalado (`0x6ac20000`)
+**Versão alvo:** SlinkNotes 1.0.16.0 dev (build `0x6aff0000`) e 1.0.15.0 release instalado (`0x6ac20000`)
 
 ## Resumo executivo
 
@@ -39,7 +39,7 @@ Script criado nesta fase e executado contra o pacote instalado (1.0.15.0, AUMID 
 
 ### 3. Reprodução isolada do "Restaurar" — `repro-restore.ps1`
 
-Executado contra o 1.0.15.0 instalado: arquivo aberto, texto sujado, snapshot gravado, kill -9, relançamento, clique em "Restaurar". Resultado: **app vivo 12 s após o clique**, arquivo reaberto com título `fuzz-A.txt - Slinky`. O "Restaurar" funciona isoladamente no release instalado.
+Executado contra o 1.0.15.0 instalado: arquivo aberto, texto sujado, snapshot gravado, kill -9, relançamento, clique em "Restaurar". Resultado: **app vivo 12 s após o clique**, arquivo reaberto com título `fuzz-A.txt - SlinkNotes`. O "Restaurar" funciona isoladamente no release instalado.
 
 ## Achado principal: cenário 11 (recovery) — corrigido
 
@@ -51,11 +51,11 @@ Inicialmente o cenário 11 falhava: após "Restaurar", o editor reportava 0 char
 
 ### Correção aplicada (commit nesta fase)
 
-**`Slinky/MainWindow.xaml.cs`**:
+**`SlinkNotes/MainWindow.xaml.cs`**:
 - Envolve `TryReattachSavedFileAsync` em `try/catch` no chamador (`CheckForRecoverableNotesAsync`), para que uma falha na reanexação nunca impeça o `AddNoteTab`.
 - A reanexação é disparada em background (`_ = ReattachSavedFileSafelyAsync(...)`), sem `await` bloqueante, para nunca travar o fluxo de restauração mesmo se `FutureAccessList.GetFileAsync` travar ou o token estiver expirado.
 
-**`Slinky/Models/Note.cs`**:
+**`SlinkNotes/Models/Note.cs`**:
 - `ConfigureAwait(false)` em `FutureAccessList.GetFileAsync(...).AsTask()` para escapar do contexto de sincronização do UI thread.
 
 **`Tests/automation/activation-fuzz.ps1`**:
@@ -64,7 +64,7 @@ Inicialmente o cenário 11 falhava: após "Restaurar", o editor reportava 0 char
 
 ### Sobre o crash 0xc000027b
 
-O crash `0xc000027b` / offset `0x39dce5` no `Microsoft.UI.Xaml.dll` (dump `Slinky.exe.18832.dmp` durante este run) permanece como a **armadilha de build** já documentada no `AGENTS.md` — não é bug de código do Slinky. Todos os 11 cenários passaram mesmo com o dump aparecendo (o crash ocorre fora dos caminhos funcionais testados, possivelmente durante encerramento). Não há `cdb.exe`/`windbg.exe` na máquina para análise WinDbg; a análise foi feita por Event Log + código.
+O crash `0xc000027b` / offset `0x39dce5` no `Microsoft.UI.Xaml.dll` (dump `SlinkNotes.exe.18832.dmp` durante este run) permanece como a **armadilha de build** já documentada no `AGENTS.md` — não é bug de código do SlinkNotes. Todos os 11 cenários passaram mesmo com o dump aparecendo (o crash ocorre fora dos caminhos funcionais testados, possivelmente durante encerramento). Não há `cdb.exe`/`windbg.exe` na máquina para análise WinDbg; a análise foi feita por Event Log + código.
 
 ## O que ainda não foi feito da Fase 4 (escopo original do TODO.md)
 
@@ -76,16 +76,16 @@ O crash `0xc000027b` / offset `0x39dce5` no `Microsoft.UI.Xaml.dll` (dump `Slink
 
 - `Tests/FuzzTests.cs` — 252 casos de fuzz headless (commit `4cbb169`)
 - `Tests/automation/activation-fuzz.ps1` — fuzz E2E de ativação (este relatório)
-- `Slinky/MainWindow.xaml.cs` — correção do fluxo de recovery (try/catch + fire-and-forget)
-- `Slinky/Models/Note.cs` — `ConfigureAwait(false)` no `GetFileAsync`
-- `%LOCALAPPDATA%\CrashDumps\Slinky.exe.18832.dmp` — dump do crash 0xc000027b (armadilha de build)
+- `SlinkNotes/MainWindow.xaml.cs` — correção do fluxo de recovery (try/catch + fire-and-forget)
+- `SlinkNotes/Models/Note.cs` — `ConfigureAwait(false)` no `GetFileAsync`
+- `%LOCALAPPDATA%\CrashDumps\SlinkNotes.exe.18832.dmp` — dump do crash 0xc000027b (armadilha de build)
 - Event Log: 10 ocorrências de `0xc000027b` em 11/12 (build dev `0x6aff0000`) + 2 em 12/12 (release `0x6ac20000` / dev `0x6aff0000`)
 
 ## Conclusão da Fase 4
 
 **11/11 cenários PASS** (baseline, nomes hostis, emoji/CJK, path longo, inexistente, vazio, binário, dupla ativação, ativação durante startup, estado sujo kill-9 5×, recovery completo). Nenhuma regressão funcional encontrada.
 
-O crash `0xc000027b` / `0x39dce5` no `Microsoft.UI.Xaml.dll` permanece como a **armadilha de build** conhecida (não bug de código do Slinky). Não há `cdb.exe`/`windbg.exe` na máquina para análise WinDbg; a análise foi feita por Event Log + código-fonte.
+O crash `0xc000027b` / `0x39dce5` no `Microsoft.UI.Xaml.dll` permanece como a **armadilha de build** conhecida (não bug de código do SlinkNotes). Não há `cdb.exe`/`windbg.exe` na máquina para análise WinDbg; a análise foi feita por Event Log + código-fonte.
 
 O que ainda não foi feito da Fase 4 (escopo original do TODO.md):
 - **Soak test prolongado (12–24 h):** não executado. Existe apenas `Tests/automation/stress.ps1` (100 abas, 300 edições/undos, execução manual).

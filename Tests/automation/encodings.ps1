@@ -64,7 +64,7 @@ $dir = Join-Path $env:TEMP 'qa-corpus'
 New-Item -ItemType Directory -Path $dir -Force | Out-Null
 
 function Janela {
-    $p = Get-Process Slinky -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
     if (-not $p) { return $null }
     try { [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle) } catch { return $null }
 }
@@ -143,7 +143,7 @@ $corpus = @(
 )
 
 # ---- estado limpo e corpus no disco ----
-Get-Process Slinky -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 Remove-Item (Join-Path $env:LOCALAPPDATA ('Packages\' + $family + '\LocalState\Recovery\*')) -Force -Recurse -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $env:LOCALAPPDATA ('Packages\' + $family + '\LocalState\session-*.json')) -Force -Recurse -ErrorAction SilentlyContinue
 foreach ($c in $corpus) { [IO.File]::WriteAllBytes((Join-Path $dir $c.f), $c.bytes) }
@@ -155,7 +155,7 @@ foreach ($c in $corpus) {
     $hashAntes = HashDe $caminho
     try { AbrirViaProgId $caminho } catch { $failures += ($c.f + ': abertura falhou: ' + $_.Exception.Message); continue }
     if (-not (Esperar { TemEditor -and (AbaExiste ($c.f -replace '\.txt$', '')) } 30)) { $failures += ($c.f + ': nao abriu'); continue }
-    [W32Q]::SetForegroundWindow((Get-Process Slinky | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1).MainWindowHandle) | Out-Null
+    [W32Q]::SetForegroundWindow((Get-Process SlinkNotes | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1).MainWindowHandle) | Out-Null
     Start-Sleep -Milliseconds 500
 
     $exibido = Normalizar (EditorTexto)
@@ -173,7 +173,7 @@ foreach ($c in $corpus) {
 }
 
 Remove-Item $dir -Recurse -Force -ErrorAction SilentlyContinue
-Get-Process Slinky -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 '---'
 if ($failures.Count -gt 0) { 'FALHAS:'; $failures | ForEach-Object { ' - ' + $_ }; exit 1 }
 'ENCODINGS BYTE-A-BYTE PASS'

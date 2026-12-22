@@ -1,7 +1,0 @@
-{
-  "profiles": {
-    "Slinky (Package)": {
-      "commandName": "MsixPackage"
-    }
-  }
-}

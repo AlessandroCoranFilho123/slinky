@@ -31,7 +31,7 @@ $aumid = "$family!App"
 $failures = @()
 
 function Janela {
-    $p = Get-Process Slinky -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1
+    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1
     if (-not $p -or $p.MainWindowHandle -eq 0) { return $null }
     [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
 }
@@ -49,7 +49,7 @@ function Esperar($condicao, $segundos) {
 }
 function Lancar {
     Start-Process "shell:AppsFolder\$aumid"
-    return (Esperar { $p = Get-Process Slinky -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1; $p -and $p.MainWindowHandle -ne 0 -and (Contar ([Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)) ([Windows.Automation.ControlType]::Edit)) -gt 0 } 30)
+    return (Esperar { $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1; $p -and $p.MainWindowHandle -ne 0 -and (Contar ([Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)) ([Windows.Automation.ControlType]::Edit)) -gt 0 } 30)
 }
 function Chord([byte]$vk) {
     [W32K]::keybd_event(0x11, 0, 0, [UIntPtr]::Zero)        # Ctrl down
@@ -90,13 +90,13 @@ function DifsTooltip($base, $frame) {
 }
 
 # ---- 1. limpeza e app aberto ----
-Get-Process Slinky -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 $ls = Join-Path $env:LOCALAPPDATA "Packages\$family\LocalState"
 Remove-Item (Join-Path $ls 'Recovery\*') -Force -Recurse -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $ls 'session-*.json') -Force -Recurse -ErrorAction SilentlyContinue
 Start-Sleep -Seconds 10
 if (-not (Lancar)) { 'FALHA: app nao abriu'; exit 1 }
-$p = Get-Process Slinky | Sort-Object StartTime | Select-Object -First 1
+$p = Get-Process SlinkNotes | Sort-Object StartTime | Select-Object -First 1
 $hwnd = [IntPtr]$p.MainWindowHandle
 [W32K]::SetForegroundWindow($hwnd) | Out-Null
 Start-Sleep -Seconds 3
@@ -168,7 +168,7 @@ for ($i = 1; $i -le 8; $i++) {
 if ($tooltipPixels -gt 100) { $failures += 'tooltip de acelerador apareceu no hover da barra de titulo (' + $tooltipPixels + ' pixels)' } else { '6. sem tooltip de acelerador' }
 $base.Dispose()
 
-Get-Process Slinky -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 '---'
 if ($failures.Count -gt 0) { 'FALHAS:'; $failures | ForEach-Object { ' - ' + $_ }; exit 1 }
 'ATALHOS+SEM-TOOLTIP PASS'

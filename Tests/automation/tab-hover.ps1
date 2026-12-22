@@ -73,7 +73,7 @@ function Chord([byte]$vk) {
     [W32H3]::keybd_event($vk, 0, 2, [UIntPtr]::Zero)
     [W32H3]::keybd_event(0x11, 0, 2, [UIntPtr]::Zero)
 }
-function Foreground { foreach ($p in (Get-Process Slinky -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 })) { [W32H3]::SetForegroundWindow($p.MainWindowHandle) | Out-Null } }
+function Foreground { foreach ($p in (Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 })) { [W32H3]::SetForegroundWindow($p.MainWindowHandle) | Out-Null } }
 
 # MOVIMENTO EM PASSOS via mouse_event ABSOLUTE: o WinUI 3 consome a pilha de entrada
 # WM_POINTER — SetCursorPos move o CURSOR sem gerar evento de entrada (o app nunca
@@ -104,7 +104,7 @@ function MoverPara([int]$x, [int]$y) {
 function AtivarJanela {
     Foreground
     Start-Sleep -Milliseconds 200
-    $p = Get-Process Slinky -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
     if (-not $p -or [W32H3]::GetForegroundWindow() -eq $p.MainWindowHandle) { return }
     [W32H3]::ShowWindow($p.MainWindowHandle, 9) | Out-Null
     # Solta o foreground lock (Alt) para o SetForegroundWindow nao ser recusado
@@ -138,7 +138,7 @@ function Esperar($condicao, $segundos) {
     return $false
 }
 function SelecionarTema([string]$radioId) {
-    $p = Get-Process Slinky -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
     $r = [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
     $condBar = New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::MenuItem)
     for ($t = 0; $t -lt 10; $t++) {
@@ -312,7 +312,7 @@ function VerificarGapEntreAbas($bmp, $tabs, $winRect, [int[]]$strip, [string]$ta
 
 # ---- geometria via UIA: abas (rect, rect do "x", selecionada) e botao "+" ----
 function ColetarGeometria {
-    $p = Get-Process Slinky -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
     if (-not $p) { return $null }
     $r = [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
     $condTab = New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::TabItem)
@@ -398,9 +398,9 @@ function MedirEstados([string]$de, [string]$para) {
     $hUnX = [int]$unsel.CloseRect.X - 16
 
     AtivarJanela
-    $pj = Get-Process Slinky -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    $pj = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
     if (-not $pj -or [W32H3]::GetForegroundWindow() -ne $pj.MainWindowHandle) {
-        $script:failures += ($tag + ': janela Slinky nao ficou em foreground antes de medir')
+        $script:failures += ($tag + ': janela SlinkNotes nao ficou em foreground antes de medir')
         return
     }
 
@@ -497,8 +497,8 @@ function MedirEstados([string]$de, [string]$para) {
 }
 
 # ---- limpar, abrir, garantir 3 abas ----
-Get-Process Slinky -ErrorAction SilentlyContinue | Stop-Process -Force
-Wait-Process -Name Slinky -Timeout 10 -ErrorAction SilentlyContinue
+Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
+Wait-Process -Name SlinkNotes -Timeout 10 -ErrorAction SilentlyContinue
 $rec = Join-Path $env:LOCALAPPDATA 'Packages\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj\LocalState\Recovery'
 Remove-Item (Join-Path $rec '*') -Force -Recurse -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $env:LOCALAPPDATA 'Packages\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj\LocalState\session-*.json') -Force -ErrorAction SilentlyContinue
@@ -513,10 +513,10 @@ Start-Sleep -Milliseconds 100
 Start-Sleep -Milliseconds 600
 if (-not (GarantirAbas 3)) {
     Write-Host 'FALHA: nao consegui garantir 3 abas via UIA (Ctrl+T)'
-    Get-Process Slinky -ErrorAction SilentlyContinue | Stop-Process -Force
+    Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
     exit 1
 }
-$p = Get-Process Slinky -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+$p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
 $rect = New-Object W32H3+RECT
 [W32H3]::GetWindowRect($p.MainWindowHandle, [ref]$rect) | Out-Null
 
@@ -541,7 +541,7 @@ foreach ($de in $temas) {
 
 # voltar ao escuro padrao (tema do usuario) e limpar
 SelecionarTema 'DarkDefaultRadio' | Out-Null
-Get-Process Slinky -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 '---'
 if ($failures.Count -gt 0) { 'FALHAS:'; $failures | ForEach-Object { ' - ' + $_ }; exit 1 }
 'MATRIZ DE TRANSICOES: TODAS PASS'

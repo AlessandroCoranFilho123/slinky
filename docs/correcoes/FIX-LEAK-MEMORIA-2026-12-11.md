@@ -1,4 +1,4 @@
-# Correção do vazamento de memória — Slinky 1.0.16.0 (2026-12-11)
+# Correção do vazamento de memória — SlinkNotes 1.0.16.0 (2026-12-11)
 
 Correção do leak confirmado em
 [`docs/desempenho/PROFILING-MEMORIA-2026-12-11.md`](../desempenho/PROFILING-MEMORIA-2026-12-11.md):
@@ -41,7 +41,7 @@ existente). Build: 0 avisos (analisadores + code style); testes headless
 ## 3. Evidência — antes vs depois (mesmo harness, mesma máquina)
 
 Bateria: abrir/fechar `big-10mb.txt` (9.999.976 B) por ativação de arquivo +
-UIA, medição de PWS por fase (`%TEMP%\opencode\slinky-mem\scripts\`).
+UIA, medição de PWS por fase (`%TEMP%\opencode\slinknotes-mem\scripts\`).
 
 | Métrica | Antes (1.0.15) | Depois (1.0.16) |
 |---|---|---|
@@ -74,7 +74,7 @@ empacotou XAML inconsistente.
   **reconstruído limpo** inicia normalmente — o código da correção não era o
   culpado.
 - **Dumps do WER** disponíveis em `%LOCALAPPDATA%\CrashDumps`
-  (`Slinky.exe.6788.dmp` = 12:54; `16416/3528/18744` = pacote corrompido;
+  (`SlinkNotes.exe.6788.dmp` = 12:54; `16416/3528/18744` = pacote corrompido;
   há também 5 dumps de 08/12). A pilha gerenciada das stowed exceptions não é
   exposta pelo `dotnet-dump` (`pe`/`clrstack` mostram só `Program.Main` →
   `Application.Start`); análise completa exigiria WinDbg (`!pde`) — fica para a

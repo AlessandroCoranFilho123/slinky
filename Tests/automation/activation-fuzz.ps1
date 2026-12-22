@@ -1,4 +1,4 @@
-# Fuzz E2E das rotas de ativacao do Slinky (Fase 4 do TODO).
+# Fuzz E2E das rotas de ativacao do SlinkNotes (Fase 4 do TODO).
 # Cenarios: nomes hostis (aspas/acento/emoji/path longo), path inexistente por
 # argv, arquivo vazio, arquivo binario (dialogo), dupla ativacao rapida,
 # ativacao durante o startup, estado sujo kill -9 + reativacao (cenario 12:54)
@@ -13,10 +13,10 @@ Add-Type -AssemblyName System.Windows.Forms
 $fam = '46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj'
 $aumid = "$fam!App"
 $pkg = Get-AppxPackage -Name '46cebc95-b2f1-4e6a-819f-0227204d1c62'
-if (-not $pkg) { throw 'pacote Slinky nao encontrado' }
-$exe = Join-Path $pkg.InstallLocation 'Slinky.exe'
+if (-not $pkg) { throw 'pacote SlinkNotes nao encontrado' }
+$exe = Join-Path $pkg.InstallLocation 'SlinkNotes.exe'
 $ls = Join-Path $env:LOCALAPPDATA "Packages\$($pkg.PackageFamilyName)\LocalState"
-$work = Join-Path $env:TEMP 'opencode\slinky-fuzz'
+$work = Join-Path $env:TEMP 'opencode\slinknotes-fuzz'
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 $script:crashBase = @(Get-WinEvent -FilterHashtable @{LogName='Application'; ProviderName='Application Error'; StartTime=(Get-Date).AddMinutes(-1)} -ErrorAction SilentlyContinue).Count
 $script:fails = 0
@@ -27,12 +27,12 @@ function Crash-Delta {
 }
 function Assert-Alive([string]$scenario) {
     Start-Sleep -Seconds 2
-    $p = Get-Process -Name Slinky -ErrorAction SilentlyContinue
+    $p = Get-Process -Name SlinkNotes -ErrorAction SilentlyContinue
     if (-not $p) { Write-Output "FAIL [$scenario]: processo morto (crash delta=$(Crash-Delta))"; $script:fails++; return $null }
     if ((Crash-Delta) -gt 0) { Write-Output "FAIL [$scenario]: crash no Event Log"; $script:fails++ }
     return $p
 }
-function Kill-All { Get-Process -Name Slinky -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Seconds 1 }
+function Kill-All { Get-Process -Name SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Seconds 1 }
 function Clean-State {
     Kill-All
     Remove-Item (Join-Path $ls 'session-*.json') -Force -ErrorAction SilentlyContinue
@@ -43,7 +43,7 @@ function Launch-Plain {
     $deadline = (Get-Date).AddSeconds(25)
     while ((Get-Date) -lt $deadline) {
         Start-Sleep -Milliseconds 400
-        $p = Get-Process -Name Slinky -ErrorAction SilentlyContinue | Select-Object -First 1
+        $p = Get-Process -Name SlinkNotes -ErrorAction SilentlyContinue | Select-Object -First 1
         if ($p -and $p.MainWindowHandle -ne 0) { return $p.Id }
     }
     return 0
@@ -104,7 +104,7 @@ function Get-EditorTextViaClipboard($winEl) {
     try { return [System.Windows.Forms.Clipboard]::GetText() } catch { return $null }
 }
 function Close-App-Graceful {
-    $p = Get-Process -Name Slinky -ErrorAction SilentlyContinue | Select-Object -First 1
+    $p = Get-Process -Name SlinkNotes -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($p) { $null = $p.CloseMainWindow(); Start-Sleep -Seconds 4 }
     Kill-All
 }
@@ -250,7 +250,7 @@ Clean-State
 $conteudo = "conteudo-recovery-$(Get-Date -Format 'yyyyMMddHHmmss') texto de teste"
 Start-Process $a
 Start-Sleep -Seconds 4
-$p = Get-Process -Name Slinky | Select-Object -First 1
+$p = Get-Process -Name SlinkNotes | Select-Object -First 1
 $win = Get-AppWindow $p.Id
 $null = Wait-Title $win 'fuzz-A' 25
 $null = Set-EditorText $win $conteudo
@@ -299,7 +299,7 @@ if ($ok11a -and $ok11b) { Write-Output "PASS recovery (11a + 11b)" }
 
 # ---------- encerramento ----------
 Clean-State
-$dumps = @(Get-ChildItem "$env:LOCALAPPDATA\CrashDumps" -Filter 'Slinky.exe.*.dmp' -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-30) })
+$dumps = @(Get-ChildItem "$env:LOCALAPPDATA\CrashDumps" -Filter 'SlinkNotes.exe.*.dmp' -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-30) })
 Write-Output ""
 if ($script:fails -eq 0 -and $dumps.Count -eq 0) { Write-Output "FUZZ DE ATIVACAO: TODOS OS CENARIOS PASSARAM" }
 else { Write-Output "FUZZ DE ATIVACAO: $script:fails falha(s); dumps novos: $($dumps.Count)"; $dumps | ForEach-Object { Write-Output "  $($_.Name)" } }

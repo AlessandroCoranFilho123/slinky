@@ -1,7 +1,7 @@
-using Slinky.Services;
+using SlinkNotes.Services;
 using Xunit;
 
-namespace Slinky.Tests
+namespace SlinkNotes.Tests
 {
     [Trait("Category", "Unit")]
     public class EditorTapRoutingTests

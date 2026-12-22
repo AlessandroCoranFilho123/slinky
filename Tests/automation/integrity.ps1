@@ -60,8 +60,8 @@ public class ShellExec4
 $family = '46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj'
 $failures = @()
 
-function Procs { @(Get-Process Slinky -ErrorAction SilentlyContinue).Count }
-function Matar { Get-Process Slinky -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Seconds 10 }
+function Procs { @(Get-Process SlinkNotes -ErrorAction SilentlyContinue).Count }
+function Matar { Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Seconds 10 }
 function Esperar($condicao, $segundos) {
     for ($i = 0; $i -lt ($segundos * 2); $i++) {
         Start-Sleep -Milliseconds 500
@@ -70,7 +70,7 @@ function Esperar($condicao, $segundos) {
     return $false
 }
 function Janela {
-    $p = Get-Process Slinky -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1
+    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1
     if (-not $p -or $p.MainWindowHandle -eq 0) { return $null }
     [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
 }
@@ -112,26 +112,26 @@ $utf8SemBom = New-Object System.Text.UTF8Encoding($false)
 $c1 = 'A' + [char]0xE7 + [char]0xE3 + 'o com acentos, linhas longas e ' + ('x' * 200) + "`r`n" +
       'segunda linha: s' + [char]0xED + 'mbolos !@#$% ' + [char]0x2014 + ' travess' + [char]0xE3 + "o`r`n" +
       'terceira linha' + "`r`n"
-$f1 = Join-Path $env:TEMP 'slinky-int-utf8.txt'
+$f1 = Join-Path $env:TEMP 'slinknotes-int-utf8.txt'
 [IO.File]::WriteAllText($f1, $c1, $utf8SemBom)
 
 # LF (sem CR), UTF-8
 $c2 = 'primeira com lf' + "`n" + 'segunda com lf' + "`n" + 'terceira com lf' + "`n"
-$f2 = Join-Path $env:TEMP 'slinky-int-lf.txt'
+$f2 = Join-Path $env:TEMP 'slinknotes-int-lf.txt'
 [IO.File]::WriteAllText($f2, $c2, $utf8SemBom)
 
 # Windows-1252
 $cp = [System.Text.Encoding]::GetEncoding(1252)
 $c3 = 'a' + [char]0xE7 + [char]0xE3 + 'o caf' + [char]0xE9 + "`r`n" + 'linha com ' + [char]0xC0 + [char]0xC7 + [char]0xD5 + "`r`n"
-$f3 = Join-Path $env:TEMP 'slinky-int-1252.txt'
+$f3 = Join-Path $env:TEMP 'slinknotes-int-1252.txt'
 [IO.File]::WriteAllText($f3, $c3, $cp)
 
 # ---- S1: UTF-8 CRLF aberto pela principal (sem redirect) ----
 Matar
 $hash1a = HashDe $f1
 AbrirViaProgId $f1
-if (-not (Esperar { TemEditor -and (AbaExiste 'slinky-int-utf8') } 30)) { $failures += 'S1: arquivo UTF-8 nao abriu' }
-[W32I]::SetForegroundWindow((Get-Process Slinky | Select-Object -First 1).MainWindowHandle) | Out-Null
+if (-not (Esperar { TemEditor -and (AbaExiste 'slinknotes-int-utf8') } 30)) { $failures += 'S1: arquivo UTF-8 nao abriu' }
+[W32I]::SetForegroundWindow((Get-Process SlinkNotes | Select-Object -First 1).MainWindowHandle) | Out-Null
 Start-Sleep -Seconds 2
 $exibido = Normalizar (EditorTexto)
 if ($exibido -ne (Normalizar $c1)) {
@@ -146,7 +146,7 @@ if ($hash1a -ne $hash1b) { $failures += 'S1: hash mudou apos abrir+salvar (corru
 Matar
 $hash2a = HashDe $f2
 AbrirViaProgId $f2
-if (-not (Esperar { TemEditor -and (AbaExiste 'slinky-int-lf') } 30)) { $failures += 'S2: arquivo LF nao abriu' }
+if (-not (Esperar { TemEditor -and (AbaExiste 'slinknotes-int-lf') } 30)) { $failures += 'S2: arquivo LF nao abriu' }
 $exibido2 = Normalizar (EditorTexto)
 if ($exibido2 -ne (Normalizar $c2)) { $failures += 'S2: texto LF exibido difere do arquivo' }
 Salvar
@@ -158,7 +158,7 @@ if ($hash2a -ne $hash2b) { $failures += 'S2: hash mudou apos abrir+salvar LF (EO
 Matar
 $hash3a = HashDe $f3
 AbrirViaProgId $f3
-if (-not (Esperar { TemEditor -and (AbaExiste 'slinky-int-1252') } 30)) { $failures += 'S3: arquivo 1252 nao abriu' }
+if (-not (Esperar { TemEditor -and (AbaExiste 'slinknotes-int-1252') } 30)) { $failures += 'S3: arquivo 1252 nao abriu' }
 $exibido3 = Normalizar (EditorTexto)
 if ($exibido3 -ne (Normalizar $c3)) { $failures += 'S3: texto 1252 exibido difere do arquivo (decodificacao?)' }
 Salvar
@@ -172,8 +172,8 @@ AbrirViaProgId $f1   # principal com a1
 Esperar { TemEditor } 30 | Out-Null
 $hash4a = HashDe $f3
 AbrirViaProgId $f3   # deve REDIRECIONAR para a principal e virar aba
-if (-not (Esperar { (AbaExiste 'slinky-int-1252') } 30)) { $failures += 'S4: redirect nao abriu o arquivo como aba' }
-'4. redirect: processos=' + (Procs) + ' aba 1252 presente=' + (AbaExiste 'slinky-int-1252')
+if (-not (Esperar { (AbaExiste 'slinknotes-int-1252') } 30)) { $failures += 'S4: redirect nao abriu o arquivo como aba' }
+'4. redirect: processos=' + (Procs) + ' aba 1252 presente=' + (AbaExiste 'slinknotes-int-1252')
 if ((Procs) -ne 1) { $failures += 'S4: redirect criou segunda janela (processos=' + (Procs) + ')' }
 $exibido4 = Normalizar (EditorTexto)
 if ($exibido4 -ne (Normalizar $c3)) { $failures += 'S4: conteudo via fila/redirect difere do arquivo' }
@@ -185,16 +185,16 @@ if ($hash4a -ne $hash4b) { $failures += 'S4: hash mudou apos abrir via redirect 
 Matar
 AbrirViaProgId $f1   # principal
 Esperar { TemEditor } 30 | Out-Null
-$f2b = Copy-Item $f2 (Join-Path $env:TEMP 'slinky-int-lf2.txt') -PassThru
+$f2b = Copy-Item $f2 (Join-Path $env:TEMP 'slinknotes-int-lf2.txt') -PassThru
 $pkg = Get-AppxPackage -Name '46cebc95-b2f1-4e6a-819f-0227204d1c62'
-$exe = Join-Path $pkg.InstallLocation 'Slinky.exe'
+$exe = Join-Path $pkg.InstallLocation 'SlinkNotes.exe'
 try {
     Start-Process $exe -ArgumentList ('"' + $f2 + '" "' + $f3 + '"') -ErrorAction Stop
 } catch {
     $failures += 'S5: Process.Start do exe falhou: ' + $_.Exception.Message
 }
-$okS5 = Esperar { (AbaExiste 'slinky-int-lf') -and (AbaExiste 'slinky-int-1252') } 30
-'5. argv multi-arquivos: abas lf=' + (AbaExiste 'slinky-int-lf') + ' 1252=' + (AbaExiste 'slinky-int-1252') + ' processos=' + (Procs)
+$okS5 = Esperar { (AbaExiste 'slinknotes-int-lf') -and (AbaExiste 'slinknotes-int-1252') } 30
+'5. argv multi-arquivos: abas lf=' + (AbaExiste 'slinknotes-int-lf') + ' 1252=' + (AbaExiste 'slinknotes-int-1252') + ' processos=' + (Procs)
 if (-not $okS5) { $failures += 'S5: multi-arquivos por argv nao abriu as duas abas' }
 if ((Procs) -ne 1) { $failures += 'S5: argv multi criou janelas demais (processos=' + (Procs) + ')' }
 Remove-Item $f2b -Force -ErrorAction SilentlyContinue

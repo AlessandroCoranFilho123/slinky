@@ -1,6 +1,6 @@
 # Abas: seleção × hover × "x" × foco (18/12/2026)
 
-Redesenho do cabeçalho de aba do Slinky: pill arredondado com folga da área de
+Redesenho do cabeçalho de aba do SlinkNotes: pill arredondado com folga da área de
 escrita, cor de seleção constante e distinta do hover, hover visível no "x" de
 qualquer aba, "+" alinhado ao "x" e foco no editor ao trocar de aba.
 
@@ -83,7 +83,7 @@ cabeçalho que ainda pode tomar o foco no release. O caret é preservado
 
 ## Evidências (18/12/2026)
 
-- `dotnet test Tests/Slinky.Tests.csproj -c Release` → **416/416 aprovados**.
+- `dotnet test Tests/SlinkNotes.Tests.csproj -c Release` → **416/416 aprovados**.
 - MSIX x64 assinado gerado e instalado; app abre e permanece rodando.
 - `Tests/automation/tab-hover.ps1` diagonais dos 5 temas → **TODAS PASS**.
   Medidos (hover / seleção / "x" hover, com o delta sobre o header): claro padrão

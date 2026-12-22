@@ -69,7 +69,7 @@ $aumid = "$family!App"
 $failures = @()
 
 function Janela {
-    $p = Get-Process Slinky -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1
+    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1
     if (-not $p -or $p.MainWindowHandle -eq 0) { return $null }
     [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
 }
@@ -82,7 +82,7 @@ function Esperar($condicao, $segundos) {
 }
 function TemEditor { $r = Janela; $r -and @($r.FindAll([Windows.Automation.TreeScope]::Descendants, (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::Edit)))).Count -gt 0 }
 function Lancar([string]$arquivo) {
-    Get-Process Slinky -ErrorAction SilentlyContinue | Stop-Process -Force
+    Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
     Start-Sleep -Seconds 10
     if ($arquivo) {
         # Rota FUA ("Abrir com"/duplo clique): exe direto em WindowsApps nao abre
@@ -96,7 +96,7 @@ function Lancar([string]$arquivo) {
         Start-Process "shell:AppsFolder\$aumid"
     }
     if (-not (Esperar { TemEditor } 40)) { return $false }
-    [W32S]::SetForegroundWindow((Get-Process Slinky | Select-Object -First 1).MainWindowHandle) | Out-Null
+    [W32S]::SetForegroundWindow((Get-Process SlinkNotes | Select-Object -First 1).MainWindowHandle) | Out-Null
     Start-Sleep -Seconds 2
     return $true
 }
@@ -110,7 +110,7 @@ function StatusTexto {
     if ($alvo) { return $alvo.Current.Name } else { return $null }
 }
 function Foto([string]$nome) {
-    $p = Get-Process Slinky -ErrorAction SilentlyContinue | Select-Object -First 1
+    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Select-Object -First 1
     if (-not $p -or $p.MainWindowHandle -eq 0) { return }
     $rect = New-Object W32S+RECT
     [W32S]::GetWindowRect($p.MainWindowHandle, [ref]$rect) | Out-Null
@@ -201,7 +201,7 @@ if ($s2 -notmatch '13 caracteres') { $failures += 'contagem inesperada: [' + $s2
 Foto '02-apos-digitacao'
 
 # ---- 3. arquivo com LF ----
-$lf = Join-Path $env:TEMP 'slinky-status-lf.txt'
+$lf = Join-Path $env:TEMP 'slinknotes-status-lf.txt'
 [IO.File]::WriteAllText($lf, "linha um`nlinha dois`nlinha tres`n")
 if (-not (Lancar $lf)) { $failures += 'arquivo LF nao abriu' } else {
     Esperar { $s = StatusTexto; $s -and $s -match ' LF ' } 15 | Out-Null
@@ -212,7 +212,7 @@ if (-not (Lancar $lf)) { $failures += 'arquivo LF nao abriu' } else {
 }
 
 # ---- 4. arquivo Windows-1252 ----
-$cp = Join-Path $env:TEMP 'slinky-status-1252.txt'
+$cp = Join-Path $env:TEMP 'slinknotes-status-1252.txt'
 $enc = [System.Text.Encoding]::GetEncoding(1252)
 $conteudo = 'a' + [char]0xE7 + [char]0xE3 + 'o caf' + [char]0xE9 + "`r`nsegunda linha" + [char]0xC0 + "`r`n"
 [IO.File]::WriteAllText($cp, $conteudo, $enc)
@@ -225,7 +225,7 @@ if (-not (Lancar $cp)) { $failures += 'arquivo 1252 nao abriu' } else {
 }
 
 # ---- 5. arquivo >2 MB: sem Ln/Col, com contagem ----
-$big = Join-Path $env:TEMP 'slinky-status-big.txt'
+$big = Join-Path $env:TEMP 'slinknotes-status-big.txt'
 $linha = 'linha ' + ('1234567890' * 4) + "`r`n"
 $sb = New-Object System.Text.StringBuilder
 for ($i = 0; $i -lt 95000; $i++) { [void]$sb.Append($linha) }
@@ -254,7 +254,7 @@ if (MenuArquivoItem (Janela) 'Configurar...') {
 
 # ---- limpeza ----
 Remove-Item $lf, $cp, $big -Force -ErrorAction SilentlyContinue
-Get-Process Slinky -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 '---'
 'fotos em: ' + $PhotosDir
 if ($failures.Count -gt 0) { 'FALHAS:'; $failures | ForEach-Object { ' - ' + $_ }; exit 1 }

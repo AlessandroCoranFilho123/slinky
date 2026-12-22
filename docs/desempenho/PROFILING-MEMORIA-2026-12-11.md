@@ -1,4 +1,4 @@
-# Profiling de memória e armazenamento — Slinky 1.0.15 (2026-12-11)
+# Profiling de memória e armazenamento — SlinkNotes 1.0.15 (2026-12-11)
 
 Fase 3 do plano [`docs/TODO.md`](../TODO.md): investigação de memory leaks, memória
 retida, composição de heap e armazenamento. A parte de CPU/latência por operação
@@ -19,7 +19,7 @@ PIDs de teste removidas).
 | Achado | Evidência | Severidade |
 |---|---|---|
 | **Vazamento de memória ao abrir/fechar abas com arquivo**: cada ciclo abre/fecha de um documento de 10 MB retém **~105–123 MB** que nunca voltam (nem após 120 s de idle) | PWS por ciclo fechado: 255,8 → 1.325,7 MB em 9 ciclos (§3.1); 68,9 → 437,8 MB em 3 ciclos (§3.2) | **Alta** |
-| **Retenção gerenciada**: abas fechadas continuam alcançáveis via cadeia de `PropertyChangedEventHandler` a partir de um strong handle do runtime; `NotePage`, `Note` e a string de 19,6 MB (texto de 10 MB em UTF-16) ficam retidos | `gcroot` no dump: strong handle → handlers → `Slinky.Views.NotePage` (§4) | **Alta** |
+| **Retenção gerenciada**: abas fechadas continuam alcançáveis via cadeia de `PropertyChangedEventHandler` a partir de um strong handle do runtime; `NotePage`, `Note` e a string de 19,6 MB (texto de 10 MB em UTF-16) ficam retidos | `gcroot` no dump: strong handle → handlers → `SlinkNotes.Views.NotePage` (§4) | **Alta** |
 | **A maior parte do custo é nativa**: PWS 487 MB vs heap gerenciado 82 MB no estado ocioso pós-ciclos — ~85–105 MB nativos (XAML/DWrite/TextBox) por aba de 10 MB | gcdump: GC Heap 62,3→82,0 MB enquanto PWS cresce ~370 MB (§4.1) | Alta |
 | **Crash real observado**: `0xc000027b` (stowed exception) em `Microsoft.UI.Xaml.dll` às 12:54:16, **sem `crash.log`** — handler gerenciado não captura stowed exceptions | Event Log Application Error 1000, PID 6788 (§6) | Média |
 | Saída silenciosa de instância sem evento no Event Log (13:31), durante anexo de ferramenta de diagnóstico | ausência de processo + ausência de evento (§6) | Média |
@@ -48,10 +48,10 @@ profiling de 10/12 (§4.9) e o QA de 2026-10-30 não acusaram o problema.
 - **Heap dump**: `dotnet-gcdump collect` em 3 estados (pós-3-ciclos ocioso,
   carregado, pós-fechamento+120 s) + `dotnet-dump collect` (886 MB) com
   `dumpheap`/`gcroot`/`gchandles` para cadeias de raízes.
-- **Corpus**: `%TEMP%\opencode\slinky-mem\corpus\` — `big-10mb.txt`
+- **Corpus**: `%TEMP%\opencode\slinknotes-mem\corpus\` — `big-10mb.txt`
   (9.999.976 B, ~178,6 mil linhas de ~56 chars) e `small-1mb.txt` (999.992 B),
   ASCII puro (1 byte/char).
-- Scripts em `%TEMP%\opencode\slinky-mem\scripts\` (`mem-cycles2.ps1`,
+- Scripts em `%TEMP%\opencode\slinknotes-mem\scripts\` (`mem-cycles2.ps1`,
   `mem-cycles3.ps1`, `restore.ps1`, `prep.ps1`); resultados em `results\`
   (`cycles3.csv`, `cycles-v2.csv`, `counters.csv`, `report-*.txt`, `gcroot-out.txt`).
 
@@ -146,7 +146,7 @@ HandleTable:
           -> 01e66b82fc98  System.ComponentModel.PropertyChangedEventHandler
           -> 01e66b82fe50  System.ComponentModel.PropertyChangedEventHandler
           -> 01e66b81f0b8  System.ComponentModel.PropertyChangedEventHandler
-          -> 01e66b81f518  Slinky.Views.NotePage (dependent handle)
+          -> 01e66b81f518  SlinkNotes.Views.NotePage (dependent handle)
 Found 1 unique roots.
 ```
 
@@ -154,7 +154,7 @@ Found 1 unique roots.
   (`gchandles`: 25 strong handles na tabela) que referencia os handlers.
 - `_target` do primeiro handler da cadeia = **uma `NotePage` de aba fechada**
   (verificado com `dumpobj`).
-- `dumpheap -type Slinky.Views.NotePage` lista **~30 instâncias** para uma
+- `dumpheap -type SlinkNotes.Views.NotePage` lista **~30 instâncias** para uma
   janela com 1 aba; idem `TabViewItem`/`TextBox`/`Button` residuais.
 
 Assinaturas de `PropertyChanged` no código que **nunca são removidas**:
@@ -199,7 +199,7 @@ liberado — daí o custo nativo de ~85–105 MB por aba de 10 MB.
 
 ## 6. Estabilidade: crash e saída silenciosa observados
 
-- **Crash 12:54:16** — Event Log (Application Error 1000): `Slinky.exe`,
+- **Crash 12:54:16** — Event Log (Application Error 1000): `SlinkNotes.exe`,
   módulo `Microsoft.UI.Xaml.dll` 3.1.8.0, exceção `0xc000027b` (stowed
   exception XAML), PID 6788. Contexto: máquina com o app do usuário acabado de
   fechar, sessão órfã com token FAL de instância morta e ativação por arquivo

@@ -1,4 +1,4 @@
-# Release notes — Slinky
+# Release notes — SlinkNotes
 
 Este arquivo é a fonte única das notas de release. O workflow `release.yml` o usa
 como `body` via `GITHUB_OUTPUT` (action `softprops/action-gh-release@v3` — veja
@@ -57,7 +57,7 @@ corpo curado pelo changelog automático (observado em v1.0.4).
 - **Tab insere indentação limpa**: o caractere de tabulação não fica mais
   selecionado após cada Tab; o cursor avança para logo depois da indentação.
 - Manutenção: limpeza do registro antigo de "Abrir com" (`.exe` avulso e entrada
-  duplicada por AUMID) em `scripts/Remove-StaleSlinkyOpenWith.ps1`.
+  duplicada por AUMID) em `scripts/Remove-StaleSlinkNotesOpenWith.ps1`.
 
 ## v1.0.14
 
@@ -66,8 +66,8 @@ corpo curado pelo changelog automático (observado em v1.0.4).
 - **Tab no editor indenta**: Tab insere uma tabulação no texto em vez de mover o
   foco para outro controle. Shift+Tab continua saindo do editor.
 - **Abrir arquivo restaura a janela minimizada**: uma ativação externa com o
-  Slinky minimizado agora desminimiza e traz a janela para frente.
-- **Associação de arquivos ampliada**: além de `.txt`, o Slinky passa a ser
+  SlinkNotes minimizado agora desminimiza e traz a janela para frente.
+- **Associação de arquivos ampliada**: além de `.txt`, o SlinkNotes passa a ser
   oferecido em "Abrir com" para os principais tipos de texto, configuração e
   código (`.json`, `.md`, `.xml`, `.yaml`, `.ps1`, `.js`, `.cs`, `.sql`, etc.).
 - **Limitações do Windows**: `.bat`/`.cmd` não podem ser associados por pacotes
@@ -175,7 +175,7 @@ corpo curado pelo changelog automático (observado em v1.0.4).
 
 **Novidades**
 
-- **Duplo clique no Explorer**: `.txt` se associa ao Slinky na instalação; abrir um
+- **Duplo clique no Explorer**: `.txt` se associa ao SlinkNotes na instalação; abrir um
   arquivo do Explorer abre a aba com o documento. A causa raiz do bloqueio anterior
   não era o empacotador — o contêiner sob `<Application>` deve ser `<Extensions>`
   (namespace foundation) e o arquivo chega via `FileActivatedEventArgs`, não via
@@ -199,7 +199,7 @@ corpo curado pelo changelog automático (observado em v1.0.4).
 **Novidades**
 
 - **Refazer (Ctrl+Y)** no menu Editar.
-- **Abrir arquivos por linha de comando**: `Slinky.exe "caminho\arquivo.txt"` abre o
+- **Abrir arquivos por linha de comando**: `SlinkNotes.exe "caminho\arquivo.txt"` abre o
   documento na janela (com foco na aba se já estiver aberto).
 - **Drag & drop**: arraste um arquivo para a janela para abri-lo em nova aba.
 - **Título da janela** acompanha a aba ativa (nome do arquivo + marcador de não salvo).
@@ -249,7 +249,7 @@ corpo curado pelo changelog automático (observado em v1.0.4).
 
 **Qualidade**
 
-- Novo projeto de testes de integração (`Slinky.IntegrationTests`): 8 testes
+- Novo projeto de testes de integração (`SlinkNotes.IntegrationTests`): 8 testes
   determinísticos de corrida/sessão/recovery contra pasta de estado real isolada
   (386 testes headless + 8 de integração, todos verdes no .NET 10).
 - Auditoria de codificações, arquivos grandes, stress e segurança registrada em

@@ -1,15 +1,15 @@
 using System.Text;
-using Slinky;
+using SlinkNotes;
 using Xunit;
 
-namespace Slinky.Tests;
+namespace SlinkNotes.Tests;
 
 public sealed class PersistenceTests
 {
     [Fact]
     public void DocumentRoundTrip_UsesRealTemporaryFileAndPreservesMetadata()
     {
-        var path = Path.Combine(Path.GetTempPath(), $"slinky-{Guid.NewGuid():N}.txt");
+        var path = Path.Combine(Path.GetTempPath(), $"slinknotes-{Guid.NewGuid():N}.txt");
         try
         {
             var bytes = TextFileCodec.Encode("ação\nsegunda linha", TextEncodingKind.Utf8, true, LineEndingKind.CrLf);
@@ -144,7 +144,7 @@ public sealed class PersistenceTests
     [Fact]
     public void RoundTrip_NonExistentDirectory_ThrowsDirectoryNotFoundException()
     {
-        var path = Path.Combine(Path.GetTempPath(), $"slinky-nonexistent-{Guid.NewGuid():N}/arquivo.txt");
+        var path = Path.Combine(Path.GetTempPath(), $"slinknotes-nonexistent-{Guid.NewGuid():N}/arquivo.txt");
         var bytes = TextFileCodec.Encode("conteudo", TextEncodingKind.Utf8, false, LineEndingKind.CrLf);
 
         Assert.Throws<DirectoryNotFoundException>(() => File.WriteAllBytes(path, bytes));

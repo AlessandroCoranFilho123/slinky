@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Exact versions below may have moved on by the time you restore this — if any of these
+      fail to resolve, open "Manage NuGet Packages" in Visual Studio for this project and
+      update to whatever the current version is; nothing here is version-sensitive.
+    -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageReference Include="coverlet.collector" Version="10.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Linked, not referenced: these files have zero WinRT/XAML dependency by design, so
+      they compile in a plain net10.0 test project even though the app targets WinUI 3.
+      UI classes remain covered by the app build and the Windows smoke run.
+    -->
+    <Compile Remove=".\SlinkNotes.IntegrationTests\**" />
+    <Compile Remove=".\SlinkNotes.UITests\**" />
+    <Compile Include="..\SlinkNotes\AppTheme.cs" Link="Linked\AppTheme.cs" />
+    <Compile Include="..\SlinkNotes\LaunchArgs.cs" Link="Linked\LaunchArgs.cs" />
+    <Compile Include="..\SlinkNotes\ExternalOpenQueuePolicy.cs" Link="Linked\ExternalOpenQueuePolicy.cs" />
+    <Compile Include="..\SlinkNotes\ThemePalette.cs" Link="Linked\ThemePalette.cs" />
+    <Compile Include="..\SlinkNotes\ThemeSync.cs" Link="Linked\ThemeSync.cs" />
+    <Compile Include="..\SlinkNotes\ContrastCalculator.cs" Link="Linked\ContrastCalculator.cs" />
+    <Compile Include="..\SlinkNotes\TextSearch.cs" Link="Linked\TextSearch.cs" />
+    <Compile Include="..\SlinkNotes\EditorTapRouting.cs" Link="Linked\EditorTapRouting.cs" />
+    <Compile Include="..\SlinkNotes\TextFileCodec.cs" Link="Linked\TextFileCodec.cs" />
+    <Compile Include="..\SlinkNotes\SessionStateCodec.cs" Link="Linked\SessionStateCodec.cs" />
+    <Compile Include="..\SlinkNotes\RecoverySnapshot.cs" Link="Linked\RecoverySnapshot.cs" />
+    <Compile Include="..\SlinkNotes\RecoveryLifecycle.cs" Link="Linked\RecoveryLifecycle.cs" />
+    <Compile Include="..\SlinkNotes\RecoveryReattachPolicy.cs" Link="Linked\RecoveryReattachPolicy.cs" />
+    <Compile Include="..\SlinkNotes\RecentFileListPolicy.cs" Link="Linked\RecentFileListPolicy.cs" />
+    <Compile Include="..\SlinkNotes\SessionRestorePolicy.cs" Link="Linked\SessionRestorePolicy.cs" />
+    <Compile Include="..\SlinkNotes\PrintPagination.cs" Link="Linked\PrintPagination.cs" />
+  </ItemGroup>
+
+</Project>

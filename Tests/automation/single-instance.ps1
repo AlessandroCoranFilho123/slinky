@@ -67,9 +67,9 @@ New-Item -ItemType Directory -Path $PhotosDir -Force | Out-Null
 $family = '46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90qj'
 $failures = @()
 
-function Procs { @(Get-Process Slinky -ErrorAction SilentlyContinue).Count }
+function Procs { @(Get-Process SlinkNotes -ErrorAction SilentlyContinue).Count }
 function JanelaPrincipal {
-    $p = Get-Process Slinky -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1
+    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1
     if (-not $p -or $p.MainWindowHandle -eq 0) { return $null }
     [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
 }
@@ -112,7 +112,7 @@ function MenuArquivoItem($raiz, [string]$itemTexto) {
 }
 function Foto($nome) {
     Add-Type -AssemblyName System.Drawing
-    $p = Get-Process Slinky -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1
+    $p = Get-Process SlinkNotes -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1
     if (-not $p -or $p.MainWindowHandle -eq 0) { return }
     $rect = New-Object W32N+RECT
     [W32N]::GetWindowRect($p.MainWindowHandle, [ref]$rect) | Out-Null
@@ -129,13 +129,13 @@ function Foto($nome) {
 }
 
 # ---- limpeza e arquivos de teste ----
-Get-Process Slinky -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 $ls = Join-Path $env:LOCALAPPDATA "Packages\$family\LocalState"
 Remove-Item (Join-Path $ls 'Recovery\*') -Force -Recurse -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $ls 'session-*.json') -Force -Recurse -ErrorAction SilentlyContinue
 Start-Sleep -Seconds 10
-$a = Join-Path $env:TEMP 'slinky-si-a.txt'
-$b = Join-Path $env:TEMP 'slinky-si-b.txt'
+$a = Join-Path $env:TEMP 'slinknotes-si-a.txt'
+$b = Join-Path $env:TEMP 'slinknotes-si-b.txt'
 Set-Content -Path $a -Value 'conteudo do arquivo a' -Encoding UTF8
 Set-Content -Path $b -Value 'conteudo do arquivo b' -Encoding UTF8
 
@@ -166,7 +166,7 @@ if ((Procs) -lt 2) { $failures += 'multi-janela quebrou: processos=' + (Procs) }
 Foto 'single-instancia-abas'
 
 Remove-Item $a, $b -Force -ErrorAction SilentlyContinue
-Get-Process Slinky -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SlinkNotes -ErrorAction SilentlyContinue | Stop-Process -Force
 '---'
 'fotos em: ' + $PhotosDir
 if ($failures.Count -gt 0) { 'FALHAS:'; $failures | ForEach-Object { ' - ' + $_ }; exit 1 }
