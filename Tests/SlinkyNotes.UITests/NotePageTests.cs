@@ -118,6 +118,31 @@ namespace SlinkyNotes.UITests
             Assert.Equal(14d, page.NoteEditor.FontSize);
         }
 
+        // ----- Barra de status (Ln/Col) -------------------------------------------
+
+        [Fact]
+        public void StatusBar_UpdatesLineAndColumnWhenCaretMovesWithoutTextChange()
+        {
+            var page = CreatePage("linha um\nlinha dois");
+
+            // Move o caret como um clique de mouse: sem mudanca de texto e sem
+            // mudanca de foco. Antes do SelectionChanged, Ln/Col ficava parado.
+            page.NoteEditor.Select(9, 0); // inicio da segunda linha
+
+            Assert.Contains("Ln 2, Col 1", page.EditorStatusText);
+        }
+
+        [Fact]
+        public void StatusBar_UpdatesBackWhenCaretReturnsToFirstLine()
+        {
+            var page = CreatePage("linha um\nlinha dois");
+            page.NoteEditor.Select(9, 0);
+
+            page.NoteEditor.Select(2, 0);
+
+            Assert.Contains("Ln 1, Col 3", page.EditorStatusText);
+        }
+
         // ----- Colagem (Paste) ----------------------------------------------------
 
         [Fact]

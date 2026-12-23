@@ -80,6 +80,7 @@
              where focus is. -->
         <TextBox x:Name="NoteEditor" x:FieldModifier="internal"
                  TextChanged="NoteEditor_TextChanged"
+                 SelectionChanged="NoteEditor_SelectionChanged"
                  GotFocus="NoteEditor_GotFocus"
                  LostFocus="NoteEditor_LostFocus"
                  AcceptsReturn="True"

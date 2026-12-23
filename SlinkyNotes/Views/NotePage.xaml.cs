@@ -144,6 +144,17 @@ namespace SlinkyNotes.Views
         }
 
         /// <summary>
+        /// Movimentos de caret sem mudanca de texto (clique de mouse entre linhas,
+        /// setas, selecao) nao disparam TextChanged nem GotFocus com o editor ja
+        /// focado, entao Ln/Col ficava desatualizado. SelectionChanged cobre todo
+        /// movimento de caret; UpdateEditorStatus e O(1) para documentos &gt; 2 MB.
+        /// </summary>
+        private void NoteEditor_SelectionChanged(object sender, RoutedEventArgs e) => UpdateEditorStatus();
+
+        /// <summary>Texto atual da barra de status; interno para os UITests.</summary>
+        internal string EditorStatusText => EditorStatus.Text;
+
+        /// <summary>
         /// Restores a visible focus indicator for keyboard (Tab) navigation only — the
         /// TextControlBorderBrushFocused override above intentionally silences it for clicks
         /// (see NotePageRoot_Tapped), but a Tab-only user still needs to see where focus is.
