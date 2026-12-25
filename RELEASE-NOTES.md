@@ -9,6 +9,20 @@ publicado vazio) — este caminho via GITHUB_OUTPUT evita o problema.
 `generate_release_notes: false` de propósito: na v2 ele também substituía o
 corpo curado pelo changelog automático (observado em v1.0.4).
 
+## v1.0.23
+
+**Correções**
+
+- **Aero Snap e maximizar pela barra de título**: arrastar a janela para o topo
+  ou para as bordas laterais agora redimensiona o conteúdo junto com a janela.
+  Antes, com a barra de título customizada e ícone, o frame maximizava/snapava
+  mas o texto ficava no tamanho anterior, com faixa preta ao redor e conteúdo
+  cortado (bug do Windows App SDK 1.8.1, corrigido no 1.8.5; pacotes atualizados
+  para a linha 1.8.12).
+- **Linha/coluna na barra de status**: clicar em outra linha ou mover o cursor
+  sem alterar o texto agora atualiza a posição exibida; antes ela podia ficar
+  desatualizada.
+
 ## v1.0.21
 
 **Nome de exibição com espaço**
