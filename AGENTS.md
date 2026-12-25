@@ -95,12 +95,12 @@ Start-Process 'shell:AppsFolder\46cebc95-b2f1-4e6a-819f-0227204d1c62_1xsa4dc8b90
 Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
 `PRI249 DESKTOP-EVENTLOG-INSTRUMENTATION`.
 
-## Estado atual (22/12/2026)
+## Estado atual (24/12/2026)
 
 - Plano de correções (`docs/arquivados/PLANO-CORRECOES-E-CHECKLIST.md`): **100% concluído**,
   incluindo o smoke UI completo (automação UIA/SendInput) e a correção de dois
   defeitos encontrados por ele (diálogo duplo `Ctrl+W`, indicador de foco).
-- Versão atual: **1.0.22.0** (dev, instalada na máquina). A release `v1.0.15`
+- Versão atual: **1.0.23.0** (dev, instalada na máquina). A release `v1.0.15`
   foi publicada no GitHub em 08/12 com assets x86/x64/ARM64,
   `SlinkyNotes-Release.cer` e `Install-SlinkyNotes.ps1`; `v1.0.14` foi um build
   intermediário não publicado; `v1.0.16`–`v1.0.21` ainda sem release —
@@ -118,6 +118,16 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   (`0xc000027b`, offset `0x39dce5`) — sempre rebuild `--no-incremental` depois de
   qualquer falha do XamlCompiler. Dumps do WER em `%LOCALAPPDATA%\CrashDumps`
   (inclui o crash do usuário das 12:54; analisar com WinDbg na Fase 4).
+- **Snap/maximizar pela barra de título (24/12, `docs/correcoes/JANELA-SNAP-MAXIMIZAR-2026-12-24.md`)**:
+  arrastar a janela ao topo/bordas deixava o frame maximizado/snapado mas o conteúdo
+  XAML no tamanho antigo (faixa preta ao redor, texto cortado). Causa: bug do
+  Windows App SDK 1.8.1 com `TitleBar.IconSource` (#10374; `CompositionIsland.StateChanged`
+  não disparava no Aero Snap), corrigido no 1.8.5. Pacotes granulares subiram para o
+  conjunto alinhado 1.8.12 (`WinUI 1.8.260803003`, `Runtime 1.8.260921001`,
+  `DWrite 1.8.25122902`, `Foundation 1.8.260803002` na projeção AppLifecycle);
+  não rebaixar para <1.8.5. Regressão em `Tests/automation/window-snap.ps1`
+  (topo/esquerda/direita via arrasto real; o conteúdo precisa acompanhar o frame);
+  `tab-hover.ps1` 25/25 PASS pós-bump.
 - **Correções de uso (08/12, `docs/correcoes/FIXES-2026-12-08.md`)**: (a) Tab no editor
   insere `\t` (antes movia o foco; Shift+Tab continua saindo); (b) ativação
   externa com a janela minimizada usa `RestoreAndActivate` (presenter + Win32
@@ -224,7 +234,7 @@ Avisos de build benignos: `mspdbcmf.exe` não encontrado (pacote de símbolos) e
   partida aquecida ~0,4 s até janela / ~0,65 s até editor; 204 MB instalados
   (self-contained).
 - Pacote instalado nesta máquina:
-  `46cebc95-b2f1-4e6a-819f-0227204d1c62_1.0.22.0_x64__1xsa4dc8b90qj`
+  `46cebc95-b2f1-4e6a-819f-0227204d1c62_1.0.23.0_x64__1xsa4dc8b90qj`
   (publisher `CN=Alessandro`, assinatura Developer). O AUMID da seção anterior
   corresponde a essa família.
 - Histórico e causas raiz dos erros de instalação: `docs/INSTALACAO-MSIX.md`.

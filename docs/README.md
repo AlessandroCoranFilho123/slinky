@@ -49,6 +49,7 @@ demais documentos agrupados por categoria e **registros históricos em
 | [`TEMA-ABAS-SELECAO-2026-12-18.md`](correcoes/TEMA-ABAS-SELECAO-2026-12-18.md) | Abas: pill de 4 cantos, Selection mais escura que Hover, hover do "x" visível, "+" alinhado, foco ao trocar de aba |
 | [`FIXES-2026-12-08.md`](correcoes/FIXES-2026-12-08.md) | Tab no editor, restauração de janela minimizada, associação de tipos de texto |
 | [`FIX-LEAK-MEMORIA-2026-12-11.md`](correcoes/FIX-LEAK-MEMORIA-2026-12-11.md) | Leak de memória: causa raiz, correção e armadilha de build do XamlCompiler |
+| [`JANELA-SNAP-MAXIMIZAR-2026-12-24.md`](correcoes/JANELA-SNAP-MAXIMIZAR-2026-12-24.md) | Snap/maximizar pela barra de título não redimensionava o conteúdo: bug do WinAppSDK 1.8.1 (#10374), upgrade para 1.8.12 e regressão `window-snap.ps1` |
 
 ## `arquivados/` — registros históricos
 
